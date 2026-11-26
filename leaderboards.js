@@ -9,6 +9,10 @@
 const DISPLAY_MAX = 20;
 const DISPLAY_MIN = 3;
 
+function quizNewMarkup(q) {
+  return typeof window !== 'undefined' && window.quizNewBadge ? window.quizNewBadge(q) : '';
+}
+
 /** @type {null | Record<string, unknown>} */
 let fb = null;
 
@@ -508,7 +512,7 @@ function renderBoardRow(b, meUid, open, mode) {
   const mine = meUid && b.modes.some((m) => b.byMode[m].some((r) => r.uid === meUid));
   return `<li class="lbx-board${open ? ' open' : ''}" data-slug="${esc(b.q.slug)}">
     <button type="button" class="lbx-bhead" data-act="toggle" aria-expanded="${open}">
-      <span class="lbx-btitle"><b>${esc(b.q.title)}</b><small>${esc(b.q.category || '')}${mine ? ' · <em>You’re on it</em>' : ''}</small></span>
+      <span class="lbx-btitle"><span class="lbx-title-row"><b>${esc(b.q.title)}</b>${quizNewMarkup(b.q)}</span><small>${esc(b.q.category || '')}${mine ? ' · <em>You’re on it</em>' : ''}</small></span>
       <span class="lbx-blead"><span class="lbx-crown" aria-hidden="true">👑</span><span class="lbx-who-plain${meUid && lead.uid === meUid ? ' me' : ''}">${esc(p.name)}</span><span class="lbx-score"><b>${lead.best}</b>/${lead.total}</span></span>
       <span class="lbx-bplayers">${plural(b.players, 'player')}</span>
       <svg class="lbx-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -579,7 +583,7 @@ async function paintLeaderboardPage() {
       renderBoardRow(b, me, state.open.has(b.q.slug), state.open.get(b.q.slug) || b.main)).join('');
     $('lbxEmpty').innerHTML = unclaimed.length ? `<div class="lbx-unclaimed">
         <h3>Up for grabs <span>No scores yet — be the first</span></h3>
-        <div class="lbx-chips">${unclaimed.map((b) => `<a href="play.html?q=${encodeURIComponent(b.q.slug)}">${esc(b.q.title)}</a>`).join('')}</div>
+        <div class="lbx-chips">${unclaimed.map((b) => `<a href="play.html?q=${encodeURIComponent(b.q.slug)}"><span>${esc(b.q.title)}</span>${quizNewMarkup(b.q)}</a>`).join('')}</div>
       </div>` : '';
     if (!shown.length && !unclaimed.length) $('lbxBoards').innerHTML = '<li class="lbx-empty">No quizzes match.</li>';
   };
