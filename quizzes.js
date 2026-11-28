@@ -3472,40 +3472,40 @@ window.QUIZZES = [
   groups: [
     { name: 'The four', note: '4', items: [
       { a: 'Jerry Seinfeld', hint: 'Stand-up comedian', alias: ['jerry', 'seinfeld'] },
-      { a: 'George Costanza', hint: 'Jerry\'s best friend, works for the Yankees', alias: ['george', 'costanza', 'koko', 'gammy', 'biff'] },
-      { a: 'Elaine Benes', hint: 'Jerry\'s ex, works for Peterman', alias: ['elaine', 'benes', 'elaine bennis', 'elaine benis'] },
+      { a: 'George Costanza', hint: 'Jerry\'s best friend, works for the Yankees', alias: ['george', 'costanza', 'koko', 'gammy', 'biff', 'castanza', 'costanzo', 'constanza'] },
+      { a: 'Elaine Benes', hint: 'Jerry\'s ex, works for Peterman', alias: ['elaine', 'benes', 'elaine bennis', 'elaine benis', 'elaine bennes'] },
       { a: 'Cosmo Kramer', hint: 'Jerry\'s neighbor across the hall', alias: ['kramer', 'cosmo', 'k-man', 'kramerica'] }
     ]},
     { name: 'Family', items: [
-      { a: 'Frank Costanza', hint: 'Serenity now! Invented Festivus', alias: ['frank'] },
-      { a: 'Estelle Costanza', hint: 'George\'s mother', alias: ['estelle'] },
+      { a: 'Frank Costanza', hint: 'Serenity now! Invented Festivus', alias: ['frank', 'frank castanza', 'frank constanza'] },
+      { a: 'Estelle Costanza', hint: 'George\'s mother', alias: ['estelle', 'estell', 'estel'] },
       { a: 'Morty Seinfeld', hint: 'Jerry\'s dad, invented the beltless trench coat', alias: ['morty'] },
       { a: 'Helen Seinfeld', hint: 'Jerry\'s mom: "How could anyone not like him?"', alias: ['helen'] },
-      { a: 'Uncle Leo', hint: '"Hello!" Jerry\'s uncle', alias: ['leo'] }
+      { a: 'Uncle Leo', hint: '"Hello!" Jerry\'s uncle', alias: ['leo', 'unkle leo'] }
     ]},
     { name: 'Work and bosses', items: [
       { a: 'J. Peterman', hint: 'Catalog king, Elaine\'s boss', alias: ['peterman', 'j peterman', 'jacopo peterman', 'john peterman'] },
-      { a: 'George Steinbrenner', hint: 'George\'s boss with the Yankees', alias: ['steinbrenner', 'mr steinbrenner'] },
-      { a: 'Mr. Lippman', hint: 'Elaine\'s boss at Pendant Publishing', alias: ['lippman', 'mr lippman'] },
+      { a: 'George Steinbrenner', hint: 'George\'s boss with the Yankees', alias: ['steinbrenner', 'mr steinbrenner', 'steinbrener', 'stienbrenner', 'steinbrenor'] },
+      { a: 'Mr. Lippman', hint: 'Elaine\'s boss at Pendant Publishing', alias: ['lippman', 'mr lippman', 'lipman', 'mr lipman', 'lippmann', 'lipmann'] },
       { a: 'Mr. Pitt', hint: 'Elaine\'s boss, eats Snickers with a fork', alias: ['pitt', 'justin pitt', 'mr pitt'] },
-      { a: 'Mr. Wilhelm', hint: 'George\'s supervisor at the Yankees', alias: ['wilhelm', 'mr wilhelm'] },
-      { a: 'Mr. Kruger', hint: 'George\'s boss at Kruger Industrial Smoothing', alias: ['kruger', 'mr kruger'] },
-      { a: 'Russell Dalrymple', hint: 'NBC president, falls for Elaine', alias: ['dalrymple', 'russell'] }
+      { a: 'Mr. Wilhelm', hint: 'George\'s supervisor at the Yankees', alias: ['wilhelm', 'mr wilhelm', 'wilhem', 'wilhelmn', 'willhelm'] },
+      { a: 'Mr. Kruger', hint: 'George\'s boss at Kruger Industrial Smoothing', alias: ['kruger', 'mr kruger', 'krueger', 'mr krueger', 'kreuger', 'mr kreuger', 'krugar'] },
+      { a: 'Russell Dalrymple', hint: 'NBC president, falls for Elaine', alias: ['dalrymple', 'russell', 'dalrimple', 'russel', 'russell dalrimple'] }
     ]},
     { name: 'Around the city', items: [
-      { a: 'Newman', hint: '"Hello, Newman." The mailman' },
-      { a: 'David Puddy', hint: 'Elaine\'s on-and-off boyfriend, face painter', alias: ['puddy'] },
+      { a: 'Newman', hint: '"Hello, Newman." The mailman', alias: ['newmann', 'neuman'] },
+      { a: 'David Puddy', hint: 'Elaine\'s on-and-off boyfriend, face painter', alias: ['puddy', 'puddie', 'david puddie'] },
       { a: 'Susan Ross', hint: 'George\'s fiancée (the envelopes)', alias: ['susan', 'susan biddle ross'] },
-      { a: 'Jackie Chiles', hint: 'Lawyer: "outrageous, egregious, preposterous"', alias: ['jackie', 'chiles'] },
+      { a: 'Jackie Chiles', hint: 'Lawyer: "outrageous, egregious, preposterous"', alias: ['jackie', 'chiles', 'childs', 'jackie childs'] },
       { a: 'The Soup Nazi', hint: '"No soup for you!"', alias: ['soup nazi', 'yev kassem'] },
-      { a: 'Kenny Bania', hint: 'Hack comic who loves Jerry', alias: ['bania', 'kenny', 'banya'] },
-      { a: 'Jack Klompus', hint: 'Morty\'s condo rival in Florida', alias: ['klompus', 'jack'] },
-      { a: 'Babu Bhatt', hint: '"You are a very, very bad man!"', alias: ['babu'] },
-      { a: 'Tim Whatley', hint: 'Dentist, re-gifter', alias: ['whatley', 'dr whatley'] },
-      { a: 'Mickey Abbott', hint: 'Kramer\'s friend and fellow stand-in actor', alias: ['mickey'] },
-      { a: 'Sue Ellen Mischke', hint: 'The bra-less oh! Henry heiress', alias: ['sue ellen', 'mischke'] },
+      { a: 'Kenny Bania', hint: 'Hack comic who loves Jerry', alias: ['bania', 'kenny', 'banya', 'bannia', 'kenny banya'] },
+      { a: 'Jack Klompus', hint: 'Morty\'s condo rival in Florida', alias: ['klompus', 'jack', 'klompas', 'klumpus', 'klompis'] },
+      { a: 'Babu Bhatt', hint: '"You are a very, very bad man!"', alias: ['babu', 'babu bhat', 'baboo'] },
+      { a: 'Tim Whatley', hint: 'Dentist, re-gifter', alias: ['whatley', 'dr whatley', 'whatly', 'watley', 'tim watley', 'tim whatly'] },
+      { a: 'Mickey Abbott', hint: 'Kramer\'s friend and fellow stand-in actor', alias: ['mickey', 'micky', 'mickie', 'mikey', 'micky abbott', 'mickey abbot'] },
+      { a: 'Sue Ellen Mischke', hint: 'The bra-less oh! Henry heiress', alias: ['sue ellen', 'mischke', 'mishke', 'sue ellen mishke', 'sueellen'] },
       { a: 'Lloyd Braun', hint: 'George\'s childhood rival', alias: ['braun', 'lloyd'] },
-      { a: 'Crazy Joe Davola', hint: 'Unstable writer who stalks Jerry', alias: ['joe davola', 'davola', 'crazy joe'] },
+      { a: 'Crazy Joe Davola', hint: 'Unstable writer who stalks Jerry', alias: ['joe davola', 'davola', 'crazy joe', 'devola', 'joe devola', 'crazy joe devola'] },
       { a: 'Keith Hernandez', hint: 'Mets star (playing himself), the magic loogie', alias: ['hernandez', 'keith'] }
     ]}
   ]
