@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261128122845';
+} from './leaderboards.js?v=20261128123729';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -104,8 +104,18 @@ async function load() {
     });
   } catch (e) {
     console.warn('Accounts unavailable:', e);
+    lbUnavailable();
   }
 }
+/* If Firebase never loads (blocked, offline), the quiz page's leaderboard
+   would say "Loading…" forever. Say so after 12s instead. */
+function lbUnavailable() {
+  const b = $('quizLbBody');
+  if (b && /Loading/.test(b.textContent)) {
+    b.innerHTML = '<p class="lb-empty">Couldn’t load the leaderboard. <button type="button" class="linkbtn" onclick="location.reload()">Reload</button></p>';
+  }
+}
+setTimeout(() => { if (!fb) lbUnavailable(); }, 12000);
 const whenReady = () => new Promise(r => ready ? r() : waiters.push(r));
 
 async function readProfile(uid) {

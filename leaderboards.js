@@ -111,7 +111,10 @@ export function rankRows(rows) {
 export async function fetchBoard(board, limit = 25) {
   if (!fb) return [];
   const q = fb.query(fb.collection(fb.db, 'boards', board, 'entries'), fb.limit(Math.min(limit * 3, 100)));
-  const snap = await fb.getDocs(q);
+  // A stalled Firestore connection never answers; give up after 10s so no
+  // page sits on "Loading…" forever (callers retry or show what they have).
+  const snap = await Promise.race([fb.getDocs(q),
+    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10000))]);
   const rows = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
   return rankRows(rows).slice(0, limit);
 }
@@ -244,29 +247,54 @@ async function paintQuizPage() {
     }
   };
 
+  /* Steven (2026-11-28): the board sat on "Loading…" forever. The data was
+     fine; the page's Firestore connection had stalled (laptop asleep, network
+     changed), and getDocs just waits on a stalled connection. Each try now gives
+     up after 8s, it retries twice on its own, then shows a Try again button.
+     It also reloads by itself when the tab comes back or the network returns. */
+  const withTimeout = (p, ms) => Promise.race([p,
+    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+  let token = 0, failed = false;
   const load = async () => {
     if (!body) return;
+    const my = ++token;
     syncTitle();
     body.innerHTML = '<p class="lb-loading">Loading…</p>';
-    try {
-      const id = boardIdFromQuiz(Q, mode);
-      const rows = await fetchBoard(id, 15);
-      const meUid = fb.auth?.currentUser?.uid || null;
-      body.innerHTML = renderLeaderboardPanel(rows, {
-        compactQuiz: true,
-        mode: modes.length < 2 ? mode : undefined,
-        meUid,
-        sub: false
-      });
-    } catch (e) {
-      console.warn(e);
-      body.innerHTML = '<p class="lb-empty">Leaderboard is not available right now.</p>';
+    const id = boardIdFromQuiz(Q, mode);
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const rows = await withTimeout(fetchBoard(id, 15), 8000);
+        if (my !== token) return;
+        failed = false;
+        const meUid = fb.auth?.currentUser?.uid || null;
+        body.innerHTML = renderLeaderboardPanel(rows, {
+          compactQuiz: true,
+          mode: modes.length < 2 ? mode : undefined,
+          meUid,
+          sub: false
+        });
+        return;
+      } catch (e) {
+        console.warn(e);
+        if (my !== token) return;
+        if (attempt < 2) {
+          body.innerHTML = '<p class="lb-loading">Still loading…</p>';
+          await new Promise((r) => setTimeout(r, 1500));
+          if (my !== token) return;
+        }
+      }
     }
+    failed = true;
+    body.innerHTML = '<p class="lb-empty">Couldn’t load the leaderboard. <button type="button" class="linkbtn" id="lbRetry">Try again</button></p>';
+    const b = document.getElementById('lbRetry');
+    if (b) b.onclick = load;
   };
 
   drawModes();
-  await load();
   document.addEventListener('dcm:lb-refresh', load);
+  window.addEventListener('online', () => { if (failed) load(); });
+  document.addEventListener('visibilitychange', () => { if (failed && !document.hidden) load(); });
+  await load();
 }
 
 /* Homepage: the overall top players, two short lists (Steven, 2026-11-26:
