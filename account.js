@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261128120241';
+} from './leaderboards.js?v=20261128122228';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -176,7 +176,8 @@ function paintTopbar() {
   a.onclick = null;
   a.removeAttribute('aria-current');
 
-  if (!user) {
+  // A guest whose guest profile never got made is treated as signed out.
+  if (!user || (user.isAnonymous && !profile)) {
     a.hidden = false;
     a.textContent = 'Sign in';
     a.href = 'profile.html?next=' + encodeURIComponent(here());
@@ -359,7 +360,17 @@ function box() { return $('acctBox'); }
 async function paintSave() {
   const el = box();
   if (!el || !pending) return;
-  if (!user) {
+  // The profile read can fail on a bad connection; try once more before
+  // deciding this person has no profile.
+  if (user && !profile) {
+    try { profile = await readProfile(user.uid); } catch (e) { console.warn(e); }
+  }
+  /* A guest sign-in with no guest profile (their first save was cut off, or
+     the profile read failed) used to get the Google "Pick a username" form,
+     which a guest can never pass: "Couldn't save that" after every game.
+     They get the name form instead, and ensureGuest() finishes the profile. */
+  const needsName = !user || (user.isAnonymous && !(profile && profile.guest));
+  if (needsName) {
     if (dismissed) { el.hidden = true; return; }
     el.hidden = false;
     el.innerHTML = `
@@ -461,9 +472,23 @@ function paintPickName(el) {
 async function paintSaved(el) {
   const r = pending;
   el.innerHTML = `<div class="acct-card saved"><p class="acct-line">Saving…</p></div>`;
+  let res;
   try {
-    const res = await saveRun(r);
-    markSubmitted();
+    res = await saveRun(r);
+  } catch (err) {
+    // One quiet retry: most failures here are a dropped connection.
+    console.warn(err);
+    try { await new Promise(ok => setTimeout(ok, 1500)); res = await saveRun(r); }
+    catch (err2) {
+      console.warn(err2);
+      el.innerHTML = `<div class="acct-card saved"><p class="acct-line">Couldn’t save this one. Your score is still on this device.</p>
+        <button class="btn" type="button" id="acctRetry">Try again</button></div>`;
+      $('acctRetry').onclick = () => paintSaved(el);
+      return;
+    }
+  }
+  markSubmitted();
+  try {
     const rows = await fetchBoard(boardId(r), 10);
     const me = user.uid;
     const who = profile.guest
@@ -478,8 +503,9 @@ async function paintSaved(el) {
         ${renderLeaderboardPanel(rows, { mode: r.mode, meUid: me, sub: false })}
       </div>`;
   } catch (err) {
+    // Saved fine; only the board didn't load. Don't call that a failed save.
     console.warn(err);
-    el.innerHTML = `<div class="acct-card saved"><p class="acct-line">Couldn’t save this one. Your score is still on this device.</p></div>`;
+    el.innerHTML = `<div class="acct-card saved"><p class="acct-line">Saved. <a href="leaderboard.html">See the leaderboards</a></p></div>`;
   }
 }
 
