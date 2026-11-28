@@ -3518,6 +3518,49 @@ window.QUIZZES = [
 },
 
 {
+  // Source: Wikipedia "Dog with a Blog" cast and characters (main + recurring), plus the
+  // pets, toy and grandma the article names. Aired Oct 12, 2012 – Sep 25, 2015, 3 seasons.
+  // match full: "James" and "Jennings" are shared by several, so only first names / full names count.
+  slug: 'dog-with-a-blog-cast',
+  title: 'Dog with a Blog Characters',
+  sub: 'Disney Channel, 2012–2015',
+  blurb: 'Stan the blogging dog, the James–Jennings family and the friends around them, across all three seasons. First names count. Who they are is your clue.',
+  category: 'TV',
+  tags: ['Disney', 'Kids', 'Sitcoms'],
+  icon: '🐶',
+  match: 'full',
+  mode: 'timed',
+  time: 240,
+  cols: 'two',
+  groups: [
+    { name: 'The family', note: '6', items: [
+      { a: 'Stan', hint: 'The dog who blogs, and talks', alias: ['stan the dog'] },
+      { a: 'Avery Jennings', hint: 'Class president, Stan\'s favorite', alias: ['avery'] },
+      { a: 'Tyler James', hint: 'Popular big brother, secret math genius', alias: ['tyler'] },
+      { a: 'Chloe James', hint: 'The youngest, hides candy everywhere', alias: ['chloe'] },
+      { a: 'Bennett James', hint: 'Dad, a child psychologist', alias: ['bennett', 'bennet'] },
+      { a: 'Ellen Jennings', hint: 'Mom: "Good one, Ellen!"', alias: ['ellen'] }
+    ]},
+    { name: 'Friends and neighbors', items: [
+      { a: 'Lindsay', hint: 'Avery\'s best friend, always in a hat', alias: ['lindsey'] },
+      { a: 'Nikki Ortiz', hint: 'From El Salvador, Tyler\'s girlfriend', alias: ['nikki', 'nicki', 'ortiz'] },
+      { a: 'Karl Fink', hint: 'Avery\'s nosy frenemy', alias: ['karl', 'carl', 'fink', 'carl fink'] },
+      { a: 'Max', hint: 'Says she hates everything' },
+      { a: 'Wes', hint: 'Avery\'s crush in season 2' },
+      { a: 'Mason', hint: 'Chloe\'s boyfriend' },
+      { a: 'Heather Collins', hint: 'Snobby next-door neighbor', alias: ['heather'] },
+      { a: 'Emily', hint: 'Tyler\'s girlfriend who dumps him over Nikki' },
+      { a: 'Grandma James', hint: 'Fainted when she heard Stan talk', alias: ['grandma', 'grandma james'] }
+    ]},
+    { name: 'Pets and toys', items: [
+      { a: 'Princess', hint: 'Heather\'s dog' },
+      { a: 'Evita', hint: 'Nikki\'s yappy dog' },
+      { a: 'Robert', hint: 'Stan\'s beloved toy monkey' }
+    ]}
+  ]
+},
+
+{
   // UN M49 "Europe" region: 43 UN member states plus the Holy See (observer) = 44. Grouped by M49 subregion.
   // Cyprus, Turkey, Georgia, Armenia, Azerbaijan are Western Asia in M49 (they are on the Asia quiz); Kazakhstan is Central Asia; Kosovo is not a UN member.
   slug: 'europe-countries',
