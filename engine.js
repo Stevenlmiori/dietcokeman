@@ -162,6 +162,10 @@ function close(guess, key) {
 /* ---------- state ---------- */
 let Q = null, items = [], allKeys = [], parts = new Set(), mode = 'timed', total = 0;
 let filled = new Set(), wrong = 0, left = 0, spent = 0, timer = null, running = false, startedAt = 0;
+/* After typing fills an answer early ("Han" fills Han Solo), the rest of its
+   name is often still coming (" Solo"). `carry` remembers what landed so those
+   letters are absorbed instead of sitting in the box or counting as a miss. */
+let carry = null;
 
 /* ---------- line game ----------
    `type: 'lines'` quizzes do not use the name matcher at all. Each game gets a
@@ -412,8 +416,19 @@ function land(hits, how) {
 function onInput() {
   if (!running) return;
   const box = $('guess');
+  if (carry) {
+    const more = norm(box.value);
+    if (!more) return;
+    const g2 = carry.typed + more;
+    if (carry.keys.some(k => k.length > carry.typed.length && k.startsWith(g2))) {
+      if (carry.keys.includes(g2)) { box.value = ''; carry.typed = g2; }
+      return;
+    }
+    carry = null;
+  }
+  const typed = norm(box.value);
   const { hits, already, held } = findMatches(box.value);
-  if (hits.length) { land(hits, 'exact'); return; }
+  if (hits.length) { land(hits, 'exact'); carry = { typed, keys: hits.flatMap(h => [...h._keys]) }; return; }
   if (held) { toast('Keep typing, or press Enter', 'hint'); return; }
   if (already && norm(box.value).length > 3) { toast('Already on the board', 'hint'); return; }
   toast('');
@@ -428,6 +443,9 @@ function onSubmit(e) {
   const box = $('guess');
   const raw = box.value.trim();
   if (!raw) return;
+  // Enter partway through the rest of a name that already landed: just clear.
+  if (carry && carry.keys.some(k => k.startsWith(carry.typed + norm(raw)))) { box.value = ''; carry = null; return; }
+  carry = null;
   const { hits, already, how } = findMatches(raw, true);
   if (hits.length) { land(hits, how); return; }
   if (already) { toast('Already on the board', 'hint'); box.value = ''; return; }
@@ -466,7 +484,7 @@ function updateStats() {
 
 /* ---------- lifecycle ---------- */
 function start() {
-  filled = new Set(); wrong = 0; left = Q.time; spent = 0; running = true; startedAt = Date.now();
+  filled = new Set(); wrong = 0; left = Q.time; spent = 0; running = true; startedAt = Date.now(); carry = null;
   picks = {}; graded = false;
   $('pre').hidden = true;
   $('live').hidden = false;
@@ -496,7 +514,7 @@ function start() {
 function reset() {
   running = false;
   clearInterval(timer);
-  filled = new Set(); wrong = 0; left = Q.time; spent = 0;
+  filled = new Set(); wrong = 0; left = Q.time; spent = 0; carry = null;
   picks = {}; graded = false;
   $('pre').hidden = false;
   $('live').hidden = true;

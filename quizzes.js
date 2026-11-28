@@ -43,7 +43,7 @@ window.TAXONOMY = {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -278,7 +278,7 @@ window.QUIZZES = [
       { a: 'Axolotl', hint: 'Cute swimmer in lush caves', alias: ['axolottl','axolotel','axalotl','axlotl','axolotls','axolatl'] },
       { a: 'Bat', hint: 'Squeaks around in dark caves', alias: ['bats'] },
       { a: 'Camel', hint: 'Desert ride for two players', alias: ['camels'] },
-      { a: 'Camel Husk', hint: 'Undead camel ridden in the desert', alias: ['zombie camel'] },
+      { a: 'Camel Husk', hint: 'Undead version of the desert ride', alias: ['zombie camel'] },
       { a: 'Cat', hint: 'Scares away creepers', alias: ['kitty','kitten','cats'] },
       { a: 'Chicken', hint: 'Lays eggs', alias: ['chickens','chick'] },
       { a: 'Cod', hint: 'Plain ocean fish' },
@@ -286,10 +286,10 @@ window.QUIZZES = [
       { a: 'Cow', hint: 'Milk and leather', alias: ['cows'] },
       { a: 'Donkey', hint: 'Can carry a chest on its back', alias: ['donkeys'] },
       { a: 'Frog', hint: 'Eats tiny magma cubes', alias: ['frogs'] },
-      { a: 'Glow Squid', hint: 'Its ink makes signs glow', alias: ['glowsquid','glowing squid'] },
+      { a: 'Glow Squid', hint: 'Its ink makes signs shine', alias: ['glowsquid','glowing squid'] },
       { a: 'Happy Ghast', hint: 'Friendly floating ride for four', alias: ['happy ghasts'] },
       { a: 'Horse', hint: 'Fast ride with a saddle', alias: ['horses'] },
-      { a: 'Mooshroom', hint: 'Mushroom-covered cow', alias: ['mushroom cow','moshroom','mooshroom cow'] },
+      { a: 'Mooshroom', hint: 'Red and spotted; milk it for stew', alias: ['mushroom cow','moshroom','mooshroom cow'] },
       { a: 'Mule', hint: 'Half horse, half donkey', alias: ['mules'] },
       { a: 'Ocelot', hint: 'Shy jungle cat', alias: ['ocelots','ocelet'] },
       { a: 'Parrot', hint: 'Dances to music', alias: ['parrots','parot'] },
@@ -302,13 +302,13 @@ window.QUIZZES = [
       { a: 'Snow Golem', hint: 'Pumpkin head, throws snowballs', alias: ['snowman','snow man','snowgolem'] },
       { a: 'Squid', hint: 'Gives ink sacs', alias: ['squids'] },
       { a: 'Strider', hint: 'Walks on lava', alias: ['striders'] },
-      { a: 'Sulfur Cube', hint: 'Bouncy cube from sulfur caves', alias: ['sulphur cube'] },
+      { a: 'Sulfur Cube', hint: 'Bouncy mob from the newest caves', alias: ['sulphur cube'] },
       { a: 'Tadpole', hint: 'Grows up into a frog', alias: ['tadpoles'] },
-      { a: 'Tropical Fish', hint: 'Colorful reef fish', alias: ['tropical fishes'] },
+      { a: 'Tropical Fish', hint: 'Colorful reef swimmer', alias: ['tropical fishes'] },
       { a: 'Turtle', hint: 'Lays eggs on the beach', alias: ['turtles','sea turtle'] },
       { a: 'Villager', hint: 'Trades for emeralds', alias: ['villagers','villiger','vilager'] },
       { a: 'Wandering Trader', hint: 'Shows up with two llamas', alias: ['wandering traders'] },
-      { a: 'Zombie Horse', hint: 'Undead horse', alias: ['zombie horses'] }
+      { a: 'Zombie Horse', hint: 'Green, rotting ride', alias: ['zombie horses'] }
     ]},
     { name: 'Neutral', items: [
       { a: 'Bee', hint: 'Makes honey; stings if you bother it', alias: ['bees'] },
@@ -326,7 +326,7 @@ window.QUIZZES = [
       { a: 'Polar Bear', hint: 'Lives in snowy places', alias: ['polar bears'] },
       { a: 'Pufferfish', hint: 'Puffs up and poisons you', alias: ['puffer fish','blowfish'] },
       { a: 'Spider', hint: 'Climbs walls; angry at night', alias: ['spiders'] },
-      { a: 'Trader Llama', hint: 'Follows the wandering trader', alias: ['trader llamas'] },
+      { a: 'Trader Llama', hint: 'Leashed to the wanderer who sells you stuff', alias: ['trader llamas'] },
       { a: 'Wolf', hint: 'Tame it with a bone', alias: ['dog','wolves','puppy'] },
       { a: 'Zombie Nautilus', hint: 'Undead ride for a drowned' },
       { a: 'Zombified Piglin', hint: 'Gold sword; the whole group attacks', alias: ['zombie pigman','zombie piglin','zombified piglins','pigman'] }
@@ -359,7 +359,7 @@ window.QUIZZES = [
       { a: 'Vindicator', hint: 'Axe-swinging illager', alias: ['vindicators'] },
       { a: 'Warden', hint: 'Blind giant of the Deep Dark', alias: ['wardens'] },
       { a: 'Witch', hint: 'Throws potions', alias: ['witches'] },
-      { a: 'Wither Skeleton', hint: 'Black skeleton; drops skulls', alias: ['wither skeletons'] },
+      { a: 'Wither Skeleton', hint: 'Dark Nether fortress mob; drops skulls', alias: ['wither skeletons'] },
       { a: 'Zoglin', hint: 'Zombified hoglin', alias: ['zoglins'] },
       { a: 'Zombie', hint: 'Groans and burns in the sun', alias: ['zombies'] },
       { a: 'Zombie Villager', hint: 'Cure it with a golden apple', alias: ['zombie villagers'] }
@@ -1109,7 +1109,7 @@ window.QUIZZES = [
       { a: 'Kroger', hint: 'Cincinnati, OH', alias: ['the kroger company'] },
       { a: 'Procter & Gamble', hint: 'Cincinnati, OH', alias: ['p&g','p and g','pg','procter and gamble','proctor and gamble','proctor & gamble','proctor gamble'] },
       { a: 'General Mills', hint: 'Golden Valley, MN' },
-      { a: 'Hershey', hint: 'Hershey, PA', alias: ['hersheys','the hershey company','hershey company','hershey foods'] },
+      { a: 'Hershey', hint: 'Pennsylvania', alias: ['hersheys','the hershey company','hershey company','hershey foods'] },
       { a: 'Kimberly-Clark', hint: 'Irving, TX', alias: ['kimberly clark'] },
       { a: 'Colgate-Palmolive', hint: 'New York, NY', alias: ['colgate','colgate palmolive'] },
       { a: 'PepsiCo', hint: 'Purchase, NY', alias: ['pepsi','pepsi co'] },
@@ -1146,7 +1146,7 @@ window.QUIZZES = [
       { a: 'IBM', hint: 'Armonk, NY', sub: 'Tech', alias: ['international business machines','big blue'] },
       { a: 'Motorola Solutions', hint: 'Chicago, IL', sub: 'Tech', alias: ['motorola'] },
       { a: 'Ford', hint: 'Dearborn, MI', sub: 'Autos', alias: ['ford motor','ford motor company'] },
-      { a: 'The Hartford', hint: 'Hartford, CT', sub: 'Finance', alias: ['hartford','hartford financial'] },
+      { a: 'The Hartford', hint: 'Connecticut', sub: 'Finance', alias: ['hartford','hartford financial'] },
       { a: 'International Paper', hint: 'Memphis, TN', sub: 'Materials', alias: ['ip'] },
       { a: 'S&P Global', hint: 'New York, NY', sub: 'Finance', alias: ['s&p','sp global','s and p global','standard and poors','standard & poors','mcgraw hill'] },
       { a: 'PPG Industries', hint: 'Pittsburgh, PA', sub: 'Materials', alias: ['ppg','pittsburgh plate glass'] }
@@ -1756,12 +1756,69 @@ window.QUIZZES = [
     ]}
   ]
 },
+{
+  // Pasted by Steven; matches Wikipedia's Most traded currencies template (BIS Triennial Central Bank Survey, April 2025). Shares sum to 200% because every trade has two sides.
+  slug: 'most-traded-currencies',
+  title: 'Most Traded Currencies',
+  sub: 'The top 10 in global FX',
+  blurb: 'The 10 most traded currencies in the world, by share of daily foreign-exchange trading (BIS survey, April 2025). Every trade involves two currencies, so the shares add up to 200%. The code and share are your clues.',
+  category: 'Business',
+  tags: ['World', 'Currencies'],
+  icon: '💱',
+  match: 'full',
+  nope: {
+    dollar: 'Which dollar? There are five in the top 10.',
+    dollars: 'Which dollar? There are five in the top 10.',
+    indianrupee: 'Traded a lot, but not in the top 10.',
+    rupee: 'Traded a lot, but not in the top 10.',
+    inr: 'Traded a lot, but not in the top 10.',
+    won: 'Traded a lot, but not in the top 10.',
+    koreanwon: 'Traded a lot, but not in the top 10.',
+    krw: 'Traded a lot, but not in the top 10.',
+    peso: 'Traded a lot, but not in the top 10.',
+    mexicanpeso: 'Traded a lot, but not in the top 10.',
+    mxn: 'Traded a lot, but not in the top 10.',
+    ruble: 'Traded a lot, but not in the top 10.',
+    rouble: 'Traded a lot, but not in the top 10.',
+    krona: 'Traded a lot, but not in the top 10.',
+    swedishkrona: 'Traded a lot, but not in the top 10.',
+    sek: 'Traded a lot, but not in the top 10.',
+    krone: 'Traded a lot, but not in the top 10.',
+    norwegiankrone: 'Traded a lot, but not in the top 10.',
+    nok: 'Traded a lot, but not in the top 10.',
+    real: 'Traded a lot, but not in the top 10.',
+    brazilianreal: 'Traded a lot, but not in the top 10.',
+    rand: 'Traded a lot, but not in the top 10.',
+    lira: 'Traded a lot, but not in the top 10.',
+    newzealanddollar: 'Close, but the kiwi is just outside the top 10.',
+    nzd: 'Close, but the kiwi is just outside the top 10.',
+    kiwi: 'Close, but the kiwi is just outside the top 10.',
+    bitcoin: 'Not a government currency, so not on this list.'
+  },
+  mode: 'timed',
+  time: 120,
+  cols: 'single',
+  groups: [
+    { name: 'Top 10', note: 'share of FX trades', items: [
+      { a: 'US Dollar', rk: '1', hint: 'USD · 89.2%', alias: ['american dollar', 'united states dollar', 'greenback', 'buck'] },
+      { a: 'Euro', rk: '2', hint: 'EUR · 28.9%', alias: ['euros'] },
+      { a: 'Japanese Yen', rk: '3', hint: 'JPY · 16.8%', alias: ['yen'] },
+      { a: 'British Pound', rk: '4', hint: 'GBP · 10.2%', alias: ['pound', 'pounds', 'pound sterling', 'sterling', 'british pound sterling', 'quid', 'uk pound'] },
+      { a: 'Chinese Renminbi', rk: '5', hint: 'CNY · 8.5%', alias: ['renminbi', 'yuan', 'chinese yuan', 'rmb', 'remnimbi', 'renmimbi'] },
+      { a: 'Swiss Franc', rk: '6', hint: 'CHF · 6.4%', alias: ['franc', 'swiss francs'] },
+      { a: 'Australian Dollar', rk: '7', hint: 'AUD · 6.1%', alias: ['aussie dollar', 'aussie'] },
+      { a: 'Canadian Dollar', rk: '8', hint: 'CAD · 5.8%', alias: ['loonie', 'canada dollar'] },
+      { a: 'Hong Kong Dollar', rk: '9', hint: 'HKD · 3.8%', alias: ['hk dollar'] },
+      { a: 'Singapore Dollar', rk: '10', hint: 'SGD · 2.4%', alias: ['sing dollar'] }
+    ]}
+  ]
+},
 
 {
   slug: 'best-selling-sodas',
   title: 'America\'s Best-Selling Sodas',
   sub: 'The top 10 soft drinks in the U.S.',
-  blurb: 'The 10 best-selling soft drinks in America by volume, per Beverage Digest. The company that makes each one is your clue.',
+  blurb: 'The 10 best-selling soft drinks in America by volume, per Beverage Digest. A short description of each one is your clue.',
   // Beverage Digest via AJC (Apr 2026) and others: 2025 top 5 = Coca-Cola 18.5%, Dr Pepper 8.8%, Pepsi, Diet Coke, Sprite.
   // 6-10 (Mountain Dew, Coke Zero, Diet Pepsi, Fanta, Canada Dry) are the last fully published order (2024), matching secondary 2025 lists.
   category: 'Food & Drink',
@@ -1772,16 +1829,16 @@ window.QUIZZES = [
   cols: 'single',
   groups: [
     { name: 'Top 10', items: [
-      { a: 'Coca-Cola', rk: '1', hint: 'The Coca-Cola Company', alias: ['coke','coca cola','coke classic','classic coke','coca cola classic','regular coke'] },
-      { a: 'Dr Pepper', rk: '2', hint: 'Keurig Dr Pepper', alias: ['dr. pepper','doctor pepper','drpepper'] },
-      { a: 'Pepsi', rk: '3', hint: 'PepsiCo', alias: ['pepsi cola'] },
-      { a: 'Diet Coke', rk: '4', hint: 'The Coca-Cola Company', alias: ['diet coca cola','diet coca-cola'] },
-      { a: 'Sprite', rk: '5', hint: 'The Coca-Cola Company' },
-      { a: 'Mountain Dew', rk: '6', hint: 'PepsiCo', alias: ['mtn dew','dew','mt dew'] },
-      { a: 'Coke Zero', rk: '7', hint: 'The Coca-Cola Company', alias: ['coke zero sugar','coca cola zero','coca-cola zero sugar','coca cola zero sugar'] },
-      { a: 'Diet Pepsi', rk: '8', hint: 'PepsiCo' },
-      { a: 'Fanta', rk: '9', hint: 'The Coca-Cola Company', alias: ['fanta orange'] },
-      { a: 'Canada Dry', rk: '10', hint: 'Keurig Dr Pepper', alias: ['canada dry ginger ale'] }
+      { a: 'Coca-Cola', rk: '1', hint: 'The original cola, since 1886', alias: ['coke','coca cola','coke classic','classic coke','coca cola classic','regular coke'] },
+      { a: 'Dr Pepper', rk: '2', hint: '23 flavors, born in Waco', alias: ['dr. pepper','doctor pepper','drpepper'] },
+      { a: 'Pepsi', rk: '3', hint: 'The other big cola', alias: ['pepsi cola'] },
+      { a: 'Diet Coke', rk: '4', hint: 'Sugar-free cola, since 1982', alias: ['diet coca cola','diet coca-cola'] },
+      { a: 'Sprite', rk: '5', hint: 'Lemon-lime, in a green bottle' },
+      { a: 'Mountain Dew', rk: '6', hint: 'Neon-green citrus, extra caffeine', alias: ['mtn dew','dew','mt dew'] },
+      { a: 'Coke Zero', rk: '7', hint: 'No sugar, tastes like the original, since 2005', alias: ['coke zero sugar','coca cola zero','coca-cola zero sugar','coca cola zero sugar'] },
+      { a: 'Diet Pepsi', rk: '8', hint: 'Sugar-free cola, since 1964' },
+      { a: 'Fanta', rk: '9', hint: 'Orange, and lots of other fruit flavors', alias: ['fanta orange'] },
+      { a: 'Canada Dry', rk: '10', hint: 'Ginger ale', alias: ['canada dry ginger ale'] }
     ]}
   ]
 },
@@ -2196,6 +2253,70 @@ window.QUIZZES = [
     ]}
   ]
 },
+{
+  // Basketball-Reference, Houston Rockets career leaders (franchise totals incl. San Diego, 1967–71), read Nov 28 2026. Regular season only.
+  slug: 'rockets-all-time-leaders',
+  title: 'Rockets All-Time Leaders',
+  sub: 'Top 5 in points, rebounds, assists, steals, blocks and 3s',
+  blurb: 'The Houston Rockets franchise leaders (regular season, San Diego years included), as of late November 2026. The numbers are your clue. Last names count.',
+  category: 'Sports',
+  tags: ['NBA', 'Basketball', 'Career Leaders'],
+  icon: '🚀',
+  nope: {
+    tmac: 'T-Mac was a star, but he\'s not in these top 5s.',
+    mcgrady: 'T-Mac was a star, but he\'s not in these top 5s.',
+    drexler: 'Clyde starred in Portland; he\'s not in these Rockets top 5s.',
+    barkley: 'Not in these top 5s.',
+    sengun: 'Rising fast, but not top 5 yet.'
+  },
+  mode: 'timed',
+  time: 360,
+  cols: 'multi',
+  groups: [
+    { name: 'Points', items: [
+      { a: 'Hakeem Olajuwon', rk: '1', hint: '26,511', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream', 'dream'] },
+      { a: 'James Harden', rk: '2', hint: '18,365', alias: ['the beard'] },
+      { a: 'Calvin Murphy', rk: '3', hint: '17,949' },
+      { a: 'Rudy Tomjanovich', rk: '4', hint: '13,383', alias: ['rudy t', 'rudy'] },
+      { a: 'Elvin Hayes', rk: '5', hint: '11,762', alias: ['big e'] }
+    ]},
+    { name: 'Rebounds', items: [
+      { a: 'Hakeem Olajuwon', rk: '1', hint: '13,382', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream', 'dream'] },
+      { a: 'Elvin Hayes', rk: '2', hint: '6,974', alias: ['big e'] },
+      { a: 'Moses Malone', rk: '3', hint: '6,959', alias: ['moses'] },
+      { a: 'Rudy Tomjanovich', rk: '4', hint: '6,198', alias: ['rudy t', 'rudy'] },
+      { a: 'Otis Thorpe', rk: '5', hint: '5,010' }
+    ]},
+    { name: 'Assists', items: [
+      { a: 'James Harden', rk: '1', hint: '4,796', alias: ['the beard'] },
+      { a: 'Calvin Murphy', rk: '2', hint: '4,402' },
+      { a: 'Allen Leavell', rk: '3', hint: '3,339' },
+      { a: 'Hakeem Olajuwon', rk: '4', hint: '2,992', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream', 'dream'] },
+      { a: 'Mike Newlin', rk: '5', hint: '2,581' }
+    ]},
+    { name: 'Steals', items: [
+      { a: 'Hakeem Olajuwon', rk: '1', hint: '2,088', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream', 'dream'] },
+      { a: 'Calvin Murphy', rk: '2', hint: '1,165' },
+      { a: 'James Harden', rk: '3', hint: '1,087', alias: ['the beard'] },
+      { a: 'Allen Leavell', rk: '4', hint: '929' },
+      { a: 'Robert Reid', rk: '5', hint: '881' }
+    ]},
+    { name: 'Blocks', items: [
+      { a: 'Hakeem Olajuwon', rk: '1', hint: '3,740', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream', 'dream'] },
+      { a: 'Yao Ming', rk: '2', hint: '920', alias: ['yao', 'ming'] },
+      { a: 'Moses Malone', rk: '3', hint: '758', alias: ['moses'] },
+      { a: 'Ralph Sampson', rk: '4', hint: '585' },
+      { a: 'Clint Capela', rk: '5', hint: '558' }
+    ]},
+    { name: '3-pointers', items: [
+      { a: 'James Harden', rk: '1', hint: '2,029', alias: ['the beard'] },
+      { a: 'Eric Gordon', rk: '2', hint: '1,054', alias: ['eg'] },
+      { a: 'Trevor Ariza', rk: '3', hint: '876' },
+      { a: 'Jalen Green', rk: '4', hint: '779' },
+      { a: 'Vernon Maxwell', rk: '5', hint: '730', alias: ['mad max'] }
+    ]}
+  ]
+},
 
 {
   slug: 'nfl-week1-qbs-2026',
@@ -2392,6 +2513,102 @@ window.QUIZZES = [
     ]}
   ]
 },
+{
+  // Walt Disney Animation Studios features people have heard of (Steven: skip the obscure ones). Omitted on purpose: Saludos Amigos-era package films, Oliver & Company, Black Cauldron, Atlantis, Treasure Planet, Brother Bear, Home on the Range, Chicken Little, Meet the Robinsons, Bolt, Raya, Strange World, Wish.
+  slug: 'disney-animated-movies',
+  title: 'Disney Animated Movies',
+  sub: '41 classics you\'ve heard of',
+  blurb: 'The best-known Walt Disney Animation Studios films, from Snow White to Zootopia 2. Pixar\'s are their own quiz. The year is your clue.',
+  category: 'Movies',
+  tags: ['Disney', 'Kids'],
+  icon: '🏰',
+  match: 'full',
+  nope: {
+    toystory: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    findingnemo: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    cars: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    up: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    theincredibles: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    incredibles: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    insideout: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    coco: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    monstersinc: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    ratatouille: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    walle: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    brave: 'That\'s Pixar! This quiz is Walt Disney Animation only.',
+    shrek: 'That\'s DreamWorks.',
+    anastasia: 'That\'s 20th Century Fox (Don Bluth), not Disney.',
+    thelandbeforetime: 'That\'s Universal (Don Bluth).',
+    landbeforetime: 'That\'s Universal (Don Bluth).',
+    marypoppins: 'Mostly live action, so not on this list.',
+    enchanted: 'Mostly live action, so not on this list.',
+    bolt: 'A real Disney movie, but not one of the 41 on this list.',
+    chickenlittle: 'A real Disney movie, but not one of the 41 on this list.',
+    atlantis: 'A real Disney movie, but not one of the 41 on this list.',
+    treasureplanet: 'A real Disney movie, but not one of the 41 on this list.',
+    brotherbear: 'A real Disney movie, but not one of the 41 on this list.',
+    wish: 'A real Disney movie, but not one of the 41 on this list.',
+    raya: 'A real Disney movie, but not one of the 41 on this list.',
+    rayaandthelastdragon: 'A real Disney movie, but not one of the 41 on this list.',
+    meettherobinsons: 'A real Disney movie, but not one of the 41 on this list.',
+    oliverandcompany: 'A real Disney movie, but not one of the 41 on this list.',
+    thegreatmousedetective: 'A real Disney movie, but not one of the 41 on this list.',
+    sleepingbeauty2: 'No sequel here.',
+    frozen3: 'Not out yet!'
+  },
+  mode: 'timed',
+  time: 480,
+  cols: 'two',
+  groups: [
+    { name: 'The classics', note: '1937–1981', items: [
+      { a: 'Snow White and the Seven Dwarfs', hint: '1937', alias: ['snow white', 'snow white and the 7 dwarfs'] },
+      { a: 'Pinocchio', hint: '1940', alias: ['pinnochio', 'pinochio'] },
+      { a: 'Fantasia', hint: '1940' },
+      { a: 'Dumbo', hint: '1941' },
+      { a: 'Bambi', hint: '1942' },
+      { a: 'Cinderella', hint: '1950' },
+      { a: 'Alice in Wonderland', hint: '1951', alias: ['alice'] },
+      { a: 'Peter Pan', hint: '1953' },
+      { a: 'Lady and the Tramp', hint: '1955', alias: ['lady & the tramp'] },
+      { a: 'Sleeping Beauty', hint: '1959' },
+      { a: '101 Dalmatians', hint: '1961', alias: ['one hundred and one dalmatians', '101 dalmations', 'one hundred one dalmatians', 'dalmatians', 'dalmations'] },
+      { a: 'The Sword in the Stone', hint: '1963', alias: ['sword in the stone'] },
+      { a: 'The Jungle Book', hint: '1967', alias: ['jungle book'] },
+      { a: 'The Aristocats', hint: '1970', alias: ['aristocats'] },
+      { a: 'Robin Hood', hint: '1973' },
+      { a: 'The Many Adventures of Winnie the Pooh', hint: '1977', alias: ['winnie the pooh', 'winnie-the-pooh', 'many adventures of winnie the pooh', 'pooh'] },
+      { a: 'The Rescuers', hint: '1977', alias: ['rescuers'] },
+      { a: 'The Fox and the Hound', hint: '1981', alias: ['fox and the hound'] }
+    ]},
+    { name: 'The Renaissance', note: '1989–1999', items: [
+      { a: 'The Little Mermaid', hint: '1989', alias: ['little mermaid'] },
+      { a: 'Beauty and the Beast', hint: '1991', alias: ['beauty & the beast'] },
+      { a: 'Aladdin', hint: '1992', alias: ['alladin', 'aladin'] },
+      { a: 'The Lion King', hint: '1994', alias: ['lion king'] },
+      { a: 'Pocahontas', hint: '1995' },
+      { a: 'The Hunchback of Notre Dame', hint: '1996', alias: ['hunchback of notre dame', 'hunchback'] },
+      { a: 'Hercules', hint: '1997' },
+      { a: 'Mulan', hint: '1998' },
+      { a: 'Tarzan', hint: '1999' }
+    ]},
+    { name: '2000 to now', items: [
+      { a: 'The Emperor\'s New Groove', hint: '2000', alias: ['emperors new groove'] },
+      { a: 'Lilo & Stitch', hint: '2002', alias: ['lilo and stitch'] },
+      { a: 'The Princess and the Frog', hint: '2009', alias: ['princess and the frog'] },
+      { a: 'Tangled', hint: '2010' },
+      { a: 'Wreck-It Ralph', hint: '2012' },
+      { a: 'Frozen', hint: '2013' },
+      { a: 'Big Hero 6', hint: '2014', alias: ['big hero six'] },
+      { a: 'Zootopia', hint: '2016' },
+      { a: 'Moana', hint: '2016' },
+      { a: 'Ralph Breaks the Internet', hint: '2018', alias: ['wreck it ralph 2', 'wreck-it ralph 2'] },
+      { a: 'Frozen II', hint: '2019', alias: ['frozen 2', 'frozen two'] },
+      { a: 'Encanto', hint: '2021' },
+      { a: 'Moana 2', hint: '2024', alias: ['moana ii', 'moana two'] },
+      { a: 'Zootopia 2', hint: '2025', alias: ['zootopia ii', 'zootopia two'] }
+    ]}
+  ]
+},
 
 {
   slug: 'the-office-cast',
@@ -2415,7 +2632,7 @@ window.QUIZZES = [
       { a: 'Kevin Malone', hint: 'Accountant, famous chili', alias: ['kevin'] },
       { a: 'Angela Martin', hint: 'Head of accounting, loves her cats', alias: ['angela'] },
       { a: 'Oscar Martinez', hint: 'Accountant, the smart one', alias: ['oscar'] },
-      { a: 'Phyllis Vance', hint: 'Saleswoman, married to Bob Vance', alias: ['phyllis', 'phyllis lapin'] },
+      { a: 'Phyllis Vance', hint: 'Saleswoman, married to the refrigeration guy', alias: ['phyllis', 'phyllis lapin'] },
       { a: 'Meredith Palmer', hint: 'Supplier relations', alias: ['meredith'] },
       { a: 'Creed Bratton', hint: 'Quality assurance', alias: ['creed'] },
       { a: 'Kelly Kapoor', hint: 'Customer service, loves gossip', alias: ['kelly'] },
@@ -2425,14 +2642,14 @@ window.QUIZZES = [
       { a: 'Jan Levinson', hint: 'Corporate VP, Michael\'s ex', alias: ['jan', 'jan levinson gould'] }
     ]},
     { name: 'Later arrivals', items: [
-      { a: 'Andy Bernard', hint: 'Cornell grad, the Nard Dog', alias: ['andy', 'nard dog', 'the nard dog'] },
+      { a: 'Andy Bernard', hint: 'Cornell grad, a cappella superfan', alias: ['andy', 'nard dog', 'the nard dog'] },
       { a: 'Erin Hannon', hint: 'Receptionist after Pam', alias: ['erin'] },
       { a: 'Holly Flax', hint: 'HR, the love of Michael\'s life', alias: ['holly'] },
       { a: 'Gabe Lewis', hint: 'Sabre corporate liaison', alias: ['gabe'] },
-      { a: 'Robert California', hint: 'Sabre CEO, the Lizard King', alias: ['robert', 'lizard king', 'the lizard king'] },
+      { a: 'Robert California', hint: 'Sabre\'s eccentric CEO', alias: ['robert', 'lizard king', 'the lizard king'] },
       { a: 'Nellie Bertram', hint: 'From Sabre\'s British side', alias: ['nellie'] },
       { a: 'Clark Green', hint: '"New Dwight"', alias: ['clark'] },
-      { a: 'Pete Miller', hint: '"New Jim", nicknamed Plop', alias: ['pete', 'plop'] }
+      { a: 'Pete Miller', hint: '"New Jim", a season 9 hire', alias: ['pete', 'plop'] }
     ]}
   ]
 },
@@ -2529,6 +2746,85 @@ window.QUIZZES = [
       { a: 'Suriname', rk: '10', alias: ['surinam'] },
       { a: 'Uruguay', rk: '11' },
       { a: 'Venezuela', rk: '12', alias: ['venezuala'] }
+    ]}
+  ]
+},
+{
+  // The 23 independent countries of North America, Central America and the Caribbean (UN members). Territories get a note instead.
+  slug: 'north-america-caribbean-countries',
+  title: 'Countries of North America',
+  sub: 'Name all 23, Caribbean included',
+  blurb: 'Every independent country in North America, including Central America and the Caribbean. Grouped by region, no other clues. Territories like Puerto Rico and Greenland don\'t count.',
+  category: 'Geography',
+  tags: ['World'],
+  match: 'full',
+  nope: {
+    puertorico: 'A U.S. territory, not a country.',
+    greenland: 'Part of the Kingdom of Denmark, not its own country.',
+    bermuda: 'A British territory, not a country.',
+    caymanislands: 'A British territory, not a country.',
+    cayman: 'A British territory, not a country.',
+    turksandcaicos: 'A British territory, not a country.',
+    britishvirginislands: 'A British territory, not a country.',
+    virginislands: 'A territory (U.S. or British), not a country.',
+    usvirginislands: 'A U.S. territory, not a country.',
+    aruba: 'Part of the Kingdom of the Netherlands.',
+    curacao: 'Part of the Kingdom of the Netherlands.',
+    bonaire: 'Part of the Netherlands.',
+    sintmaarten: 'Part of the Kingdom of the Netherlands.',
+    stmartin: 'Part French, part Dutch. Not its own country.',
+    saintmartin: 'Part French, part Dutch. Not its own country.',
+    guadeloupe: 'Part of France.',
+    martinique: 'Part of France.',
+    anguilla: 'A British territory, not a country.',
+    montserrat: 'A British territory, not a country.',
+    guam: 'A U.S. territory, in the Pacific.',
+    hawaii: 'A U.S. state!',
+    alaska: 'A U.S. state!',
+    guyana: 'That\'s South America.',
+    suriname: 'That\'s South America.',
+    frenchguiana: 'Part of France, in South America.',
+    venezuela: 'That\'s South America.',
+    colombia: 'That\'s South America.',
+    columbia: 'That\'s South America.',
+    brazil: 'That\'s South America.',
+    ecuador: 'That\'s South America.',
+    peru: 'That\'s South America.',
+    saint: 'Three countries start with Saint. Keep going.',
+    st: 'Three countries start with Saint. Keep going.'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'multi',
+  groups: [
+    { name: 'North America', note: '3', items: [
+      { a: 'Canada' },
+      { a: 'United States', alias: ['usa', 'u.s.a.', 'america', 'united states of america', 'the united states', 'the usa'] },
+      { a: 'Mexico' }
+    ]},
+    { name: 'Central America', note: '7', items: [
+      { a: 'Belize' },
+      { a: 'Costa Rica' },
+      { a: 'El Salvador', alias: ['salvador'] },
+      { a: 'Guatemala' },
+      { a: 'Honduras' },
+      { a: 'Nicaragua' },
+      { a: 'Panama' }
+    ]},
+    { name: 'The Caribbean', note: '13', items: [
+      { a: 'Antigua and Barbuda', alias: ['antigua', 'barbuda', 'antigua & barbuda'] },
+      { a: 'Bahamas', alias: ['the bahamas'] },
+      { a: 'Barbados' },
+      { a: 'Cuba' },
+      { a: 'Dominica' },
+      { a: 'Dominican Republic', alias: ['the dominican republic', 'dr'] },
+      { a: 'Grenada' },
+      { a: 'Haiti' },
+      { a: 'Jamaica' },
+      { a: 'Saint Kitts and Nevis', alias: ['st kitts and nevis', 'st. kitts and nevis', 'saint kitts', 'st kitts', 'st. kitts', 'nevis', 'saint kitts & nevis', 'st kitts & nevis', 'saint christopher and nevis'] },
+      { a: 'Saint Lucia', alias: ['st lucia', 'st. lucia'] },
+      { a: 'Saint Vincent and the Grenadines', alias: ['st vincent and the grenadines', 'st. vincent and the grenadines', 'saint vincent', 'st vincent', 'st. vincent', 'the grenadines', 'grenadines', 'saint vincent & the grenadines', 'st vincent & the grenadines'] },
+      { a: 'Trinidad and Tobago', alias: ['trinidad', 'tobago', 'trinidad & tobago'] }
     ]}
   ]
 },
@@ -2672,42 +2968,43 @@ window.QUIZZES = [
   category: 'Games',
   tags: ['Comics'],
   match: 'full',
+  hideSub: true,
   mode: 'timed',
   time: 420,
   cols: 'two',
   groups: [
     { name: 'Heroes', note: 'Avengers & X-Men', items: [
-      { a: 'Spider-Man', hint: 'Peter Parker', alias: ['spiderman', 'spider man', 'the spider-man', 'peter parker', 'parker'] },
-      { a: 'Iron Man', hint: 'Tony Stark', alias: ['ironman', 'iron man', 'tony stark', 'stark'] },
-      { a: 'Captain America', hint: 'Steve Rogers', alias: ['capt america', 'cap', 'steve rogers', 'rogers'] },
-      { a: 'Thor', hint: 'Thor Odinson', alias: ['thor odinson', 'god of thunder'] },
-      { a: 'Hulk', hint: 'Bruce Banner', alias: ['the hulk', 'bruce banner', 'banner', 'professor hulk'] },
-      { a: 'Black Widow', hint: 'Natasha Romanoff', alias: ['blackwidow', 'natasha romanoff', 'natalia romanova', 'romanoff'] },
-      { a: 'Hawkeye', hint: 'Clint Barton', alias: ['clint barton', 'barton'] },
-      { a: 'Black Panther', hint: 'T\'Challa', alias: ['blackpanther', 'tchalla', 't challa'] },
-      { a: 'Doctor Strange', hint: 'Stephen Strange', alias: ['dr strange', 'dr. strange', 'stephen strange', 'sorcerer supreme'] },
-      { a: 'Wolverine', hint: 'Logan / James Howlett', alias: ['logan', 'james howlett', 'howlett'] },
-      { a: 'Captain Marvel', hint: 'Carol Danvers', alias: ['carol danvers', 'ms marvel', 'captain marvel carol'] },
-      { a: 'Scarlet Witch', hint: 'Wanda Maximoff', alias: ['wanda maximoff', 'wanda', 'maximoff'] },
-      { a: 'Vision', hint: 'Vision', alias: ['the vision', 'jarvis'] },
-      { a: 'Ant-Man', hint: 'Scott Lang', alias: ['antman', 'ant man', 'scott lang', 'lang', 'hank pym'] },
-      { a: 'Daredevil', hint: 'Matt Murdock', alias: ['matt murdock', 'murdock', 'man without fear'] },
-      { a: 'Professor X', hint: 'Charles Xavier', alias: ['professor x', 'charles xavier', 'xavier', 'prof x'] },
-      { a: 'Storm', hint: 'Ororo Munroe', alias: ['ororo munroe', 'munroe'] },
-      { a: 'Cyclops', hint: 'Scott Summers', alias: ['scott summers', 'summers'] },
-      { a: 'Star-Lord', hint: 'Peter Quill', alias: ['star lord', 'starlord', 'peter quill', 'quill'] },
-      { a: 'Groot', hint: 'Groot', alias: ['i am groot', 'baby groot'] },
-      { a: 'Rocket Raccoon', hint: 'Rocket', alias: ['rocket', 'rocket racoon'] }
+      { a: 'Spider-Man', sub: 'Peter Parker', alias: ['spiderman', 'spider man', 'the spider-man', 'peter parker', 'parker'] },
+      { a: 'Iron Man', sub: 'Tony Stark', alias: ['ironman', 'iron man', 'tony stark', 'stark'] },
+      { a: 'Captain America', sub: 'Steve Rogers', alias: ['capt america', 'cap', 'steve rogers', 'rogers'] },
+      { a: 'Thor', sub: 'Thor Odinson', alias: ['thor odinson', 'god of thunder'] },
+      { a: 'Hulk', sub: 'Bruce Banner', alias: ['the hulk', 'bruce banner', 'banner', 'professor hulk'] },
+      { a: 'Black Widow', sub: 'Natasha Romanoff', alias: ['blackwidow', 'natasha romanoff', 'natalia romanova', 'romanoff'] },
+      { a: 'Hawkeye', sub: 'Clint Barton', alias: ['clint barton', 'barton'] },
+      { a: 'Black Panther', sub: 'T\'Challa', alias: ['blackpanther', 'tchalla', 't challa'] },
+      { a: 'Doctor Strange', sub: 'Stephen Strange', alias: ['dr strange', 'dr. strange', 'stephen strange', 'sorcerer supreme'] },
+      { a: 'Wolverine', sub: 'Logan / James Howlett', alias: ['logan', 'james howlett', 'howlett'] },
+      { a: 'Captain Marvel', sub: 'Carol Danvers', alias: ['carol danvers', 'ms marvel', 'captain marvel carol'] },
+      { a: 'Scarlet Witch', sub: 'Wanda Maximoff', alias: ['wanda maximoff', 'wanda', 'maximoff'] },
+      { a: 'Vision', alias: ['the vision', 'jarvis'] },
+      { a: 'Ant-Man', sub: 'Scott Lang', alias: ['antman', 'ant man', 'scott lang', 'lang', 'hank pym'] },
+      { a: 'Daredevil', sub: 'Matt Murdock', alias: ['matt murdock', 'murdock', 'man without fear'] },
+      { a: 'Professor X', sub: 'Charles Xavier', alias: ['professor x', 'charles xavier', 'xavier', 'prof x'] },
+      { a: 'Storm', sub: 'Ororo Munroe', alias: ['ororo munroe', 'munroe'] },
+      { a: 'Cyclops', sub: 'Scott Summers', alias: ['scott summers', 'summers'] },
+      { a: 'Star-Lord', sub: 'Peter Quill', alias: ['star lord', 'starlord', 'peter quill', 'quill'] },
+      { a: 'Groot', alias: ['i am groot', 'baby groot'] },
+      { a: 'Rocket Raccoon', alias: ['rocket', 'rocket racoon'] }
     ]},
     { name: 'Villains', items: [
-      { a: 'Thanos', hint: 'Thanos', alias: ['the mad titan', 'mad titan'] },
-      { a: 'Loki', hint: 'Loki Laufeyson', alias: ['loki laufeyson', 'god of mischief'] },
-      { a: 'Magneto', hint: 'Erik Lehnsherr', alias: ['erik lehnsherr', 'erik lensherr', 'max eisenhardt'] },
-      { a: 'Deadpool', hint: 'Wade Wilson', alias: ['wade wilson', 'merc with a mouth'] },
-      { a: 'Green Goblin', hint: 'Norman Osborn', alias: ['green goblin', 'norman osborn', 'osborn', 'goblin'] },
-      { a: 'Venom', hint: 'Eddie Brock', alias: ['eddie brock', 'brock', 'symbiote'] },
-      { a: 'Doctor Doom', hint: 'Victor von Doom', alias: ['dr doom', 'dr. doom', 'victor von doom', 'von doom', 'doom'] },
-      { a: 'Mystique', hint: 'Raven Darkhölme', alias: ['raven darkholme', 'raven darkhölme'] }
+      { a: 'Thanos', alias: ['the mad titan', 'mad titan'] },
+      { a: 'Loki', sub: 'Loki Laufeyson', alias: ['loki laufeyson', 'god of mischief'] },
+      { a: 'Magneto', sub: 'Erik Lehnsherr', alias: ['erik lehnsherr', 'erik lensherr', 'max eisenhardt'] },
+      { a: 'Deadpool', sub: 'Wade Wilson', alias: ['wade wilson', 'merc with a mouth'] },
+      { a: 'Green Goblin', sub: 'Norman Osborn', alias: ['green goblin', 'norman osborn', 'osborn', 'goblin'] },
+      { a: 'Venom', sub: 'Eddie Brock', alias: ['eddie brock', 'brock', 'symbiote'] },
+      { a: 'Doctor Doom', sub: 'Victor von Doom', alias: ['dr doom', 'dr. doom', 'victor von doom', 'von doom', 'doom'] },
+      { a: 'Mystique', sub: 'Raven Darkhölme', alias: ['raven darkholme', 'raven darkhölme'] }
     ]}
   ]
 },
@@ -2720,41 +3017,113 @@ window.QUIZZES = [
   category: 'Games',
   tags: ['Comics'],
   match: 'full',
+  hideSub: true,
   mode: 'timed',
   time: 420,
   cols: 'two',
   groups: [
     { name: 'Heroes', note: 'Justice League', items: [
-      { a: 'Superman', hint: 'Clark Kent', alias: ['clark kent', 'kent', 'kal-el', 'kal el', 'man of steel'] },
-      { a: 'Batman', hint: 'Bruce Wayne', alias: ['bruce wayne', 'wayne', 'the dark knight', 'dark knight', 'caped crusader'] },
-      { a: 'Wonder Woman', hint: 'Diana Prince', alias: ['wonderwoman', 'wonder woman', 'diana prince', 'prince', 'diana of themyscira'] },
-      { a: 'The Flash', hint: 'Barry Allen', alias: ['flash', 'barry allen', 'allen', 'wally west', 'jay garrick'] },
-      { a: 'Aquaman', hint: 'Arthur Curry', alias: ['arthur curry', 'curry', 'orin'] },
-      { a: 'Green Lantern', hint: 'Hal Jordan', alias: ['green lantern', 'greenlantern', 'hal jordan', 'jordan', 'john stewart', 'kyle rayner', 'guy gardner'] },
-      { a: 'Cyborg', hint: 'Victor Stone', alias: ['victor stone', 'stone'] },
-      { a: 'Green Arrow', hint: 'Oliver Queen', alias: ['greenarrow', 'green arrow', 'oliver queen', 'queen'] },
-      { a: 'Shazam', hint: 'Billy Batson', alias: ['billy batson', 'batson', 'captain marvel shazam'] },
-      { a: 'Nightwing', hint: 'Dick Grayson', alias: ['dick grayson', 'grayson', 'robin nightwing'] },
-      { a: 'Martian Manhunter', hint: 'J\'onn J\'onzz', alias: ['jon jonzz', 'jonn jonnz', 'john jones', 'martian manhunter'] },
-      { a: 'Supergirl', hint: 'Kara Zor-El', alias: ['kara zor-el', 'kara zorel', 'kara danvers'] },
-      { a: 'Batgirl', hint: 'Barbara Gordon', alias: ['barbara gordon', 'gordon', 'oracle'] },
-      { a: 'Robin', hint: 'Dick Grayson', alias: ['dick grayson', 'grayson', 'damian wayne', 'tim drake', 'jason todd'] }
+      { a: 'Superman', sub: 'Clark Kent', alias: ['clark kent', 'kent', 'kal-el', 'kal el', 'man of steel'] },
+      { a: 'Batman', sub: 'Bruce Wayne', alias: ['bruce wayne', 'wayne', 'the dark knight', 'dark knight', 'caped crusader'] },
+      { a: 'Wonder Woman', sub: 'Diana Prince', alias: ['wonderwoman', 'wonder woman', 'diana prince', 'prince', 'diana of themyscira'] },
+      { a: 'The Flash', sub: 'Barry Allen', alias: ['flash', 'barry allen', 'allen', 'wally west', 'jay garrick'] },
+      { a: 'Aquaman', sub: 'Arthur Curry', alias: ['arthur curry', 'curry', 'orin'] },
+      { a: 'Green Lantern', sub: 'Hal Jordan', alias: ['green lantern', 'greenlantern', 'hal jordan', 'jordan', 'john stewart', 'kyle rayner', 'guy gardner'] },
+      { a: 'Cyborg', sub: 'Victor Stone', alias: ['victor stone', 'stone'] },
+      { a: 'Green Arrow', sub: 'Oliver Queen', alias: ['greenarrow', 'green arrow', 'oliver queen', 'queen'] },
+      { a: 'Shazam', sub: 'Billy Batson', alias: ['billy batson', 'batson', 'captain marvel shazam'] },
+      { a: 'Nightwing', sub: 'Dick Grayson', alias: ['dick grayson', 'grayson', 'robin nightwing'] },
+      { a: 'Martian Manhunter', sub: 'J\'onn J\'onzz', alias: ['jon jonzz', 'jonn jonnz', 'john jones', 'martian manhunter'] },
+      { a: 'Supergirl', sub: 'Kara Zor-El', alias: ['kara zor-el', 'kara zorel', 'kara danvers'] },
+      { a: 'Batgirl', sub: 'Barbara Gordon', alias: ['barbara gordon', 'gordon', 'oracle'] },
+      { a: 'Robin', sub: 'Dick Grayson', alias: ['dick grayson', 'grayson', 'damian wayne', 'tim drake', 'jason todd'] }
     ]},
     { name: 'Villains', items: [
-      { a: 'Joker', hint: 'Joker', alias: ['the joker', 'clown prince of crime'] },
-      { a: 'Lex Luthor', hint: 'Lex Luthor', alias: ['luthor', 'alexander luthor'] },
-      { a: 'Harley Quinn', hint: 'Harleen Quinzel', alias: ['harley quinn', 'harleen quinzel', 'harley'] },
-      { a: 'Catwoman', hint: 'Selina Kyle', alias: ['cat woman', 'selina kyle', 'kyle'] },
-      { a: 'Poison Ivy', hint: 'Pamela Isley', alias: ['poison ivy', 'pamela isley', 'ivy'] },
-      { a: 'Riddler', hint: 'Edward Nygma', alias: ['the riddler', 'edward nygma', 'nygma', 'edward nigma'] },
-      { a: 'Two-Face', hint: 'Harvey Dent', alias: ['two face', 'twoface', 'harvey dent', 'dent'] },
-      { a: 'Darkseid', hint: 'Darkseid', alias: ['dark side', 'uxas'] },
-      { a: 'Doomsday', hint: 'Doomsday', alias: ['the ultimate'] },
-      { a: 'Brainiac', hint: 'Brainiac', alias: ['the collector of worlds'] },
-      { a: 'Penguin', hint: 'Oswald Cobblepot', alias: ['the penguin', 'oswald cobblepot', 'cobblepot'] },
-      { a: 'Bane', hint: 'Bane', alias: ['the man who broke the bat'] },
-      { a: 'Ra\'s al Ghul', hint: 'Ra\'s al Ghul', alias: ['ras al ghul', 'ras al ghoul', 'demons head', 'head of the demon'] },
-      { a: 'General Zod', hint: 'Dru-Zod', alias: ['zod', 'dru-zod', 'dru zod'] }
+      { a: 'Joker', alias: ['the joker', 'clown prince of crime'] },
+      { a: 'Lex Luthor', alias: ['luthor', 'alexander luthor'] },
+      { a: 'Harley Quinn', sub: 'Harleen Quinzel', alias: ['harley quinn', 'harleen quinzel', 'harley'] },
+      { a: 'Catwoman', sub: 'Selina Kyle', alias: ['cat woman', 'selina kyle', 'kyle'] },
+      { a: 'Poison Ivy', sub: 'Pamela Isley', alias: ['poison ivy', 'pamela isley', 'ivy'] },
+      { a: 'Riddler', sub: 'Edward Nygma', alias: ['the riddler', 'edward nygma', 'nygma', 'edward nigma'] },
+      { a: 'Two-Face', sub: 'Harvey Dent', alias: ['two face', 'twoface', 'harvey dent', 'dent'] },
+      { a: 'Darkseid', alias: ['dark side', 'uxas'] },
+      { a: 'Doomsday', alias: ['the ultimate'] },
+      { a: 'Brainiac', alias: ['the collector of worlds'] },
+      { a: 'Penguin', sub: 'Oswald Cobblepot', alias: ['the penguin', 'oswald cobblepot', 'cobblepot'] },
+      { a: 'Bane', alias: ['the man who broke the bat'] },
+      { a: 'Ra\'s al Ghul', alias: ['ras al ghul', 'ras al ghoul', 'demons head', 'head of the demon'] },
+      { a: 'General Zod', sub: 'Dru-Zod', alias: ['zod', 'dru-zod', 'dru zod'] }
+    ]}
+  ]
+},
+{
+  // Iconic Star Wars characters across the films and the big Disney+ shows. Vader and Anakin are one row.
+  slug: 'star-wars-characters',
+  title: 'Star Wars Characters',
+  sub: '33 icons from a galaxy far, far away',
+  blurb: 'The most iconic Star Wars characters, from the original trilogy to The Mandalorian. Darth Vader and Anakin count as one. First names and nicknames work.',
+  category: 'Movies',
+  tags: ['Star Wars'],
+  icon: '⭐',
+  match: 'full',
+  nope: {
+    skywalker: 'Which Skywalker? Use a first name.',
+    solo: 'Which Solo? Han, or Ben?',
+    fett: 'Which Fett? Boba or Jango?',
+    darth: 'Which Darth? Keep going.',
+    stormtrooper: 'Name a character, not a whole army.',
+    ewok: 'Name one!',
+    ewoks: 'Name one!',
+    wicket: 'Cute, but not on this list.',
+    jyn: 'Not on this list.',
+    jynerso: 'Not on this list.',
+    porg: 'Not on this list.',
+    porgs: 'Not on this list.',
+    k2so: 'Not on this list.',
+    r2: 'Keep going: R2-D2.'
+  },
+  mode: 'timed',
+  time: 420,
+  cols: 'two',
+  groups: [
+    { name: 'The original trilogy', items: [
+      { a: 'Luke Skywalker', alias: ['luke'] },
+      { a: 'Princess Leia', alias: ['leia', 'leia organa', 'general leia', 'leia skywalker', 'princess leia organa', 'lea'] },
+      { a: 'Han Solo', alias: ['han'] },
+      { a: 'Chewbacca', alias: ['chewie', 'chewbaca', 'chewbacca the wookiee'] },
+      { a: 'Obi-Wan Kenobi', alias: ['obi wan', 'obiwan', 'obi-wan', 'kenobi', 'ben kenobi', 'old ben'] },
+      { a: 'Yoda', alias: ['master yoda'] },
+      { a: 'Darth Vader', alias: ['vader', 'anakin', 'anakin skywalker', 'lord vader'] },
+      { a: 'R2-D2', alias: ['artoo', 'artoo-detoo'] },
+      { a: 'C-3PO', alias: ['threepio', 'see-threepio', '3po'] },
+      { a: 'Emperor Palpatine', alias: ['palpatine', 'the emperor', 'emperor', 'darth sidious', 'sidious', 'sheev palpatine', 'senator palpatine', 'chancellor palpatine'] },
+      { a: 'Lando Calrissian', alias: ['lando'] },
+      { a: 'Boba Fett', alias: ['boba'] },
+      { a: 'Jabba the Hutt', alias: ['jabba', 'jabba the hut'] },
+      { a: 'Grand Moff Tarkin', alias: ['tarkin', 'moff tarkin', 'governor tarkin'] },
+      { a: 'Admiral Ackbar', alias: ['ackbar', 'akbar', 'admiral akbar'] }
+    ]},
+    { name: 'The prequels', items: [
+      { a: 'Padmé Amidala', alias: ['padme', 'amidala', 'queen amidala', 'padme naberrie'] },
+      { a: 'Qui-Gon Jinn', alias: ['qui gon', 'quigon', 'qui-gon', 'qui gon jin'] },
+      { a: 'Mace Windu', alias: ['mace', 'windu'] },
+      { a: 'Darth Maul', alias: ['maul'] },
+      { a: 'Count Dooku', alias: ['dooku', 'darth tyranus', 'tyranus'] },
+      { a: 'General Grievous', alias: ['grievous', 'greivous', 'general greivous'] },
+      { a: 'Jango Fett', alias: ['jango'] },
+      { a: 'Jar Jar Binks', alias: ['jar jar', 'jarjar', 'jar-jar'] }
+    ]},
+    { name: 'Sequels and series', items: [
+      { a: 'Rey', alias: ['rey skywalker', 'rey palpatine', 'ray'] },
+      { a: 'Finn', alias: ['fn-2187', 'fn2187'] },
+      { a: 'Poe Dameron', alias: ['poe', 'dameron'] },
+      { a: 'Kylo Ren', alias: ['kylo', 'ben solo'] },
+      { a: 'BB-8' },
+      { a: 'Supreme Leader Snoke', alias: ['snoke'] },
+      { a: 'The Mandalorian', alias: ['mandalorian', 'mando', 'din djarin', 'djarin'] },
+      { a: 'Grogu', alias: ['baby yoda', 'the child'] },
+      { a: 'Ahsoka Tano', alias: ['ahsoka', 'asoka', 'ashoka', 'tano', 'snips'] },
+      { a: 'Cassian Andor', alias: ['cassian', 'andor'] }
     ]}
   ]
 },
@@ -3481,23 +3850,23 @@ window.QUIZZES = [
       { a: 'Estelle Costanza', hint: 'George\'s mother', alias: ['estelle', 'estell', 'estel'] },
       { a: 'Morty Seinfeld', hint: 'Jerry\'s dad, invented the beltless trench coat', alias: ['morty'] },
       { a: 'Helen Seinfeld', hint: 'Jerry\'s mom: "How could anyone not like him?"', alias: ['helen'] },
-      { a: 'Uncle Leo', hint: '"Hello!" Jerry\'s uncle', alias: ['leo', 'unkle leo'] }
+      { a: 'Uncle Leo', hint: '"Hello!" Jerry\'s mom\'s brother', alias: ['leo', 'unkle leo'] }
     ]},
     { name: 'Work and bosses', items: [
       { a: 'J. Peterman', hint: 'Catalog king, Elaine\'s boss', alias: ['peterman', 'j peterman', 'jacopo peterman', 'john peterman'] },
-      { a: 'George Steinbrenner', hint: 'George\'s boss with the Yankees', alias: ['steinbrenner', 'mr steinbrenner', 'steinbrener', 'stienbrenner', 'steinbrenor'] },
+      { a: 'George Steinbrenner', hint: 'The Yankees owner, seen only from behind', alias: ['steinbrenner', 'mr steinbrenner', 'steinbrener', 'stienbrenner', 'steinbrenor'] },
       { a: 'Mr. Lippman', hint: 'Elaine\'s boss at Pendant Publishing', alias: ['lippman', 'mr lippman', 'lipman', 'mr lipman', 'lippmann', 'lipmann'] },
       { a: 'Mr. Pitt', hint: 'Elaine\'s boss, eats Snickers with a fork', alias: ['pitt', 'justin pitt', 'mr pitt'] },
       { a: 'Mr. Wilhelm', hint: 'George\'s supervisor at the Yankees', alias: ['wilhelm', 'mr wilhelm', 'wilhem', 'wilhelmn', 'willhelm'] },
-      { a: 'Mr. Kruger', hint: 'George\'s boss at Kruger Industrial Smoothing', alias: ['kruger', 'mr kruger', 'krueger', 'mr krueger', 'kreuger', 'mr kreuger', 'krugar'] },
+      { a: 'Mr. Kruger', hint: 'George\'s boss at the industrial smoothing company', alias: ['kruger', 'mr kruger', 'krueger', 'mr krueger', 'kreuger', 'mr kreuger', 'krugar'] },
       { a: 'Russell Dalrymple', hint: 'NBC president, falls for Elaine', alias: ['dalrymple', 'russell', 'dalrimple', 'russel', 'russell dalrimple'] }
     ]},
     { name: 'Around the city', items: [
-      { a: 'Newman', hint: '"Hello, Newman." The mailman', alias: ['newmann', 'neuman'] },
+      { a: 'Newman', hint: 'Jerry\'s nemesis, the mailman', alias: ['newmann', 'neuman'] },
       { a: 'David Puddy', hint: 'Elaine\'s on-and-off boyfriend, face painter', alias: ['puddy', 'puddie', 'david puddie'] },
       { a: 'Susan Ross', hint: 'George\'s fiancée (the envelopes)', alias: ['susan', 'susan biddle ross'] },
       { a: 'Jackie Chiles', hint: 'Lawyer: "outrageous, egregious, preposterous"', alias: ['jackie', 'chiles', 'childs', 'jackie childs'] },
-      { a: 'The Soup Nazi', hint: '"No soup for you!"', alias: ['soup nazi', 'yev kassem'] },
+      { a: 'The Soup Nazi', hint: 'The strict chef: "Come back, one year!"', alias: ['soup nazi', 'yev kassem'] },
       { a: 'Kenny Bania', hint: 'Hack comic who loves Jerry', alias: ['bania', 'kenny', 'banya', 'bannia', 'kenny banya'] },
       { a: 'Jack Klompus', hint: 'Morty\'s condo rival in Florida', alias: ['klompus', 'jack', 'klompas', 'klumpus', 'klompis'] },
       { a: 'Babu Bhatt', hint: '"You are a very, very bad man!"', alias: ['babu', 'babu bhat', 'baboo'] },
@@ -3533,7 +3902,7 @@ window.QUIZZES = [
       { a: 'Tyler James', hint: 'Popular big brother, secret math genius', alias: ['tyler'] },
       { a: 'Chloe James', hint: 'The youngest, hides candy everywhere', alias: ['chloe'] },
       { a: 'Bennett James', hint: 'Dad, a child psychologist', alias: ['bennett', 'bennet'] },
-      { a: 'Ellen Jennings', hint: 'Mom: "Good one, Ellen!"', alias: ['ellen'] }
+      { a: 'Ellen Jennings', hint: 'Avery\'s mom, now married to Bennett', alias: ['ellen'] }
     ]},
     { name: 'Friends and neighbors', items: [
       { a: 'Lindsay', hint: 'Avery\'s best friend, always in a hat', alias: ['lindsey'] },
@@ -3651,6 +4020,51 @@ window.QUIZZES = [
       { a: '3 John', rk: '64', alias: ['3rd john', 'third john', 'iii john'] },
       { a: 'Jude', rk: '65' },
       { a: 'Revelation', rk: '66', alias: ['revelations', 'apocalypse', 'revelation of john'] }
+    ]}
+  ]
+},
+{
+  // The Twelve, per Matthew 10:2–4 (with Mark 3, Luke 6 and Acts 1). Two Jameses and two Simons: the name alone asks which one.
+  slug: 'twelve-disciples',
+  title: 'The 12 Disciples',
+  sub: 'Name all 12 apostles',
+  blurb: 'The twelve apostles Jesus chose, as listed in Matthew 10. Two are named James and two Simon, so say which. Other names they go by (Levi, Nathanael, Jude) count too.',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '✝️',
+  match: 'full',
+  hideSub: true,
+  nope: {
+    james: 'There are two Jameses. Say which (son of Zebedee, or son of Alphaeus).',
+    simon: 'There are two Simons. Say which (Peter, or the Zealot).',
+    matthias: 'Close! He replaced Judas in Acts 1, after the Twelve were chosen.',
+    paul: 'An apostle, but not one of the Twelve.',
+    saul: 'An apostle (Paul), but not one of the Twelve.',
+    barnabas: 'An apostle in Acts, but not one of the Twelve.',
+    mary: 'A close follower, but not one of the Twelve.',
+    marymagdalene: 'A close follower, but not one of the Twelve.',
+    mark: 'He wrote a Gospel, but wasn\'t one of the Twelve.',
+    luke: 'He wrote a Gospel, but wasn\'t one of the Twelve.',
+    lazarus: 'A friend of Jesus, but not one of the Twelve.',
+    johnthebaptist: 'Jesus\'s cousin, but not one of the Twelve.'
+  },
+  mode: 'timed',
+  time: 150,
+  cols: 'single',
+  groups: [
+    { name: 'The Twelve', note: 'Matthew 10', items: [
+      { a: 'Peter', sub: 'Simon Peter, the fisherman', alias: ['simon peter', 'saint peter', 'st peter', 'cephas', 'simon son of jonah', 'petros'] },
+      { a: 'Andrew', sub: 'Peter\'s brother', alias: ['saint andrew', 'st andrew'] },
+      { a: 'James, son of Zebedee', sub: 'John\'s brother, "the Greater"', alias: ['james of zebedee', 'james zebedee', 'zebedee', 'james the greater', 'james the great', 'james the elder', 'james brother of john', 'james the brother of john', 'saint james', 'st james'] },
+      { a: 'John', sub: 'Son of Zebedee, "the beloved disciple"', alias: ['john son of zebedee', 'john the apostle', 'john the beloved', 'apostle john', 'saint john', 'st john', 'john the evangelist'] },
+      { a: 'Philip', sub: 'From Bethsaida', alias: ['phillip', 'saint philip', 'st philip', 'philip the apostle'] },
+      { a: 'Bartholomew', sub: 'Also called Nathanael', alias: ['nathanael', 'nathaniel', 'bartholemew', 'bartolomew', 'nathanael bartholomew', 'saint bartholomew'] },
+      { a: 'Thomas', sub: '"Doubting Thomas," called Didymus', alias: ['doubting thomas', 'didymus', 'thomas didymus', 'saint thomas', 'st thomas'] },
+      { a: 'Matthew', sub: 'The tax collector, also called Levi', alias: ['levi', 'matthew levi', 'levi matthew', 'matthew the tax collector', 'saint matthew', 'st matthew', 'mathew'] },
+      { a: 'James, son of Alphaeus', sub: '"James the Less"', alias: ['james of alphaeus', 'james alphaeus', 'alphaeus', 'alpheus', 'james son of alpheus', 'james the less', 'james the lesser', 'james the younger', 'james the minor', 'little james'] },
+      { a: 'Thaddaeus', sub: 'Also called Jude, or Judas son of James', alias: ['jude', 'thadeus', 'thaddeus', 'thadaeus', 'jude thaddeus', 'judas thaddeus', 'judas son of james', 'jude son of james', 'judas not iscariot', 'lebbaeus', 'labbaeus', 'saint jude', 'st jude', 'jude the apostle'] },
+      { a: 'Simon the Zealot', sub: 'Also called the Canaanite', alias: ['simon zealot', 'zealot', 'simon the zealous', 'simon zelotes', 'zelotes', 'simon the canaanite', 'simon the cananaean', 'simon the cananean', 'canaanite'] },
+      { a: 'Judas Iscariot', sub: 'Betrayed Jesus', alias: ['judas', 'iscariot', 'judas the betrayer'] }
     ]}
   ]
 },
@@ -4420,6 +4834,89 @@ window.QUIZZES = [
       { a: 'Frosted Mini-Wheats', rk: '8', hint: 'Kellogg\'s · 71.3M boxes', alias: ['mini wheats', 'frosted mini wheats', 'miniwheats', 'mini-wheats'] },
       { a: 'Life', rk: '9', hint: 'Quaker · 58.1M boxes', alias: ['life cereal', 'cinnamon life'] },
       { a: 'Fruity Pebbles', rk: '10', hint: 'Post · 54.1M boxes', alias: ['pebbles', 'fruity pebble'] }
+    ]}
+  ]
+},
+{
+  // Classic U.S. candy bars, grouped by who makes them in the U.S. today (Hershey makes Kit Kat and Caramello under license). No reliable bar-by-bar sales ranking exists publicly, so this isn't ranked.
+  slug: 'candy-bars',
+  title: 'Classic Candy Bars',
+  sub: 'Name 31, grouped by maker',
+  blurb: 'The classic candy bars on U.S. shelves, grouped by the company that makes them here today. The maker is your only clue.',
+  category: 'Food & Drink',
+  tags: ['Candy', 'Companies'],
+  icon: '🍫',
+  match: 'full',
+  nope: {
+    mms: 'Delicious, but not a candy bar.',
+    mandms: 'Delicious, but not a candy bar.',
+    skittles: 'Delicious, but not a candy bar.',
+    starburst: 'Delicious, but not a candy bar.',
+    rolo: 'Delicious, but not a candy bar.',
+    rolos: 'Delicious, but not a candy bar.',
+    whoppers: 'Delicious, but not a candy bar.',
+    milkduds: 'Delicious, but not a candy bar.',
+    twizzlers: 'Delicious, but not a candy bar.',
+    hersheyskisses: 'Delicious, but not a candy bar.',
+    kisses: 'Delicious, but not a candy bar.',
+    peanutmms: 'Delicious, but not a candy bar.',
+    yorkpeppermintpattie: 'Delicious, but not a candy bar.',
+    york: 'Delicious, but not a candy bar.',
+    reesespieces: 'Delicious, but not a candy bar.',
+    marsbar: 'Long gone from U.S. shelves (it\'s Snickers Almond now).',
+    mars: 'Long gone from U.S. shelves (it\'s Snickers Almond now).',
+    snickersalmond: 'Not on this list. Plain Snickers is!',
+    dairymilk: 'A British favorite, not on this list.',
+    cadburydairymilk: 'A British favorite, not on this list.',
+    mrbig: 'A Canadian one! Not on this list.',
+    aero: 'Not on this list.',
+    lindt: 'Not on this list.',
+    ghirardelli: 'Not on this list.',
+    nestle: 'Name a bar. (Nestlé sold its U.S. candy to Ferrero.)',
+    hershey: 'Name a bar. Hershey\'s plain milk chocolate bar counts: try "Hershey bar."'
+  },
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Hershey', note: '15', items: [
+      { a: 'Hershey\'s Milk Chocolate', alias: ['hersheys', 'hershey bar', 'hersheys bar', 'hershey\'s bar', 'hersheys milk chocolate bar', 'hershey\'s milk chocolate bar', 'hershey milk chocolate'] },
+      { a: 'Hershey\'s Cookies \'n\' Creme', alias: ['cookies n creme', 'cookies and cream', 'cookies n cream', 'cookies and creme', 'hersheys cookies and cream', 'hersheys cookies n cream'] },
+      { a: 'Kit Kat' },
+      { a: 'Reese\'s Peanut Butter Cups', alias: ['reeses', 'reese\'s', 'reeses cups', 'reese cups', 'peanut butter cups', 'reeses peanut butter cup', 'pb cups', 'reeses pb cups'] },
+      { a: 'Reese\'s Fast Break', alias: ['fast break', 'fastbreak'] },
+      { a: 'Reese\'s Take 5', alias: ['take 5', 'take five', 'reeses take five'] },
+      { a: 'Almond Joy' },
+      { a: 'Mounds' },
+      { a: 'PayDay' },
+      { a: 'Mr. Goodbar', alias: ['mister goodbar', 'goodbar', 'good bar'] },
+      { a: 'Krackel', alias: ['krakel', 'crackel'] },
+      { a: 'Whatchamacallit', alias: ['watchamacallit', 'whatchamacalit', 'whatchamacallit bar'] },
+      { a: 'Heath', alias: ['heath bar'] },
+      { a: 'Zero', alias: ['zero bar'] },
+      { a: 'Caramello', alias: ['cadbury caramello', 'caramelo'] }
+    ]},
+    { name: 'Mars', note: '4', items: [
+      { a: 'Snickers' },
+      { a: 'Twix' },
+      { a: 'Milky Way' },
+      { a: '3 Musketeers', alias: ['three musketeers', '3 muskateers', 'three muskateers', 'musketeers'] }
+    ]},
+    { name: 'Ferrero', note: '7', items: [
+      { a: 'Butterfinger' },
+      { a: 'Baby Ruth', alias: ['babe ruth'] },
+      { a: 'Crunch', alias: ['nestle crunch', 'crunch bar', 'nestlé crunch'] },
+      { a: '100 Grand', alias: ['hundred grand', 'one hundred grand', '100 grand bar', '$100,000 bar', '100000 bar'] },
+      { a: 'Oh Henry!', alias: ['o henry'] },
+      { a: 'Kinder Bueno', alias: ['bueno', 'kinder bueno bar'] },
+      { a: 'Chunky', alias: ['chunky bar'] }
+    ]},
+    { name: 'Everyone else', note: '5', items: [
+      { a: 'Toblerone' },
+      { a: 'Charleston Chew', alias: ['charleston chews'] },
+      { a: 'Clark Bar', alias: ['clark'] },
+      { a: 'Abba-Zaba', alias: ['aba zaba'] },
+      { a: 'Big Hunk' }
     ]}
   ]
 },
