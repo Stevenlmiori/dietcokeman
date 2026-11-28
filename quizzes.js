@@ -38,12 +38,12 @@
    category or tag here first, then use it. Sports tags go league, sport,
    then kind; business tags go market, then kind. */
 window.TAXONOMY = {
-  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Culture'],
+  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Culture', 'Bible'],
   tags: {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -3554,6 +3554,106 @@ window.QUIZZES = [
   ]
 },
 
+{
+  // The 66 books of the Protestant canon in order, grouped by section. No hints; rows are numbered 1–66.
+  // Steven asked for it. Typing "Samuel", "Kings", "Corinthians" (etc.) alone fills both books; John alone is the Gospel.
+  slug: 'books-of-the-bible',
+  title: 'Books of the Bible',
+  sub: 'Name all 66',
+  blurb: 'Every book of the Bible, Genesis to Revelation, grouped by section (the 66-book Protestant canon). For numbered books like 1 and 2 Samuel, the name alone fills both.',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '📖',
+  match: 'full',
+  nope: { tobit: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', judith: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', maccabees: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', '1maccabees': 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', '2maccabees': 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', wisdom: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', wisdomofsolomon: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', sirach: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', ecclesiasticus: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', baruch: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.', gospel: 'Name the four Gospels one at a time.', solomon: 'Not quite. Think Song of…' },
+  mode: 'timed',
+  time: 600,
+  cols: 'multi',
+  groups: [
+    { name: 'Old Testament: Law', note: '5 books', items: [
+      { a: 'Genesis', rk: '1' },
+      { a: 'Exodus', rk: '2' },
+      { a: 'Leviticus', rk: '3' },
+      { a: 'Numbers', rk: '4' },
+      { a: 'Deuteronomy', rk: '5', alias: ['deutoronomy', 'deuteronomey'] }
+    ]},
+    { name: 'Old Testament: History', note: '12 books', items: [
+      { a: 'Joshua', rk: '6' },
+      { a: 'Judges', rk: '7' },
+      { a: 'Ruth', rk: '8' },
+      { a: '1 Samuel', rk: '9', alias: ['1st samuel', 'first samuel', 'i samuel', 'samuel'] },
+      { a: '2 Samuel', rk: '10', alias: ['2nd samuel', 'second samuel', 'ii samuel', 'samuel'] },
+      { a: '1 Kings', rk: '11', alias: ['1st kings', 'first kings', 'i kings', 'kings'] },
+      { a: '2 Kings', rk: '12', alias: ['2nd kings', 'second kings', 'ii kings', 'kings'] },
+      { a: '1 Chronicles', rk: '13', alias: ['1st chronicles', 'first chronicles', 'i chronicles', 'chronicles'] },
+      { a: '2 Chronicles', rk: '14', alias: ['2nd chronicles', 'second chronicles', 'ii chronicles', 'chronicles'] },
+      { a: 'Ezra', rk: '15' },
+      { a: 'Nehemiah', rk: '16' },
+      { a: 'Esther', rk: '17' }
+    ]},
+    { name: 'Old Testament: Poetry & Wisdom', note: '5 books', items: [
+      { a: 'Job', rk: '18' },
+      { a: 'Psalms', rk: '19', alias: ['psalm', 'psalter'] },
+      { a: 'Proverbs', rk: '20' },
+      { a: 'Ecclesiastes', rk: '21', alias: ['ecclesiates', 'eclesiastes'] },
+      { a: 'Song of Solomon', rk: '22', alias: ['song of songs', 'songs of solomon', 'canticles', 'songs'] }
+    ]},
+    { name: 'Old Testament: Major Prophets', note: '5 books', items: [
+      { a: 'Isaiah', rk: '23' },
+      { a: 'Jeremiah', rk: '24' },
+      { a: 'Lamentations', rk: '25', alias: ['lamentation'] },
+      { a: 'Ezekiel', rk: '26', alias: ['ezekial'] },
+      { a: 'Daniel', rk: '27' }
+    ]},
+    { name: 'Old Testament: Minor Prophets', note: '12 books', items: [
+      { a: 'Hosea', rk: '28' },
+      { a: 'Joel', rk: '29' },
+      { a: 'Amos', rk: '30' },
+      { a: 'Obadiah', rk: '31' },
+      { a: 'Jonah', rk: '32' },
+      { a: 'Micah', rk: '33' },
+      { a: 'Nahum', rk: '34', alias: ['nahim'] },
+      { a: 'Habakkuk', rk: '35', alias: ['habbakuk', 'habakuk', 'habbakkuk'] },
+      { a: 'Zephaniah', rk: '36', alias: ['zepheniah'] },
+      { a: 'Haggai', rk: '37' },
+      { a: 'Zechariah', rk: '38', alias: ['zachariah', 'zecharia'] },
+      { a: 'Malachi', rk: '39' }
+    ]},
+    { name: 'New Testament: Gospels & Acts', note: '5 books', items: [
+      { a: 'Matthew', rk: '40' },
+      { a: 'Mark', rk: '41' },
+      { a: 'Luke', rk: '42' },
+      { a: 'John', rk: '43' },
+      { a: 'Acts', rk: '44', alias: ['acts of the apostles'] }
+    ]},
+    { name: 'New Testament: Paul\'s Letters', note: '13 books', items: [
+      { a: 'Romans', rk: '45' },
+      { a: '1 Corinthians', rk: '46', alias: ['1st corinthians', 'first corinthians', 'i corinthians', 'corinthians'] },
+      { a: '2 Corinthians', rk: '47', alias: ['2nd corinthians', 'second corinthians', 'ii corinthians', 'corinthians'] },
+      { a: 'Galatians', rk: '48' },
+      { a: 'Ephesians', rk: '49' },
+      { a: 'Philippians', rk: '50', alias: ['phillipians', 'philipians', 'phillippians'] },
+      { a: 'Colossians', rk: '51', alias: ['collosians', 'colosians'] },
+      { a: '1 Thessalonians', rk: '52', alias: ['1st thessalonians', 'first thessalonians', 'i thessalonians', 'thessalonians'] },
+      { a: '2 Thessalonians', rk: '53', alias: ['2nd thessalonians', 'second thessalonians', 'ii thessalonians', 'thessalonians'] },
+      { a: '1 Timothy', rk: '54', alias: ['1st timothy', 'first timothy', 'i timothy', 'timothy'] },
+      { a: '2 Timothy', rk: '55', alias: ['2nd timothy', 'second timothy', 'ii timothy', 'timothy'] },
+      { a: 'Titus', rk: '56' },
+      { a: 'Philemon', rk: '57' }
+    ]},
+    { name: 'New Testament: General Letters & Prophecy', note: '9 books', items: [
+      { a: 'Hebrews', rk: '58' },
+      { a: 'James', rk: '59' },
+      { a: '1 Peter', rk: '60', alias: ['1st peter', 'first peter', 'i peter', 'peter'] },
+      { a: '2 Peter', rk: '61', alias: ['2nd peter', 'second peter', 'ii peter', 'peter'] },
+      { a: '1 John', rk: '62', alias: ['1st john', 'first john', 'i john'] },
+      { a: '2 John', rk: '63', alias: ['2nd john', 'second john', 'ii john'] },
+      { a: '3 John', rk: '64', alias: ['3rd john', 'third john', 'iii john'] },
+      { a: 'Jude', rk: '65' },
+      { a: 'Revelation', rk: '66', alias: ['revelations', 'apocalypse', 'revelation of john'] }
+    ]}
+  ]
+},
 {
   // Source: Social Security Administration, Popular Baby Names, 2025 (ssa.gov/oact/babynames, top 50 by number of births).
   // Steven: no hints, alphabetical order. Rank and births show once a name is found (hideSub).
