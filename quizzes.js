@@ -38,12 +38,12 @@
    category or tag here first, then use it. Sports tags go league, sport,
    then kind; business tags go market, then kind. */
 window.TAXONOMY = {
-  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science'],
+  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Culture'],
   tags: {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -3555,6 +3555,200 @@ window.QUIZZES = [
 },
 
 {
+  // Source: Social Security Administration, Popular Baby Names, 2025 (ssa.gov/oact/babynames, top 50 by number of births).
+  // Steven: no hints, alphabetical order. Rank and births show once a name is found (hideSub).
+  // Exact spellings only (match full): Sophia and Sofia are separate names on the girls' list.
+  slug: 'top-baby-boy-names-2025',
+  title: 'Top 25 Boy Names: 2025',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby boys born in the U.S. in 2025, from Social Security card applications. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names'],
+  icon: '👶',
+  match: 'full',
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Benjamin', sub: '#11 · 9,762 babies' },
+      { a: 'Daniel', sub: '#22 · 8,085 babies' },
+      { a: 'Elias', sub: '#13 · 8,837 babies' },
+      { a: 'Elijah', sub: '#7 · 11,111 babies' },
+      { a: 'Ethan', sub: '#24 · 7,852 babies' },
+      { a: 'Ezra', sub: '#20 · 8,126 babies' },
+      { a: 'Henry', sub: '#5 · 12,020 babies' },
+      { a: 'Hudson', sub: '#17 · 8,583 babies' },
+      { a: 'Jack', sub: '#15 · 8,748 babies' },
+      { a: 'James', sub: '#6 · 11,945 babies' },
+      { a: 'John', sub: '#23 · 8,027 babies' },
+      { a: 'Julian', sub: '#25 · 7,603 babies' },
+      { a: 'Leo', sub: '#19 · 8,173 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Levi', sub: '#12 · 9,642 babies' },
+      { a: 'Liam', sub: '#1 · 20,818 babies' },
+      { a: 'Luca', sub: '#14 · 8,759 babies' },
+      { a: 'Lucas', sub: '#10 · 10,219 babies' },
+      { a: 'Mateo', sub: '#8 · 11,045 babies', alias: ['matteo'] },
+      { a: 'Michael', sub: '#21 · 8,094 babies' },
+      { a: 'Noah', sub: '#2 · 20,358 babies' },
+      { a: 'Oliver', sub: '#3 · 14,939 babies' },
+      { a: 'Samuel', sub: '#18 · 8,334 babies' },
+      { a: 'Sebastian', sub: '#16 · 8,605 babies', alias: ['sebastien'] },
+      { a: 'Theodore', sub: '#4 · 13,355 babies', alias: ['theo'] },
+      { a: 'William', sub: '#9 · 10,545 babies' }
+    ]}
+  ]
+},
+{
+  // Source: Social Security Administration, Popular Baby Names, 2025 (ssa.gov/oact/babynames, top 50 by number of births).
+  // Steven: no hints, alphabetical order. Rank and births show once a name is found (hideSub).
+  // Exact spellings only (match full): Sophia and Sofia are separate names on the girls' list.
+  slug: 'top-baby-girl-names-2025',
+  title: 'Top 25 Girl Names: 2025',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby girls born in the U.S. in 2025, from Social Security card applications. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names'],
+  icon: '👶',
+  match: 'full',
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Ailany', sub: '#14 · 7,136 babies', alias: ['ailani'] },
+      { a: 'Amelia', sub: '#4 · 12,699 babies' },
+      { a: 'Aurora', sub: '#15 · 7,065 babies' },
+      { a: 'Ava', sub: '#11 · 7,732 babies' },
+      { a: 'Camila', sub: '#19 · 6,591 babies' },
+      { a: 'Charlotte', sub: '#2 · 13,400 babies' },
+      { a: 'Chloe', sub: '#23 · 6,203 babies' },
+      { a: 'Eleanor', sub: '#12 · 7,649 babies' },
+      { a: 'Eliana', sub: '#10 · 8,191 babies' },
+      { a: 'Elizabeth', sub: '#17 · 6,760 babies' },
+      { a: 'Ellie', sub: '#24 · 6,176 babies' },
+      { a: 'Emma', sub: '#3 · 12,754 babies' },
+      { a: 'Evelyn', sub: '#8 · 9,123 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Harper', sub: '#16 · 6,792 babies' },
+      { a: 'Hazel', sub: '#21 · 6,318 babies' },
+      { a: 'Isabella', sub: '#7 · 10,666 babies' },
+      { a: 'Lily', sub: '#18 · 6,673 babies', alias: ['lilly'] },
+      { a: 'Lucy', sub: '#25 · 6,176 babies' },
+      { a: 'Mia', sub: '#6 · 11,078 babies' },
+      { a: 'Nora', sub: '#20 · 6,380 babies', alias: ['norah'] },
+      { a: 'Olivia', sub: '#1 · 13,544 babies' },
+      { a: 'Penelope', sub: '#22 · 6,225 babies' },
+      { a: 'Sofia', sub: '#9 · 8,252 babies' },
+      { a: 'Sophia', sub: '#5 · 12,561 babies' },
+      { a: 'Violet', sub: '#13 · 7,546 babies' }
+    ]}
+  ]
+},
+
+{
+  // Source: Social Security Administration, Popular Baby Names, 1960 (ssa.gov/oact/babynames, top 50 by number of births).
+  // Steven: the 2025 lists plus an old year. Same format: no hints, A–Z, rank shows once found.
+  // match full, exact spellings: Debra, Deborah and Debbie are three separate names on the girls' list.
+  slug: 'top-baby-boy-names-1960',
+  title: 'Top 25 Boy Names: 1960',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby boys born in the U.S. in 1960, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { stephen: 'Close! This one is spelled with a v.', jeff: 'Use the full name.', greg: 'Use the full name.', tim: 'Use the full name.', mike: 'Use the full name.', tom: 'Use the full name.', bob: 'Use the full name.', jim: 'Use the full name.', steve: 'Use the full name.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Anthony', sub: '#25 · 19,499 babies' },
+      { a: 'Brian', sub: '#20 · 22,000 babies' },
+      { a: 'Charles', sub: '#13 · 29,677 babies' },
+      { a: 'Daniel', sub: '#17 · 25,945 babies' },
+      { a: 'David', sub: '#1 · 85,929 babies' },
+      { a: 'Donald', sub: '#19 · 22,744 babies' },
+      { a: 'Gary', sub: '#22 · 21,693 babies' },
+      { a: 'Gregory', sub: '#24 · 20,304 babies' },
+      { a: 'James', sub: '#3 · 76,815 babies' },
+      { a: 'Jeffrey', sub: '#14 · 28,841 babies' },
+      { a: 'John', sub: '#4 · 76,096 babies' },
+      { a: 'Joseph', sub: '#12 · 29,749 babies' },
+      { a: 'Kenneth', sub: '#16 · 27,701 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Kevin', sub: '#15 · 28,400 babies' },
+      { a: 'Mark', sub: '#6 · 58,727 babies' },
+      { a: 'Michael', sub: '#2 · 84,153 babies' },
+      { a: 'Paul', sub: '#18 · 25,642 babies' },
+      { a: 'Richard', sub: '#8 · 43,553 babies' },
+      { a: 'Robert', sub: '#5 · 72,357 babies' },
+      { a: 'Ronald', sub: '#21 · 21,714 babies' },
+      { a: 'Scott', sub: '#23 · 21,606 babies' },
+      { a: 'Steven', sub: '#10 · 33,878 babies' },
+      { a: 'Thomas', sub: '#9 · 39,278 babies' },
+      { a: 'Timothy', sub: '#11 · 30,498 babies' },
+      { a: 'William', sub: '#7 · 49,361 babies' }
+    ]}
+  ]
+},
+{
+  // Source: Social Security Administration, Popular Baby Names, 1960 (ssa.gov/oact/babynames, top 50 by number of births).
+  // Steven: the 2025 lists plus an old year. Same format: no hints, A–Z, rank shows once found.
+  // match full, exact spellings: Debra, Deborah and Debbie are three separate names on the girls' list.
+  slug: 'top-baby-girl-names-1960',
+  title: 'Top 25 Girl Names: 1960',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby girls born in the U.S. in 1960, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { cathy: 'Close! This one starts with a K.', kathleen: 'Not quite. Think shorter.', sue: 'Use the full name.', pam: 'Use the full name.', liz: 'Use the full name.', patty: 'Not quite. Use the full name.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Barbara', sub: '#12 · 24,454 babies' },
+      { a: 'Brenda', sub: '#13 · 23,963 babies' },
+      { a: 'Carol', sub: '#23 · 17,463 babies' },
+      { a: 'Cheryl', sub: '#17 · 19,120 babies' },
+      { a: 'Cynthia', sub: '#9 · 26,706 babies' },
+      { a: 'Debbie', sub: '#24 · 17,067 babies' },
+      { a: 'Deborah', sub: '#10 · 25,266 babies' },
+      { a: 'Debra', sub: '#8 · 26,732 babies' },
+      { a: 'Diane', sub: '#22 · 17,909 babies', alias: ['dianne'] },
+      { a: 'Donna', sub: '#5 · 34,138 babies' },
+      { a: 'Elizabeth', sub: '#18 · 18,859 babies' },
+      { a: 'Karen', sub: '#4 · 36,378 babies' },
+      { a: 'Kathy', sub: '#21 · 18,478 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Laura', sub: '#25 · 17,060 babies' },
+      { a: 'Linda', sub: '#3 · 37,316 babies' },
+      { a: 'Lisa', sub: '#6 · 33,693 babies' },
+      { a: 'Lori', sub: '#20 · 18,690 babies', alias: ['lorie'] },
+      { a: 'Mary', sub: '#1 · 51,472 babies' },
+      { a: 'Nancy', sub: '#15 · 21,891 babies' },
+      { a: 'Pamela', sub: '#14 · 22,092 babies' },
+      { a: 'Patricia', sub: '#7 · 32,113 babies' },
+      { a: 'Sandra', sub: '#11 · 24,572 babies' },
+      { a: 'Sharon', sub: '#16 · 20,414 babies' },
+      { a: 'Susan', sub: '#2 · 39,208 babies' },
+      { a: 'Teresa', sub: '#19 · 18,839 babies' }
+    ]}
+  ]
+},{
   // UN M49 "Europe" region: 43 UN member states plus the Holy See (observer) = 44. Grouped by M49 subregion.
   // Cyprus, Turkey, Georgia, Armenia, Azerbaijan are Western Asia in M49 (they are on the Asia quiz); Kazakhstan is Central Asia; Kosovo is not a UN member.
   slug: 'europe-countries',
