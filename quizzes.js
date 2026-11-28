@@ -3652,6 +3652,198 @@ window.QUIZZES = [
 },
 
 {
+  // Source: Social Security Administration, Popular Baby Names, 2000 (ssa.gov/oact/babynames, top 30 by number of births).
+  // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
+  slug: 'top-baby-boy-names-2000',
+  title: 'Top 25 Boy Names: 2000',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby boys born in the U.S. in 2000, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { jake: 'Use the full name.', mike: 'Use the full name.', matt: 'Use the full name.', josh: 'Use the full name.', chris: 'Use the full name.', nick: 'Use the full name.', andy: 'Use the full name.', joe: 'Use the full name.', dan: 'Use the full name.', will: 'Use the full name.', zach: 'Use the full name.', zack: 'Use the full name.', alex: 'Use the full name.', jon: 'Use the full name.', tony: 'Use the full name.', jim: 'Use the full name.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Alexander', sub: '#20 · 17,290 babies' },
+      { a: 'Andrew', sub: '#7 · 23,658 babies' },
+      { a: 'Anthony', sub: '#17 · 19,656 babies' },
+      { a: 'Austin', sub: '#23 · 15,947 babies' },
+      { a: 'Brandon', sub: '#12 · 20,337 babies' },
+      { a: 'Christian', sub: '#22 · 16,059 babies' },
+      { a: 'Christopher', sub: '#5 · 24,936 babies' },
+      { a: 'Daniel', sub: '#9 · 22,338 babies' },
+      { a: 'David', sub: '#16 · 19,787 babies' },
+      { a: 'Dylan', sub: '#24 · 15,405 babies' },
+      { a: 'Ethan', sub: '#25 · 15,226 babies' },
+      { a: 'Jacob', sub: '#1 · 34,492 babies' },
+      { a: 'James', sub: '#18 · 17,991 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'John', sub: '#14 · 20,115 babies' },
+      { a: 'Jonathan', sub: '#21 · 16,888 babies' },
+      { a: 'Joseph', sub: '#8 · 22,844 babies' },
+      { a: 'Joshua', sub: '#4 · 27,543 babies' },
+      { a: 'Justin', sub: '#19 · 17,784 babies' },
+      { a: 'Matthew', sub: '#3 · 28,580 babies' },
+      { a: 'Michael', sub: '#2 · 32,045 babies' },
+      { a: 'Nicholas', sub: '#6 · 24,653 babies' },
+      { a: 'Ryan', sub: '#13 · 20,269 babies' },
+      { a: 'Tyler', sub: '#10 · 21,506 babies' },
+      { a: 'William', sub: '#11 · 20,669 babies' },
+      { a: 'Zachary', sub: '#15 · 19,852 babies' }
+    ]}
+  ]
+},
+{
+  // Source: Social Security Administration, Popular Baby Names, 2000 (ssa.gov/oact/babynames, top 30 by number of births).
+  // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
+  slug: 'top-baby-girl-names-2000',
+  title: 'Top 25 Girl Names: 2000',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby girls born in the U.S. in 2000, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { sara: 'Close! The top-25 spelling has an h.', hanna: 'Close! This one ends in an h.', sidney: 'Close! This one is spelled with a y.', sam: 'Use the full name.', liz: 'Use the full name.', abby: 'Use the full name.', alex: 'Use the full name.', tori: 'Use the full name.', meg: 'Use the full name.', maddie: 'Use the full name.', madeline: 'Not quite. Think Madison.', allison: 'Not quite.', alissa: 'Close! This one is spelled with a y.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Abigail', sub: '#14 · 13,094 babies' },
+      { a: 'Alexis', sub: '#6 · 17,631 babies' },
+      { a: 'Alyssa', sub: '#12 · 13,553 babies' },
+      { a: 'Anna', sub: '#22 · 10,613 babies' },
+      { a: 'Ashley', sub: '#4 · 18,000 babies' },
+      { a: 'Brianna', sub: '#15 · 12,880 babies' },
+      { a: 'Destiny', sub: '#24 · 9,850 babies' },
+      { a: 'Elizabeth', sub: '#9 · 15,117 babies' },
+      { a: 'Emily', sub: '#1 · 25,959 babies' },
+      { a: 'Emma', sub: '#17 · 12,560 babies' },
+      { a: 'Grace', sub: '#19 · 11,285 babies' },
+      { a: 'Hannah', sub: '#2 · 23,087 babies' },
+      { a: 'Jessica', sub: '#8 · 15,711 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Kayla', sub: '#13 · 13,313 babies' },
+      { a: 'Lauren', sub: '#11 · 14,176 babies' },
+      { a: 'Madison', sub: '#3 · 19,968 babies' },
+      { a: 'Megan', sub: '#18 · 11,436 babies' },
+      { a: 'Morgan', sub: '#25 · 9,502 babies' },
+      { a: 'Olivia', sub: '#16 · 12,855 babies' },
+      { a: 'Rachel', sub: '#21 · 10,687 babies' },
+      { a: 'Samantha', sub: '#7 · 17,265 babies' },
+      { a: 'Sarah', sub: '#5 · 17,715 babies' },
+      { a: 'Sydney', sub: '#23 · 10,243 babies' },
+      { a: 'Taylor', sub: '#10 · 15,080 babies' },
+      { a: 'Victoria', sub: '#20 · 10,926 babies' }
+    ]}
+  ]
+},
+{
+  // Source: Social Security Administration, Popular Baby Names, 1980 (ssa.gov/oact/babynames, top 30 by number of births).
+  // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
+  slug: 'top-baby-boy-names-1980',
+  title: 'Top 25 Boy Names: 1980',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby boys born in the U.S. in 1980, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { mike: 'Use the full name.', chris: 'Use the full name.', matt: 'Use the full name.', josh: 'Use the full name.', joe: 'Use the full name.', dan: 'Use the full name.', danny: 'Use the full name.', bob: 'Use the full name.', rob: 'Use the full name.', will: 'Use the full name.', bill: 'Use the full name.', nick: 'Use the full name.', andy: 'Use the full name.', tim: 'Use the full name.', jon: 'Use the full name.', tony: 'Use the full name.', tom: 'Use the full name.', jim: 'Use the full name.', bryan: 'Close! This one is spelled with an i.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Adam', sub: '#22 · 18,868 babies' },
+      { a: 'Andrew', sub: '#19 · 19,730 babies' },
+      { a: 'Anthony', sub: '#24 · 17,604 babies' },
+      { a: 'Brian', sub: '#12 · 28,715 babies' },
+      { a: 'Christopher', sub: '#2 · 49,079 babies' },
+      { a: 'Daniel', sub: '#11 · 29,888 babies' },
+      { a: 'David', sub: '#4 · 41,891 babies' },
+      { a: 'Eric', sub: '#16 · 22,611 babies' },
+      { a: 'James', sub: '#5 · 39,312 babies' },
+      { a: 'Jason', sub: '#3 · 48,164 babies' },
+      { a: 'Jeremy', sub: '#18 · 19,892 babies' },
+      { a: 'John', sub: '#8 · 35,274 babies' },
+      { a: 'Jonathan', sub: '#21 · 18,986 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Joseph', sub: '#10 · 30,185 babies' },
+      { a: 'Joshua', sub: '#7 · 36,052 babies' },
+      { a: 'Justin', sub: '#13 · 26,763 babies' },
+      { a: 'Kevin', sub: '#23 · 17,972 babies' },
+      { a: 'Matthew', sub: '#6 · 37,834 babies' },
+      { a: 'Michael', sub: '#1 · 68,683 babies' },
+      { a: 'Nicholas', sub: '#17 · 21,018 babies' },
+      { a: 'Robert', sub: '#9 · 34,266 babies' },
+      { a: 'Ryan', sub: '#15 · 24,795 babies' },
+      { a: 'Thomas', sub: '#25 · 17,564 babies' },
+      { a: 'Timothy', sub: '#20 · 19,146 babies' },
+      { a: 'William', sub: '#14 · 25,639 babies' }
+    ]}
+  ]
+},
+{
+  // Source: Social Security Administration, Popular Baby Names, 1980 (ssa.gov/oact/babynames, top 30 by number of births).
+  // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
+  slug: 'top-baby-girl-names-1980',
+  title: 'Top 25 Girl Names: 1980',
+  sub: 'America\'s most popular, per Social Security',
+  blurb: 'The 25 most popular names for baby girls born in the U.S. in 1980, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
+  category: 'Culture',
+  tags: ['Baby Names', 'Throwback'],
+  icon: '👶',
+  match: 'full',
+  nope: { sara: 'Close! The top-25 spelling has an h.', jenny: 'Use the full name.', jen: 'Use the full name.', mandy: 'Use the full name.', jess: 'Use the full name.', missy: 'Use the full name.', kim: 'Use the full name.', liz: 'Use the full name.', beth: 'Use the full name.', becky: 'Use the full name.', steph: 'Use the full name.', chrissy: 'Use the full name.', kristina: 'Close! This one starts with Ch.', christine: 'Not quite. Think Christina.' },
+  hideSub: true,
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'A–Z', items: [
+      { a: 'Amanda', sub: '#2 · 35,811 babies' },
+      { a: 'Amber', sub: '#22 · 12,553 babies' },
+      { a: 'Amy', sub: '#8 · 19,833 babies' },
+      { a: 'Angela', sub: '#12 · 17,969 babies' },
+      { a: 'Christina', sub: '#15 · 16,141 babies' },
+      { a: 'Crystal', sub: '#18 · 14,253 babies' },
+      { a: 'Elizabeth', sub: '#9 · 19,529 babies' },
+      { a: 'Erin', sub: '#20 · 13,428 babies' },
+      { a: 'Heather', sub: '#6 · 19,973 babies' },
+      { a: 'Jamie', sub: '#24 · 11,529 babies' },
+      { a: 'Jennifer', sub: '#1 · 58,374 babies' },
+      { a: 'Jessica', sub: '#3 · 33,924 babies' },
+      { a: 'Kelly', sub: '#19 · 13,710 babies' }
+    ]},
+    { name: 'A–Z, continued', items: [
+      { a: 'Kimberly', sub: '#11 · 18,497 babies' },
+      { a: 'Laura', sub: '#21 · 12,916 babies' },
+      { a: 'Lisa', sub: '#16 · 15,664 babies' },
+      { a: 'Mary', sub: '#25 · 11,474 babies' },
+      { a: 'Melissa', sub: '#4 · 31,629 babies' },
+      { a: 'Michelle', sub: '#10 · 19,119 babies' },
+      { a: 'Nicole', sub: '#7 · 19,917 babies' },
+      { a: 'Rachel', sub: '#23 · 11,618 babies' },
+      { a: 'Rebecca', sub: '#17 · 15,281 babies' },
+      { a: 'Sarah', sub: '#5 · 25,757 babies' },
+      { a: 'Stephanie', sub: '#13 · 17,841 babies' },
+      { a: 'Tiffany', sub: '#14 · 16,228 babies' }
+    ]}
+  ]
+},
+{
   // Source: Social Security Administration, Popular Baby Names, 1960 (ssa.gov/oact/babynames, top 50 by number of births).
   // Steven: the 2025 lists plus an old year. Same format: no hints, A–Z, rank shows once found.
   // match full, exact spellings: Debra, Deborah and Debbie are three separate names on the girls' list.
