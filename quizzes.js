@@ -2630,50 +2630,44 @@ window.QUIZZES = [
 
 {
   slug: 'mlb-3000-hit-club',
+  scoreKey: 'mlb-3000-hit-club-modern',
   title: 'MLB 3,000-Hit Club',
-  sub: 'All 33 members',
-  blurb: 'Every player with 3,000 career hits, through the 2026 season. No one joined this year; Freddie Freeman is closest among active players. Career hits are your clue.',
+  sub: 'The 26 members since 1940',
+  blurb: 'Every player with 3,000 career hits who debuted in 1940 or later, through the 2026 season. The rank shown is all-time. Career hits are your clue.',
   category: 'Sports',
   tags: ['MLB', 'Baseball', 'Career Leaders'],
   mode: 'timed',
-  time: 420,
+  time: 360,
   cols: 'multi',
   groups: [
-    { name: '3,500 or more', items: [
+    { name: '3,300 or more', items: [
       { a: 'Pete Rose', rk: '1', hint: '4,256', alias: ['charlie hustle'] },
-      { a: 'Ty Cobb', rk: '2', hint: '4,189' },
       { a: 'Hank Aaron', rk: '3', hint: '3,771', alias: ['henry aaron', 'hammerin hank'] },
       { a: 'Stan Musial', rk: '4', hint: '3,630', alias: ['stan the man'] },
-      { a: 'Tris Speaker', rk: '5', hint: '3,514' },
       { a: 'Derek Jeter', rk: '6', hint: '3,465', alias: ['the captain'] },
-      { a: 'Honus Wagner', rk: '7', hint: '3,430' }
-    ]},
-    { name: '3,100 to 3,499', items: [
       { a: 'Carl Yastrzemski', rk: '8', hint: '3,419', alias: ['yaz'] },
       { a: 'Albert Pujols', rk: '9', hint: '3,384' },
-      { a: 'Paul Molitor', rk: '10', hint: '3,319' },
-      { a: 'Eddie Collins', rk: '11', hint: '3,315' },
+      { a: 'Paul Molitor', rk: '10', hint: '3,319' }
+    ]},
+    { name: '3,100 to 3,299', items: [
       { a: 'Willie Mays', rk: '12', hint: '3,293', alias: ['say hey kid'] },
       { a: 'Eddie Murray', rk: '13', hint: '3,255' },
-      { a: 'Nap Lajoie', rk: '14', hint: '3,252' },
       { a: 'Cal Ripken Jr.', rk: '15', hint: '3,184', alias: ['cal ripken', 'iron man'] },
       { a: 'Miguel Cabrera', rk: '16', hint: '3,174', alias: ['miggy'] },
       { a: 'Adrián Beltré', rk: '17', hint: '3,166', alias: ['adrian beltre'] },
       { a: 'George Brett', rk: '18', hint: '3,154' },
-      { a: 'Paul Waner', rk: '19', hint: '3,152', alias: ['big poison'] },
       { a: 'Robin Yount', rk: '20', hint: '3,142' },
       { a: 'Tony Gwynn', rk: '21', hint: '3,141' },
       { a: 'Alex Rodriguez', rk: '22', hint: '3,115', alias: ['a-rod', 'arod'] },
-      { a: 'Dave Winfield', rk: '23', hint: '3,110' },
-      { a: 'Ichiro Suzuki', rk: '24', hint: '3,089', alias: ['ichiro'] }
+      { a: 'Dave Winfield', rk: '23', hint: '3,110' }
     ]},
     { name: '3,000 to 3,099', items: [
+      { a: 'Ichiro Suzuki', rk: '24', hint: '3,089', alias: ['ichiro'] },
       { a: 'Craig Biggio', rk: '25', hint: '3,060' },
       { a: 'Rickey Henderson', rk: '26', hint: '3,055' },
       { a: 'Rod Carew', rk: '27', hint: '3,053' },
       { a: 'Lou Brock', rk: '28', hint: '3,023' },
       { a: 'Rafael Palmeiro', rk: '29', hint: '3,020' },
-      { a: 'Cap Anson', rk: '30', hint: '3,011' },
       { a: 'Wade Boggs', rk: '31', hint: '3,010' },
       { a: 'Al Kaline', rk: '32', hint: '3,007' },
       { a: 'Roberto Clemente', rk: '33', hint: '3,000' }
