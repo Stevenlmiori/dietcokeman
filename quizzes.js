@@ -994,6 +994,54 @@ window.QUIZZES = [
     ]}
   ]
 },
+{
+  // Basketball-Reference NBA career points leaders (NBA only, regular season; ABA points not counted), read 2026-11-28. LeBron, Durant, Harden and Westbrook are still adding to theirs.
+  // Last names count; "Malone" fills both Karl and Moses by design.
+  slug: 'nba-top15-scorers',
+  title: 'NBA\'s Top 15 Scorers',
+  sub: 'Most career points, all time',
+  blurb: 'The 15 players with the most points in NBA regular-season history (ABA not included), as of November 28, 2026. Their point totals are your clue. Last names count.',
+  category: 'Sports',
+  tags: ['NBA', 'Basketball', 'Career Leaders'],
+  icon: '🏀',
+  nope: {
+    curry: 'Close! He\'s #17 and climbing.',
+    stephcurry: 'Close! He\'s #17 and climbing.',
+    derozan: 'Just outside, at #16.',
+    oscarrobertson: 'Just outside, at #18.',
+    duncan: 'Not quite top 15 (#20).',
+    timduncan: 'Not quite top 15 (#20).',
+    jerrywest: 'Not in the top 15.',
+    bird: 'Not in the top 15.',
+    larrybird: 'Not in the top 15.',
+    magic: 'Not in the top 15.',
+    iverson: 'Not in the top 15.',
+    barkley: 'Not in the top 15.',
+    giannis: 'Not in the top 15 yet.'
+  },
+  mode: 'timed',
+  time: 240,
+  cols: 'single',
+  groups: [
+    { name: 'Top 15', note: 'career points', items: [
+      { a: 'LeBron James', rk: '1', hint: '43,718', alias: ['lebron', 'king james', 'bron'] },
+      { a: 'Kareem Abdul-Jabbar', rk: '2', hint: '38,387', alias: ['kareem', 'abdul-jabbar', 'abdul jabbar', 'jabbar', 'lew alcindor'] },
+      { a: 'Karl Malone', rk: '3', hint: '36,928', alias: ['the mailman'] },
+      { a: 'Kobe Bryant', rk: '4', hint: '33,643', alias: ['kobe', 'black mamba'] },
+      { a: 'Kevin Durant', rk: '5', hint: '33,006', alias: ['kd'] },
+      { a: 'Michael Jordan', rk: '6', hint: '32,292', alias: ['mj'] },
+      { a: 'Dirk Nowitzki', rk: '7', hint: '31,560', alias: ['dirk'] },
+      { a: 'Wilt Chamberlain', rk: '8', hint: '31,419', alias: ['wilt', 'wilt the stilt'] },
+      { a: 'James Harden', rk: '9', hint: '29,682', alias: ['the beard'] },
+      { a: 'Shaquille O\'Neal', rk: '10', hint: '28,596', alias: ['shaq', 'oneal', 'o\'neal'] },
+      { a: 'Carmelo Anthony', rk: '11', hint: '28,289', alias: ['melo'] },
+      { a: 'Moses Malone', rk: '12', hint: '27,409', alias: ['moses'] },
+      { a: 'Elvin Hayes', rk: '13', hint: '27,313', alias: ['big e'] },
+      { a: 'Russell Westbrook', rk: '14', hint: '27,176', alias: ['russ', 'westbrook'] },
+      { a: 'Hakeem Olajuwon', rk: '15', hint: '26,946', alias: ['hakeem', 'akeem', 'akeem olajuwon', 'the dream'] }
+    ]}
+  ]
+},
 
 {
   slug: 'mlb-career-hr',
@@ -2208,6 +2256,63 @@ window.QUIZZES = [
       { a: 'Joe Flacco', rk: '23', hint: '272' },
       { a: 'Dak Prescott', rk: '24', hint: '264' },
       { a: 'Dave Krieg', rk: '25', hint: '261' }
+    ]}
+  ]
+},
+{
+  // Sums of each player's regular-season yards in the 2000 through 2020 seasons only, from ESPN season-by-season stats (pulled 2026-11-28; mid-season trade "Totals" rows skipped).
+  // So Peyton Manning's 1998–99 and Brady's 2021–22 don't count; checked against known career totals (Brees 80,358, Gore 16,000, Fitzgerald 17,492).
+  slug: 'nfl-yardage-leaders-2000-2020',
+  title: 'NFL Yardage Leaders: 2000–2020',
+  sub: 'Top 5 in passing, rushing and receiving yards',
+  blurb: 'The most regular-season yards from 2000 through 2020, counting only those 21 seasons (so Peyton Manning\'s first two years and Tom Brady\'s Tampa finale don\'t count). The yards are your clue. Last names count.',
+  category: 'Sports',
+  tags: ['NFL', 'Football', 'Career Leaders'],
+  icon: '🏈',
+  nope: {
+    elimanning: 'Close! He\'s 6th.',
+    mattryan: 'Close! He\'s 7th.',
+    rodgers: '8th, so just outside.',
+    aaronrodgers: '8th, so just outside.',
+    marshawnlynch: 'Not top 5 in this span.',
+    lynch: 'Not top 5 in this span.',
+    edgerrinjames: '7th in this span (his 1999 doesn\'t count).',
+    tonygonzalez: 'Close! He\'s 6th once his 1990s seasons are left out.',
+    gonzalez: 'Close! He\'s 6th once his 1990s seasons are left out.',
+    witten: 'Close! 7th.',
+    jasonwitten: 'Close! 7th.',
+    terrellowens: 'Not top 5 once his 1990s seasons are left out.',
+    owens: 'Not top 5 once his 1990s seasons are left out.',
+    randymoss: 'Not top 5 once his 1990s seasons are left out.',
+    moss: 'Not top 5 once his 1990s seasons are left out.',
+    jerryrice: 'Most of his yards came before 2000.',
+    rice: 'Most of his yards came before 2000.',
+    emmittsmith: 'Most of his yards came before 2000.'
+  },
+  mode: 'timed',
+  time: 240,
+  cols: 'multi',
+  groups: [
+    { name: 'Passing yards', note: '2000–2020', items: [
+      { a: 'Drew Brees', rk: '1', hint: '80,358' },
+      { a: 'Tom Brady', rk: '2', hint: '79,204', alias: ['tb12'] },
+      { a: 'Peyton Manning', rk: '3', hint: '64,066', alias: ['peyton'] },
+      { a: 'Philip Rivers', rk: '4', hint: '63,440', alias: ['phillip rivers'] },
+      { a: 'Ben Roethlisberger', rk: '5', hint: '60,348', alias: ['big ben', 'roethlisburger', 'rothlisberger'] }
+    ]},
+    { name: 'Rushing yards', note: '2000–2020', items: [
+      { a: 'Frank Gore', rk: '1', hint: '16,000' },
+      { a: 'Adrian Peterson', rk: '2', hint: '14,820', alias: ['ap', 'all day'] },
+      { a: 'LaDainian Tomlinson', rk: '3', hint: '13,684', alias: ['lt', 'ladanian tomlinson'] },
+      { a: 'Steven Jackson', rk: '4', hint: '11,438', alias: ['stephen jackson', 'sjax'] },
+      { a: 'LeSean McCoy', rk: '5', hint: '11,102', alias: ['shady', 'shady mccoy', 'mccoy'] }
+    ]},
+    { name: 'Receiving yards', note: '2000–2020', items: [
+      { a: 'Larry Fitzgerald', rk: '1', hint: '17,492', alias: ['fitz'] },
+      { a: 'Steve Smith Sr.', rk: '2', hint: '14,731', alias: ['steve smith'] },
+      { a: 'Reggie Wayne', rk: '3', hint: '14,345' },
+      { a: 'Andre Johnson', rk: '4', hint: '14,185', alias: ['dre johnson'] },
+      { a: 'Anquan Boldin', rk: '5', hint: '13,779' }
     ]}
   ]
 },
