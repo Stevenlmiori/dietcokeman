@@ -1805,6 +1805,66 @@ window.QUIZZES = [
   ]
 },
 {
+  // companiesmarketcap.com "Largest oil and gas companies by market cap", read 2026-11-28. Utilities (Southern Co., Duke) and pipelines (Enbridge) in that list are skipped: oil producers only.
+  slug: 'biggest-oil-companies',
+  title: 'World\'s Biggest Oil Companies',
+  sub: 'Top 10 by market cap',
+  blurb: 'The 10 most valuable oil companies in the world by market cap, as of November 28, 2026. The country and market value are your clues.',
+  category: 'Business',
+  tags: ['Companies', 'Stocks'],
+  icon: '🛢️',
+  match: 'full',
+  nope: {
+    sinopec: 'Just outside, at #11.',
+    enbridge: 'A pipeline company, and just outside anyway.',
+    occidental: 'Not in the top 10.',
+    oxy: 'Not in the top 10.',
+    marathon: 'Not in the top 10.',
+    marathonpetroleum: 'Not in the top 10.',
+    valero: 'Not in the top 10.',
+    phillips66: 'Not in the top 10.',
+    eog: 'Not in the top 10.',
+    equinor: 'Not in the top 10.',
+    statoil: 'Not in the top 10.',
+    eni: 'Not in the top 10.',
+    lukoil: 'Not in the top 10.',
+    rosneft: 'Not in the top 10.',
+    gazprom: 'A gas giant, but not in this top 10.',
+    repsol: 'Not in the top 10.',
+    suncor: 'Not in the top 10.',
+    canadiannatural: 'Not in the top 10.',
+    slb: 'An oilfield services company, not in this top 10.',
+    schlumberger: 'An oilfield services company, not in this top 10.',
+    halliburton: 'An oilfield services company, not in this top 10.',
+    bakerhughes: 'An oilfield services company, not in this top 10.',
+    mobil: 'Now part of ExxonMobil.',
+    texaco: 'Now part of Chevron.',
+    gulf: 'Long since folded into Chevron.',
+    amoco: 'Now part of BP.',
+    citgo: 'Not in the top 10.',
+    reliance: 'Not in the top 10.',
+    pemex: 'State-owned, so it has no market cap.',
+    kuwaitpetroleum: 'State-owned, so it has no market cap.'
+  },
+  mode: 'timed',
+  time: 150,
+  cols: 'single',
+  groups: [
+    { name: 'Top 10', note: 'market cap', items: [
+      { a: 'Saudi Aramco', rk: '1', hint: 'Saudi Arabia · $1.70T', alias: ['aramco', 'saudi arabian oil', 'saudi arabian oil company'] },
+      { a: 'ExxonMobil', rk: '2', hint: 'USA · $653B', alias: ['exxon', 'exon', 'exxonmobile', 'exxon mobile'] },
+      { a: 'Chevron', rk: '3', hint: 'USA · $415B', alias: ['chevron texaco'] },
+      { a: 'Shell', rk: '4', hint: 'UK · $269B', alias: ['royal dutch shell', 'shell oil', 'shell plc'] },
+      { a: 'PetroChina', rk: '5', hint: 'China · $227B', alias: ['china national petroleum', 'cnpc'] },
+      { a: 'TotalEnergies', rk: '6', hint: 'France · $188B', alias: ['total', 'total sa', 'totalenergy'] },
+      { a: 'ConocoPhillips', rk: '7', hint: 'USA · $162B', alias: ['conoco', 'conocophilips'] },
+      { a: 'CNOOC', rk: '8', hint: 'China · $130B', alias: ['china national offshore oil', 'china national offshore oil corporation'] },
+      { a: 'BP', rk: '9', hint: 'UK · $111B', alias: ['british petroleum', 'bp plc'] },
+      { a: 'Petrobras', rk: '10', hint: 'Brazil · $109B', alias: ['petroleo brasileiro', 'petróleo brasileiro'] }
+    ]}
+  ]
+},
+{
   // Pasted by Steven; matches Wikipedia's Most traded currencies template (BIS Triennial Central Bank Survey, April 2025). Shares sum to 200% because every trade has two sides.
   slug: 'most-traded-currencies',
   title: 'Most Traded Currencies',
@@ -2419,6 +2479,59 @@ window.QUIZZES = [
       { a: 'Trevor Ariza', rk: '3', hint: '876' },
       { a: 'Jalen Green', rk: '4', hint: '779' },
       { a: 'Vernon Maxwell', rk: '5', hint: '730', alias: ['mad max'] }
+    ]}
+  ]
+},
+{
+  // Wikipedia, "Texas A&M Aggies football statistical leaders" (career tables, from the 12th Man record book), read 2026-11-28.
+  // Marcel Reed (7,119) is active; ESPN season stats agree (374 + 1,864 + 3,169 + 1,712 in 2026 so far).
+  slug: 'texas-am-career-leaders',
+  title: 'Texas A&M All-Time Leaders',
+  sub: 'Top 5 in passing, rushing and receiving yards',
+  blurb: 'Texas A&M\'s career leaders in passing, rushing and receiving yards, as of November 28, 2026 (Marcel Reed is still adding to his). The yards and years are your clue. Last names count.',
+  category: 'Sports',
+  tags: ['NCAA', 'Football', 'Career Leaders'],
+  icon: '👍',
+  nope: {
+    mikeevans: 'Close! He\'s 6th in receiving.',
+    evans: 'Close! He\'s 6th in receiving.',
+    rodneythomas: 'Close! He\'s 6th in rushing.',
+    thomas: 'Rodney Thomas? Close! He\'s 6th in rushing.',
+    coreypullig: 'Close! He\'s 6th in passing.',
+    pullig: 'Close! He\'s 6th in passing.',
+    tannehill: 'Not top 5 in passing.',
+    ryantannehill: 'Not top 5 in passing.',
+    johnstallings: 'He was the coach!',
+    bearbryant: 'He was the coach!',
+    jimbofisher: 'He was the coach!',
+    kevinsumlin: 'He was the coach!',
+    johndavidcrow: 'A Heisman winner, but not top 5 in rushing yards.',
+    crow: 'A Heisman winner, but not top 5 in rushing yards.'
+  },
+  mode: 'timed',
+  time: 240,
+  cols: 'multi',
+  groups: [
+    { name: 'Passing yards', note: 'career', items: [
+      { a: 'Kellen Mond', rk: '1', hint: '9,661 · 2017–20' },
+      { a: 'Jerrod Johnson', rk: '2', hint: '8,011 · 2007–10' },
+      { a: 'Johnny Manziel', rk: '3', hint: '7,820 · 2012–13', alias: ['johnny football', 'johnny'] },
+      { a: 'Marcel Reed', rk: '4', hint: '7,119 · 2023–26' },
+      { a: 'Reggie McNeal', rk: '5', hint: '6,992 · 2002–05', alias: ['mcneal'] }
+    ]},
+    { name: 'Rushing yards', note: 'career', items: [
+      { a: 'Darren Lewis', rk: '1', hint: '5,012 · 1987–90' },
+      { a: 'Curtis Dickey', rk: '2', hint: '3,703 · 1976–79' },
+      { a: 'Trayveon Williams', rk: '3', hint: '3,379 · 2016–18', alias: ['trayvon williams'] },
+      { a: 'Cyrus Gray', rk: '4', hint: '3,298 · 2008–11' },
+      { a: 'Greg Hill', rk: '5', hint: '3,262 · 1991–93' }
+    ]},
+    { name: 'Receiving yards', note: 'career', items: [
+      { a: 'Ryan Swope', rk: '1', hint: '3,117 · 2009–12' },
+      { a: 'Jeff Fuller', rk: '2', hint: '3,092 · 2008–11' },
+      { a: 'Christian Kirk', rk: '3', hint: '2,856 · 2015–17' },
+      { a: 'Josh Reynolds', rk: '4', hint: '2,788 · 2014–16' },
+      { a: 'Terrence Murphy', rk: '5', hint: '2,600 · 2001–04', alias: ['terrance murphy'] }
     ]}
   ]
 },
