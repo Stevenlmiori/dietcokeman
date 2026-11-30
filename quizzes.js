@@ -42,7 +42,7 @@ window.TAXONOMY = {
   categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Culture', 'Bible'],
   tags: {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
-    sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf'],
+    sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf', 'Soccer'],
     market: ['S&P 500', 'Companies', 'Stocks'],
     topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
@@ -52,7 +52,7 @@ window.TAXONOMY = {
      category. A sports quiz shows its sport's ball, not a generic trophy. */
   icons: {
     tags: {
-      Football: '🏈', Basketball: '🏀', Baseball: '⚾', Hockey: '🏒', Golf: '⛳',
+      Football: '🏈', Basketball: '🏀', Baseball: '⚾', Hockey: '🏒', Golf: '⛳', Soccer: '⚽',
       Drinks: '🥤', Restaurants: '🍔', Oscars: '🏆', 'Box Office': '🎬',
       Stocks: '📈', 'S&P 500': '📈', Minecraft: '⛏️', Disney: '👑', Presidents: '🇺🇸', World: '🌎', Pokémon: '⚡', Space: '🪐', Comics: '🦸'
     },
@@ -5186,6 +5186,202 @@ window.QUIZZES = [
       { a: 'Clark Bar', alias: ['clark'] },
       { a: 'Abba-Zaba', alias: ['aba zaba'] },
       { a: 'Big Hunk' }
+    ]}
+  ]
+},
+
+{
+  slug: 'ballon-dor-winners',
+  created: '2026-11-30T16:18:09-06:00',
+  title: 'Ballon d\'Or Winners',
+  sub: 'Every distinct winner through 2025',
+  blurb: 'Every player who has won the France Football Ballon d\'Or (including the FIFA Ballon d\'Or era). Distinct winners only; there was no award in 2020. Number of wins is your clue; list through 2025.',
+  category: 'Sports',
+  tags: ['Soccer', 'Awards', 'All-Time'],
+  icon: '⚽',
+  match: 'full',
+  mode: 'timed',
+  time: 600,
+  cols: 'two',
+  groups: [
+    { name: 'Multi-time winners', items: [
+      { a: 'Lionel Messi', hint: '8 wins', alias: ['leo messi', 'messi', 'lionel andres messi'] },
+      { a: 'Cristiano Ronaldo', hint: '5 wins', alias: ['cristiano ronaldo', 'cr7', 'c ronaldo', 'ronaldo cristiano'] },
+      { a: 'Johan Cruyff', hint: '3 wins', alias: ['johan cruyff', 'cruyff'] },
+      { a: 'Michel Platini', hint: '3 wins', alias: ['platini'] },
+      { a: 'Marco van Basten', hint: '3 wins', alias: ['marco van basten', 'van basten', 'marcovanbasten'] },
+      { a: 'Alfredo Di Stéfano', hint: '2 wins', alias: ['alfredo di stefano', 'di stefano', 'alfredo distefano'] },
+      { a: 'Franz Beckenbauer', hint: '2 wins', alias: ['beckenbauer', 'der kaiser'] },
+      { a: 'Kevin Keegan', hint: '2 wins', alias: ['keegan'] },
+      { a: 'Karl-Heinz Rummenigge', hint: '2 wins', alias: ['karl heinz rummenigge', 'rummenigge'] },
+      { a: 'Ronaldo', hint: '2 wins', alias: ['ronaldo nazario', 'ronaldo brazil', 'r9', 'il fenomeno', 'brazilian ronaldo'] }
+    ]},
+    { name: 'One-time winners', note: 'A–M', items: [
+      { a: 'Allan Simonsen', hint: '1 win', alias: ['simonsen'] },
+      { a: 'Andriy Shevchenko', hint: '1 win', alias: ['shevchenko', 'andriy shevchenko'] },
+      { a: 'Bobby Charlton', hint: '1 win', alias: ['charlton', 'robert charlton'] },
+      { a: 'Denis Law', hint: '1 win', alias: ['law'] },
+      { a: 'Eusébio', hint: '1 win', alias: ['eusebio', 'eusebio da silva ferreira'] },
+      { a: 'Fabio Cannavaro', hint: '1 win', alias: ['cannavaro'] },
+      { a: 'Flórián Albert', hint: '1 win', alias: ['florian albert', 'albert'] },
+      { a: 'George Best', hint: '1 win', alias: ['best'] },
+      { a: 'George Weah', hint: '1 win', alias: ['weah'] },
+      { a: 'Gerd Müller', hint: '1 win', alias: ['gerd muller', 'gerd mueller', 'muller'] },
+      { a: 'Gianni Rivera', hint: '1 win', alias: ['rivera'] },
+      { a: 'Hristo Stoichkov', hint: '1 win', alias: ['stoichkov', 'hristo stoichkov'] },
+      { a: 'Igor Belanov', hint: '1 win', alias: ['belanov'] },
+      { a: 'Jean-Pierre Papin', hint: '1 win', alias: ['papin', 'jean pierre papin'] },
+      { a: 'Josef Masopust', hint: '1 win', alias: ['masopust'] },
+      { a: 'Kaká', hint: '1 win', alias: ['kaka', 'ricardo kaka', 'ricardo izecson dos santos leite'] },
+      { a: 'Karim Benzema', hint: '1 win', alias: ['benzema', 'kb9'] },
+      { a: 'Lev Yashin', hint: '1 win', alias: ['yashin', 'black spider'] },
+      { a: 'Lothar Matthäus', hint: '1 win', alias: ['lothar matthaus', 'matthaus', 'matthaeus'] },
+      { a: 'Luis Suárez', hint: '1 win', alias: ['luis suarez', 'luis suarez spain', 'luis suarez 1960'] },
+      { a: 'Luka Modrić', hint: '1 win', alias: ['luka modric', 'modric', 'luka modric'] },
+      { a: 'Luís Figo', hint: '1 win', alias: ['luis figo', 'figo'] },
+      { a: 'Matthias Sammer', hint: '1 win', alias: ['sammer'] },
+      { a: 'Michael Owen', hint: '1 win', alias: ['owen'] }
+    ]},
+    { name: 'One-time winners', note: 'N–Z', items: [
+      { a: 'Oleg Blokhin', hint: '1 win', alias: ['blokhin'] },
+      { a: 'Omar Sívori', hint: '1 win', alias: ['omar sivori', 'sivori'] },
+      { a: 'Ousmane Dembélé', hint: '1 win', alias: ['ousmane dembele', 'dembele'] },
+      { a: 'Paolo Rossi', hint: '1 win', alias: ['rossi', 'paolo rossi'] },
+      { a: 'Pavel Nedvěd', hint: '1 win', alias: ['pavel nedved', 'nedved'] },
+      { a: 'Raymond Kopa', hint: '1 win', alias: ['kopa'] },
+      { a: 'Rivaldo', hint: '1 win', alias: ['rivaldo vitor borba ferreira'] },
+      { a: 'Roberto Baggio', hint: '1 win', alias: ['baggio', 'il divin codino'] },
+      { a: 'Rodri', hint: '1 win', alias: ['rodrigo hernandez', 'rodrigo hernandez cascante', 'rodri hernandez'] },
+      { a: 'Ronaldinho', hint: '1 win', alias: ['ronaldinho gaucho', 'ronaldo de assis moreira'] },
+      { a: 'Ruud Gullit', hint: '1 win', alias: ['gullit'] },
+      { a: 'Stanley Matthews', hint: '1 win', alias: ['matthews', 'stanley matthews sir stanley'] },
+      { a: 'Zinedine Zidane', hint: '1 win', alias: ['zidane', 'zinedine zidane', 'zz'] }
+    ]}
+  ]
+},
+
+{
+  slug: 'soccer-most-expensive-transfers',
+  created: '2026-11-30T16:18:09-06:00',
+  title: 'Most Expensive Transfers',
+  sub: 'Top 20 fees of all time',
+  blurb: 'The 20 highest transfer fees in men\'s football history, in euros, per Wikipedia\'s maintained list (as of 1 September 2026). Fee and year are your clues.',
+  category: 'Sports',
+  tags: ['Soccer', 'All-Time'],
+  icon: '⚽',
+  match: 'full',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Top 20', items: [
+      { a: 'Neymar', rk: '1', hint: '€222M', alias: ['neymar jr', 'neymar da silva santos junior'] },
+      { a: 'Kylian Mbappé', rk: '2', hint: '€180M', alias: ['kylian mbappe', 'mbappe'] },
+      { a: 'Enzo Fernández', rk: '3', hint: '€146M', alias: ['enzo fernandez'] },
+      { a: 'Alexander Isak', rk: '4', hint: '€145M', alias: ['isak'] },
+      { a: 'Morgan Rogers', rk: '5', hint: '€137M', alias: ['rogers'] },
+      { a: 'Elliot Anderson', rk: '6', hint: '€136M', alias: ['elliott anderson'] },
+      { a: 'João Félix', rk: '7', hint: '€126M', alias: ['joao felix', 'joao felix sequeira'] },
+      { a: 'Yan Diomande', rk: '8', hint: '€125M', alias: ['diomande'] },
+      { a: 'Bradley Barcola', rk: '9', hint: '€125M', alias: ['barcola'] },
+      { a: 'Enzo Fernández', rk: '10', hint: '€121M', alias: ['enzo fernandez', 'enzo fernandez chelsea'] },
+      { a: 'Antoine Griezmann', rk: '11', hint: '€120M', alias: ['griezmann', 'antoine griezmann'] },
+      { a: 'Philippe Coutinho', rk: '12', hint: '€118M', alias: ['coutinho', 'philippe coutinho'] },
+      { a: 'Jack Grealish', rk: '13', hint: '€118M', alias: ['grealish'] },
+      { a: 'Florian Wirtz', rk: '14', hint: '€118M', alias: ['wirtz'] },
+      { a: 'Declan Rice', rk: '15', hint: '€117M', alias: ['rice', 'declan rice'] },
+      { a: 'Moisés Caicedo', rk: '16', hint: '€116M', alias: ['moises caicedo', 'caicedo'] },
+      { a: 'Romelu Lukaku', rk: '17', hint: '€115M', alias: ['lukaku', 'romelu lukaku'] },
+      { a: 'Sandro Tonali', rk: '18', hint: '€108M', alias: ['tonali'] },
+      { a: 'Ousmane Dembélé', rk: '19', hint: '€105M', alias: ['ousmane dembele', 'dembele'] },
+      { a: 'Paul Pogba', rk: '20', hint: '€105M', alias: ['pogba', 'paul pogba'] }
+    ]}
+  ]
+},
+
+{
+  slug: 'champions-league-winners',
+  created: '2026-11-30T16:18:09-06:00',
+  title: 'Champions League Winners',
+  sub: 'All 24 clubs to lift the trophy',
+  blurb: 'Every club that has won the European Cup or UEFA Champions League, through the 2025-26 season (Wikipedia list of finals). UEFA titles are your clue.',
+  category: 'Sports',
+  tags: ['Soccer', 'Champions', 'All-Time'],
+  icon: '⚽',
+  match: 'full',
+  mode: 'timed',
+  time: 420,
+  cols: 'two',
+  groups: [
+    { name: 'European champions', items: [
+      { a: 'Real Madrid', rk: '1', hint: '15 titles', alias: ['real', 'real madrid cf', 'los blancos'] },
+      { a: 'AC Milan', rk: '2', hint: '7 titles', alias: ['milan', 'a c milan', 'acmilan'] },
+      { a: 'Bayern Munich', rk: '3', hint: '6 titles', alias: ['bayern', 'fc bayern', 'fc bayern munich', 'bayern munchen'] },
+      { a: 'Liverpool', rk: '4', hint: '6 titles', alias: ['liverpool fc', 'lfc', 'reds'] },
+      { a: 'Barcelona', rk: '5', hint: '5 titles', alias: ['fc barcelona', 'barca', 'barça'] },
+      { a: 'Ajax', rk: '6', hint: '4 titles', alias: ['ajax amsterdam', 'afc ajax'] },
+      { a: 'Inter Milan', rk: '7', hint: '3 titles', alias: ['inter', 'internazionale', 'inter milano'] },
+      { a: 'Manchester United', rk: '8', hint: '3 titles', alias: ['man united', 'man utd', 'manchester utd', 'mufc', 'united'] },
+      { a: 'Juventus', rk: '9', hint: '2 titles', alias: ['juve', 'juventus fc'] },
+      { a: 'Benfica', rk: '10', hint: '2 titles', alias: ['sl benfica'] },
+      { a: 'Chelsea', rk: '11', hint: '2 titles', alias: ['chelsea fc', 'cfc'] },
+      { a: 'Paris Saint-Germain', rk: '12', hint: '2 titles', alias: ['psg', 'paris sg', 'paris saint germain'] },
+      { a: 'Nottingham Forest', rk: '13', hint: '2 titles', alias: ['forest', 'nottm forest'] },
+      { a: 'Porto', rk: '14', hint: '2 titles', alias: ['fc porto', 'futebol clube do porto'] },
+      { a: 'Borussia Dortmund', rk: '15', hint: '1 title', alias: ['dortmund', 'bvb', 'borussia dortmund'] },
+      { a: 'Celtic', rk: '16', hint: '1 title', alias: ['celtic fc', 'glasgow celtic'] },
+      { a: 'Hamburger SV', rk: '17', hint: '1 title', alias: ['hamburg', 'hamburger sv', 'hsv'] },
+      { a: 'Steaua București', rk: '18', hint: '1 title', alias: ['steaua bucharest', 'steaua bucuresti', 'fcsb'] },
+      { a: 'Marseille', rk: '19', hint: '1 title', alias: ['olympique marseille', 'om'] },
+      { a: 'Manchester City', rk: '20', hint: '1 title', alias: ['man city', 'mcfc', 'city'] },
+      { a: 'Feyenoord', rk: '21', hint: '1 title', alias: ['feyenoord rotterdam'] },
+      { a: 'Aston Villa', rk: '22', hint: '1 title', alias: ['villa', 'avfc'] },
+      { a: 'PSV Eindhoven', rk: '23', hint: '1 title', alias: ['psv', 'psv eindhoven'] },
+      { a: 'Red Star Belgrade', rk: '24', hint: '1 title', alias: ['red star', 'crvena zvezda', 'red star belgrade'] }
+    ]}
+  ]
+},
+
+{
+  slug: 'ea-fc-26-top-ratings',
+  created: '2026-11-30T16:18:09-06:00',
+  title: 'EA FC 26 Top Ratings',
+  sub: 'Top 25 men at launch',
+  blurb: 'The 25 highest-rated men\'s players in EA Sports FC 26 at launch (official ratings published September 2025). Overall rating is your clue.',
+  category: 'Games',
+  tags: ['Soccer', 'Video Games'],
+  icon: '⚽',
+  match: 'full',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Top 25', items: [
+      { a: 'Mohamed Salah', rk: '1', hint: '91 OVR', alias: ['mohammed salah', 'mo salah', 'salah', 'mohamed salah'] },
+      { a: 'Kylian Mbappé', rk: '2', hint: '91 OVR', alias: ['kylian mbappe', 'mbappe'] },
+      { a: 'Ousmane Dembélé', rk: '3', hint: '90 OVR', alias: ['ousmane dembele', 'dembele'] },
+      { a: 'Rodri', rk: '4', hint: '90 OVR', alias: ['rodrigo hernandez', 'rodrigo hernandez cascante', 'rodri hernandez'] },
+      { a: 'Virgil van Dijk', rk: '5', hint: '90 OVR', alias: ['virgil van dijk', 'vvd', 'van dijk'] },
+      { a: 'Jude Bellingham', rk: '6', hint: '90 OVR', alias: ['bellingham', 'jude bellingham'] },
+      { a: 'Erling Haaland', rk: '7', hint: '90 OVR', alias: ['haaland', 'erling haaland'] },
+      { a: 'Raphinha', rk: '8', hint: '89 OVR', alias: ['raphael dias belloli'] },
+      { a: 'Lamine Yamal', rk: '9', hint: '89 OVR', alias: ['lamine yamal nasraoui ebana', 'yamal'] },
+      { a: 'Achraf Hakimi', rk: '10', hint: '89 OVR', alias: ['hakimi'] },
+      { a: 'Vitinha', rk: '11', hint: '89 OVR', alias: ['vitor machado ferreira'] },
+      { a: 'Gianluigi Donnarumma', rk: '12', hint: '89 OVR', alias: ['donnarumma', 'gianluigi donnarumma'] },
+      { a: 'Pedri', rk: '13', hint: '89 OVR', alias: ['pedro gonzalez lopez', 'pedro gonzalez'] },
+      { a: 'Joshua Kimmich', rk: '14', hint: '89 OVR', alias: ['kimmich'] },
+      { a: 'Alisson', rk: '15', hint: '89 OVR', alias: ['alisson becker', 'alisson ramses becker'] },
+      { a: 'Harry Kane', rk: '16', hint: '89 OVR', alias: ['kane'] },
+      { a: 'Federico Valverde', rk: '17', hint: '89 OVR', alias: ['valverde', 'fede valverde'] },
+      { a: 'Vinícius Júnior', rk: '18', hint: '89 OVR', alias: ['vinicius junior', 'vini jr', 'vini junior', 'vinicius jose de oliveira junior'] },
+      { a: 'Florian Wirtz', rk: '19', hint: '89 OVR', alias: ['wirtz'] },
+      { a: 'Thibaut Courtois', rk: '20', hint: '89 OVR', alias: ['courtois'] },
+      { a: 'Robert Lewandowski', rk: '21', hint: '88 OVR', alias: ['lewandowski', 'lewandowsky', 'lewy'] },
+      { a: 'Lautaro Martínez', rk: '22', hint: '88 OVR', alias: ['lautaro martinez', 'lautaro'] },
+      { a: 'Alexander Isak', rk: '23', hint: '88 OVR', alias: ['isak'] },
+      { a: 'Jamal Musiala', rk: '24', hint: '88 OVR', alias: ['musiala'] },
+      { a: 'Gabriel Magalhães', rk: '25', hint: '88 OVR', alias: ['gabriel', 'gabriel magalhaes', 'gabriel dos santos magalhaes'] }
     ]}
   ]
 },
