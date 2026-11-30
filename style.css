@@ -268,7 +268,7 @@ a{color:inherit}
 .hud{
   position:sticky;top:0;z-index:60;
   background:rgba(7,10,14,.9);backdrop-filter:saturate(1.5) blur(16px);
-  border-bottom:1px solid var(--line);padding:10px 0 11px;
+  padding:10px 0 11px;
 }
 .hudrow{display:flex;align-items:center;gap:10px}
 .pre{flex:1;min-width:0;display:flex;align-items:center;gap:8px}

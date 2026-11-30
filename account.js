@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261130164543';
+} from './leaderboards.js?v=20261130165805';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
