@@ -303,7 +303,7 @@ a{color:inherit}
 .stat small{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--silver-dim);font-weight:800}
 .stat.danger{border-color:rgba(240,25,50,.5);background:rgba(240,25,50,.14)}
 .stat.danger b{color:#FF6476}
-.pbar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.pbar{display:none;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
 .pbar i{display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,var(--ice),var(--good));transition:width .3s cubic-bezier(.2,.8,.3,1)}
 .toast{
@@ -519,7 +519,7 @@ a{color:inherit}
 .lb-tab{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.04);
   color:var(--silver);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .lb-tab[aria-pressed=true]{border-color:var(--ice);color:var(--white);background:rgba(127,217,247,.08)}
-.quiz-lb{margin:32px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+.quiz-lb{margin:32px 0 8px;padding-top:28px}
 .quiz-lb h2{margin:0 0 4px;font-size:22px;font-weight:900;letter-spacing:-.02em}
 .quiz-lb .lb-note{margin:0 0 14px;font-size:13px;color:var(--silver-dim)}
 .hub-lb{margin:52px 0 36px}
