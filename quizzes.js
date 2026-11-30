@@ -5343,6 +5343,50 @@ window.QUIZZES = [
 },
 
 {
+  slug: 'world-cup-winners',
+  created: '2026-11-30T16:45:35-06:00',
+  title: 'World Cup Winners',
+  sub: 'Every country to win it, and every country to lose a final',
+  blurb: 'Every country that has won the men\'s FIFA World Cup, through Spain\'s 2026 win, plus the countries that reached a final but never won one. The years are your clue.',
+  category: 'Sports',
+  tags: ['Soccer', 'Champions', 'All-Time'],
+  icon: '🏆',
+  mode: 'timed',
+  time: 180,
+  cols: 'two',
+  nope: {
+    portugal: 'Never made a final.',
+    mexico: 'Never made a final.',
+    usa: 'Never made a final. Third place in 1930, though.',
+    unitedstates: 'Never made a final. Third place in 1930, though.',
+    belgium: 'Never made a final.',
+    czechrepublic: 'Close, but it had a different name back then.',
+    czechia: 'Close, but it had a different name back then.',
+    russia: 'Never made a final.',
+    sovietunion: 'Never made a final.'
+  },
+  groups: [
+    { name: 'Champions', items: [
+      { a: 'Brazil', rk: '5 titles', hint: '1958, 1962, 1970, 1994, 2002' },
+      { a: 'Germany', rk: '4 titles', hint: '1954, 1974, 1990, 2014', alias: ['west germany'] },
+      { a: 'Italy', rk: '4 titles', hint: '1934, 1938, 1982, 2006' },
+      { a: 'Argentina', rk: '3 titles', hint: '1978, 1986, 2022' },
+      { a: 'France', rk: '2 titles', hint: '1998, 2018' },
+      { a: 'Uruguay', rk: '2 titles', hint: '1930, 1950' },
+      { a: 'Spain', rk: '2 titles', hint: '2010, 2026' },
+      { a: 'England', rk: '1 title', hint: '1966' }
+    ]},
+    { name: 'Lost a final, never won', items: [
+      { a: 'Netherlands', rk: '3 finals', hint: 'Lost 1974, 1978, 2010', alias: ['holland'] },
+      { a: 'Hungary', rk: '2 finals', hint: 'Lost 1938, 1954' },
+      { a: 'Czechoslovakia', rk: '2 finals', hint: 'Lost 1934, 1962' },
+      { a: 'Sweden', rk: '1 final', hint: 'Lost 1958' },
+      { a: 'Croatia', rk: '1 final', hint: 'Lost 2018' }
+    ]}
+  ]
+},
+
+{
   slug: 'ea-fc-27-top-ratings',
   created: '2026-11-30T16:18:09-06:00',
   title: 'EA FC 27 Top Ratings',
