@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130165842">
+<link rel="stylesheet" href="style.css?v=20261130170024">
 <link rel="icon" type="image/png" href="assets/frosted-can-icon.png">
 <!-- Start fetching Firebase while the page loads, so your bests show sooner (account.js) -->
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js" crossorigin>
@@ -52,8 +52,15 @@
   <!-- Search, one row of categories (Sports opens a row of leagues), then the
        quizzes grouped into shelves. A weekly quiz (featured: true) sits second. -->
   <div class="finder" id="finder">
-    <input class="find" id="find" type="search" placeholder="Search quizzes" autocomplete="off"
-           spellcheck="false" aria-label="Search quizzes">
+    <div class="findrow">
+      <input class="find" id="find" type="search" placeholder="Search quizzes" autocomplete="off"
+             spellcheck="false" aria-label="Search quizzes">
+      <div class="sortseg" id="sortseg" role="group" aria-label="Sort quizzes">
+        <button type="button" data-s="" aria-pressed="true">Featured</button>
+        <button type="button" data-s="new" aria-pressed="false">Newest</button>
+        <button type="button" data-s="popular" aria-pressed="false">Popular</button>
+      </div>
+    </div>
     <div class="facets" id="facets"></div>
     <div class="facets subfacets" id="subfacets" hidden></div>
   </div>
@@ -71,8 +78,8 @@
   </p>
 </main>
 
-<script type="module" src="account.js?v=20261130165842"></script>
-<script src="quizzes.js?v=20261130165842"></script>
+<script type="module" src="account.js?v=20261130170024"></script>
+<script src="quizzes.js?v=20261130170024"></script>
 <script>
 (function(){
   const $ = (id) => document.getElementById(id);
@@ -103,7 +110,19 @@
   });
 
   const params = new URLSearchParams(location.search);
-  const state = { q: params.get('q') || '', category: params.get('category') || '', tag: params.get('tag') || '' };
+  const state = { q: params.get('q') || '', category: params.get('category') || '', tag: params.get('tag') || '',
+    sort: ['new', 'popular'].includes(params.get('sort')) ? params.get('sort') : '' };
+
+  // Popular = most players on a quiz's boards (then most runs). leaderboards.js
+  // reads the boards once and hands over slug -> {players, runs}.
+  let pop = window._dcmPop || {};
+  window.addEventListener('dcm:pop', (e) => { pop = e.detail || {}; if (state.sort === 'popular') render(); });
+  const created = (q) => Date.parse(q.created || '') || 0;
+  const SORTS = {
+    new: (a, b) => created(b) - created(a),
+    popular: (a, b) => ((pop[b.slug] || {}).players || 0) - ((pop[a.slug] || {}).players || 0)
+      || ((pop[b.slug] || {}).runs || 0) - ((pop[a.slug] || {}).runs || 0) || created(b) - created(a)
+  };
 
   // Words typed in the box must all appear somewhere in a quiz's title,
   // subtitle, blurb, category or tags. Answers are never searched: that
@@ -181,7 +200,7 @@
 
   const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
   function render() {
-    const browsing = !state.q && !state.category && !state.tag;
+    const browsing = !state.q && !state.category && !state.tag && !state.sort;
     let html = '', count = 0;
     if (browsing) {
       // Top row: Best Drink, this week's quiz, then the most-played quiz (most
@@ -200,11 +219,13 @@
       count = QUIZZES.length;
     } else {
       const shown = QUIZZES.filter(matches);
+      if (state.sort) shown.sort(SORTS[state.sort]);
       count = shown.length;
       html = grid(shown);
     }
     $('shelves').innerHTML = html;
     $('nomatch').hidden = count > 0;
+    document.querySelectorAll('#sortseg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === state.sort)));
     paintFacets();
   }
 
@@ -222,7 +243,7 @@
 
   function sync() {
     const p = new URLSearchParams();
-    ['q', 'category', 'tag'].forEach(k => { if (state[k]) p.set(k, state[k]); });
+    ['q', 'category', 'tag', 'sort'].forEach(k => { if (state[k]) p.set(k, state[k]); });
     history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
     render();
   }
@@ -235,6 +256,12 @@
     state[b.dataset.k] = b.dataset.v;
     // a new shelf starts with every league; a league chip only lives under Sports
     if (b.dataset.k === 'category') state.tag = '';
+    sync();
+  });
+  $('sortseg').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.sort = b.dataset.s;
     sync();
   });
   $('clear').addEventListener('click', () => { state.q = state.category = state.tag = ''; $('find').value = ''; sync(); });

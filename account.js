@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261130165842';
+} from './leaderboards.js?v=20261130170024';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -628,3 +628,15 @@ async function paintEdit(root) {
 }
 
 load();
+
+// Sticky bars: transparent at rest, backdrop only once something scrolls under them.
+(function () {
+  function stick() {
+    var y = window.scrollY > 2;
+    var tb = document.querySelector('.topbar'); if (tb) tb.classList.toggle('stuck', y);
+    var h = document.querySelector('.hud');
+    if (h) { var under = y && h.getBoundingClientRect().top <= 1; h.classList.toggle('stuck', under); if (tb && under) tb.classList.remove('stuck'); }
+  }
+  window.addEventListener('scroll', stick, { passive: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stick); else stick();
+})();

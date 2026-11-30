@@ -328,6 +328,10 @@ async function paintHubPreview() {
   // section, so it starts with the page rather than waiting for a scroll.
   window._dcmBoardsP = loadEverything(window.QUIZZES || []);
   window._dcmBoardsP.then((boards) => {
+    const pop = {};
+    boards.forEach((b) => { pop[b.q.slug] = { players: b.players, runs: b.modes.reduce((n, m) => n + b.byMode[m].length, 0) }; });
+    window._dcmPop = pop;
+    window.dispatchEvent(new CustomEvent('dcm:pop', { detail: pop }));
     const best = boards.filter((b) => !b.q.featured && !(b.q.pin && b.q === (window.QUIZZES || []).find((q) => q.pin)))
       // most players; ties go to the board with more scores, then the most recent one
       .map((b) => {
