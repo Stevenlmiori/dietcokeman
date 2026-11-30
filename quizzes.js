@@ -39,12 +39,12 @@
    category or tag here first, then use it. Sports tags go league, sport,
    then kind; business tags go market, then kind. */
 window.TAXONOMY = {
-  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Culture', 'Bible'],
+  categories: ['Sports', 'Movies', 'TV', 'Games', 'Business', 'Food & Drink', 'History', 'Geography', 'Science', 'Music', 'Culture', 'Bible'],
   tags: {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf', 'Soccer'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -54,9 +54,9 @@ window.TAXONOMY = {
     tags: {
       Football: '🏈', Basketball: '🏀', Baseball: '⚾', Hockey: '🏒', Golf: '⛳', Soccer: '⚽',
       Drinks: '🥤', Restaurants: '🍔', Oscars: '🏆', 'Box Office': '🎬',
-      Stocks: '📈', 'S&P 500': '📈', Minecraft: '⛏️', Disney: '👑', Presidents: '🇺🇸', World: '🌎', Pokémon: '⚡', Space: '🪐', Comics: '🦸'
+      Stocks: '📈', 'S&P 500': '📈', Minecraft: '⛏️', Disney: '👑', Presidents: '🇺🇸', World: '🌎', Pokémon: '⚡', Space: '🪐', Comics: '🦸', Christmas: '🎄', Anatomy: '🦴'
     },
-    categories: { Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️', History: '🏛️', Geography: '🗺️', Science: '🔬' }
+    categories: { Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️', History: '🏛️', Geography: '🗺️', Science: '🔬', Music: '🎵', Bible: '📖' }
   }
 };
 
@@ -5415,4 +5415,997 @@ window.QUIZZES = [
   ]
 },
 
+{
+  // Classic and modern Christmas standards that dominate holiday radio and the Billboard Holiday 100 every December. Artist and year of the best-known recording are the clue (no lyrics).
+  slug: 'christmas-songs',
+  title: 'Christmas Songs',
+  sub: 'Name the song from the artist and year',
+  blurb: 'Thirty Christmas songs you hear every December. The artist and year of the famous recording are your clue. Type the song title (the main words are enough, like "chestnuts" or "holly jolly").',
+  category: 'Music',
+  tags: ['Christmas'],
+  icon: '🎶',
+  featured: true,
+  match: 'full',
+  nope: {
+    christmas: 'Which one? Most of these have Christmas in the title.',
+    jinglebells: 'Older than all of these. Think rock and roll.',
+    silentnight: 'A hymn, and not on this list.',
+    winterwonderland: 'A classic, but not on this list.',
+    silverbells: 'A classic, but not on this list.',
+    santaclausiscomingtotown: 'A classic, but not on this list.'
+  },
+  mode: 'timed',
+  time: 480,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'The classics', note: '1940s–60s', items: [
+      { a: 'White Christmas', hint: 'Bing Crosby · 1942' },
+      { a: 'Have Yourself a Merry Little Christmas', hint: 'Judy Garland · 1944', alias: ['merry little christmas'] },
+      { a: 'The Christmas Song', hint: 'Nat King Cole · 1946', alias: ['chestnuts', 'chestnuts roasting', 'chestnuts roasting on an open fire'] },
+      { a: 'Rudolph the Red-Nosed Reindeer', hint: 'Gene Autry · 1949', alias: ['rudolph', 'rudolph the red nosed reindeer', 'rudolph the rednosed reindeer'] },
+      { a: 'Frosty the Snowman', hint: 'Gene Autry · 1950', alias: ['frosty'] },
+      { a: 'Santa Baby', hint: 'Eartha Kitt · 1953' },
+      { a: 'Jingle Bell Rock', hint: 'Bobby Helms · 1957' },
+      { a: 'Blue Christmas', hint: 'Elvis Presley · 1957' },
+      { a: 'Rockin\' Around the Christmas Tree', hint: 'Brenda Lee · 1958', alias: ['rocking around the christmas tree', 'rockin around', 'rocking around'] },
+      { a: 'Run Rudolph Run', hint: 'Chuck Berry · 1958' },
+      { a: 'Let It Snow! Let It Snow! Let It Snow!', hint: 'Dean Martin · 1959', alias: ['let it snow'] },
+      { a: 'It\'s the Most Wonderful Time of the Year', hint: 'Andy Williams · 1963', alias: ['most wonderful time', 'most wonderful time of the year'] },
+      { a: 'Sleigh Ride', hint: 'The Ronettes · 1963' },
+      { a: 'Christmas (Baby Please Come Home)', hint: 'Darlene Love · 1963', alias: ['baby please come home', 'christmas baby please come home'] },
+      { a: 'Little Saint Nick', hint: 'The Beach Boys · 1963', alias: ['little st nick'] },
+      { a: 'A Holly Jolly Christmas', hint: 'Burl Ives · 1964', alias: ['holly jolly'] },
+      { a: 'Christmas Time Is Here', hint: 'Vince Guaraldi Trio · 1965', alias: ['christmastime is here'] },
+      { a: 'You\'re a Mean One, Mr. Grinch', hint: 'Thurl Ravenscroft · 1966', alias: ['mean one', 'mr grinch', 'mister grinch', 'grinch', 'the grinch', 'youre a mean one'] }
+    ]},
+    { name: 'Since 1970', items: [
+      { a: 'Feliz Navidad', hint: 'José Feliciano · 1970' },
+      { a: 'Happy Xmas (War Is Over)', hint: 'John Lennon & Yoko Ono · 1971', alias: ['happy xmas', 'happy christmas', 'war is over', 'happy christmas war is over'] },
+      { a: 'Wonderful Christmastime', hint: 'Paul McCartney · 1979', alias: ['wonderful christmas time'] },
+      { a: 'Last Christmas', hint: 'Wham! · 1984' },
+      { a: 'Do They Know It\'s Christmas?', hint: 'Band Aid · 1984', alias: ['do they know'] },
+      { a: 'All I Want for Christmas Is You', hint: 'Mariah Carey · 1994', alias: ['all i want for christmas'] },
+      { a: 'Mistletoe', hint: 'Justin Bieber · 2011' },
+      { a: 'It\'s Beginning to Look a Lot Like Christmas', hint: 'Michael Bublé · 2011', alias: ['beginning to look a lot like christmas', 'look a lot like christmas'] },
+      { a: 'Underneath the Tree', hint: 'Kelly Clarkson · 2013' },
+      { a: 'Santa Tell Me', hint: 'Ariana Grande · 2014' },
+      { a: 'Mary, Did You Know?', hint: 'Pentatonix · 2014', alias: ['mary did you know'] },
+      { a: 'Christmas Tree Farm', hint: 'Taylor Swift · 2019' }
+    ]}
+  ]
+},
+{
+  // Theatrical Christmas movies (no TV specials), release year from Wikipedia. Clues never use a word from the title.
+  slug: 'christmas-movies',
+  title: 'Christmas Movies',
+  sub: 'The ones everybody rewatches',
+  blurb: 'Twenty-four Christmas movies, from It\'s a Wonderful Life to Red One. The year and a one-line plot are your clue. Movies only, no TV specials.',
+  category: 'Movies',
+  tags: ['Christmas'],
+  icon: '🎄',
+  match: 'full',
+  nope: {
+    christmas: 'Which one? Lots of these have Christmas in the title.',
+    acharliebrownchristmas: 'A classic, but it\'s a TV special. Movies only here.',
+    charliebrownchristmas: 'A classic, but it\'s a TV special. Movies only here.',
+    rudolphtherednosedreindeer: 'A classic, but it\'s a TV special. Movies only here.',
+    holidayinn: 'A classic, but not on this list.',
+    badsanta: 'Not on this list.',
+    achristmascarol: 'Which one? There\'s a Muppet version on this list.',
+    christmascarol: 'Which one? There\'s a Muppet version on this list.'
+  },
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Before 1990', items: [
+      { a: 'It\'s a Wonderful Life', hint: '1946 · George Bailey gets a guardian angel', alias: ['wonderful life'] },
+      { a: 'Miracle on 34th Street', hint: '1947 · A department-store Santa goes on trial', alias: ['miracle on 34th', 'miracle on thirty fourth street'] },
+      { a: 'White Christmas', hint: '1954 · Bing Crosby and Danny Kaye save a Vermont inn' },
+      { a: 'A Christmas Story', hint: '1983 · Ralphie wants a Red Ryder BB gun' },
+      { a: 'Gremlins', hint: '1984 · Don\'t feed them after midnight' },
+      { a: 'Scrooged', hint: '1988 · Bill Murray as a TV exec visited by three ghosts' },
+      { a: 'Die Hard', hint: '1988 · John McClane crashes an office party' },
+      { a: 'National Lampoon\'s Christmas Vacation', hint: '1989 · The Griswolds host the whole family', alias: ['christmas vacation', 'national lampoons christmas vacation'] }
+    ]},
+    { name: '1990s', items: [
+      { a: 'Home Alone', hint: '1990 · Kevin vs. the Wet Bandits' },
+      { a: 'Home Alone 2: Lost in New York', hint: '1992 · Kevin takes Manhattan', alias: ['home alone 2', 'home alone two', 'lost in new york'] },
+      { a: 'The Muppet Christmas Carol', hint: '1992 · Michael Caine, with Kermit as Bob Cratchit', alias: ['muppets christmas carol'] },
+      { a: 'The Nightmare Before Christmas', hint: '1993 · Jack Skellington finds Christmas Town', alias: ['nightmare before christmas'] },
+      { a: 'The Santa Clause', hint: '1994 · Tim Allen puts on the suit', alias: ['santa clause', 'the santa claus', 'santa claus'] },
+      { a: 'Jingle All the Way', hint: '1996 · Arnold hunts for a Turbo-Man doll' }
+    ]},
+    { name: 'Since 2000', items: [
+      { a: 'How the Grinch Stole Christmas', hint: '2000 · Jim Carrey in green fur', alias: ['grinch', 'the grinch'] },
+      { a: 'Elf', hint: '2003 · Buddy heads to New York to find his dad' },
+      { a: 'Love Actually', hint: '2003 · Eight love stories in London' },
+      { a: 'The Polar Express', hint: '2004 · Tom Hanks plays the conductor (and five others)' },
+      { a: 'Christmas with the Kranks', hint: '2004 · Tim Allen and Jamie Lee Curtis try to skip the holiday', alias: ['the kranks', 'kranks'] },
+      { a: 'The Holiday', hint: '2006 · Cameron Diaz and Kate Winslet swap houses' },
+      { a: 'Four Christmases', hint: '2008 · Vince Vaughn and Reese Witherspoon\'s in-law marathon', alias: ['4 christmases'] },
+      { a: 'Arthur Christmas', hint: '2011 · Santa\'s younger son saves the night' },
+      { a: 'Klaus', hint: '2019 · A lazy postman in a frozen town (animated)' },
+      { a: 'Red One', hint: '2024 · The Rock rescues a kidnapped Santa' }
+    ]}
+  ]
+},
+{
+  // The eight from "A Visit from St. Nicholas" (1823), plus Rudolph (1939). Donner was "Dunder" in 1823 and "Donder" for decades; all count.
+  slug: 'santas-reindeer',
+  title: 'Santa\'s Reindeer',
+  sub: 'All nine',
+  blurb: 'The eight reindeer from \'Twas the Night Before Christmas, in the poem\'s order, plus the one with the nose.',
+  category: 'Culture',
+  tags: ['Christmas', 'Kids'],
+  icon: '🦌',
+  match: 'full',
+  nope: {
+    olive: 'Olive, the other reindeer? Nice try.',
+    sven: 'That\'s Kristoff\'s reindeer in Frozen.',
+    clarice: 'Rudolph\'s girlfriend, not on Santa\'s team.',
+    santa: 'He drives. Name the reindeer.'
+  },
+  mode: 'timed',
+  time: 90,
+  cols: 'single',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'The original eight', note: '1823 poem', items: [
+      { a: 'Dasher' },
+      { a: 'Dancer' },
+      { a: 'Prancer' },
+      { a: 'Vixen' },
+      { a: 'Comet' },
+      { a: 'Cupid' },
+      { a: 'Donner', alias: ['donder', 'dunder', 'doner'] },
+      { a: 'Blitzen', alias: ['blixem', 'blitzon', 'blitzan'] }
+    ]},
+    { name: 'Added in 1939', items: [
+      { a: 'Rudolph', hint: 'The red nose', alias: ['rudolf'] }
+    ]}
+  ]
+},
+{
+  // From Matthew 1–2 and Luke 1–2. People, places and the three gifts. The innkeeper, donkey and drummer boy are not in the text.
+  slug: 'the-christmas-story',
+  title: 'The Christmas Story',
+  sub: 'Who\'s who in the first Christmas',
+  blurb: 'Everyone in the Christmas story from Matthew and Luke, plus where it happened and the three gifts. The clue tells you who they are. Watch out: some pageant favorites aren\'t actually in the Bible.',
+  category: 'Bible',
+  tags: ['Bible', 'Christmas'],
+  icon: '⭐',
+  match: 'full',
+  nope: {
+    innkeeper: 'Every pageant has one, but the Bible never mentions an innkeeper.',
+    theinnkeeper: 'Every pageant has one, but the Bible never mentions an innkeeper.',
+    donkey: 'Every pageant has one, but no donkey is mentioned.',
+    drummerboy: 'That\'s from a 1941 song, not the Bible.',
+    littledrummerboy: 'That\'s from a 1941 song, not the Bible.',
+    santa: 'Wrong Christmas story.',
+    santaclaus: 'Wrong Christmas story.',
+    gaspar: 'Tradition names them, but the Bible doesn\'t. Try "wise men".',
+    caspar: 'Tradition names them, but the Bible doesn\'t. Try "wise men".',
+    melchior: 'Tradition names them, but the Bible doesn\'t. Try "wise men".',
+    balthasar: 'Tradition names them, but the Bible doesn\'t. Try "wise men".',
+    angel: 'Which one? Name the angel, or the whole crowd of them.',
+    star: 'It led the way, but name the people who followed it.'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'People', items: [
+      { a: 'Mary', hint: 'Young woman in Nazareth, engaged to a carpenter', alias: ['virgin mary', 'mother mary'] },
+      { a: 'Joseph', hint: 'Descendant of David, told the news in a dream' },
+      { a: 'Jesus', hint: 'Born in Bethlehem, laid in a manger', alias: ['baby jesus', 'jesus christ', 'christ', 'emmanuel', 'immanuel'] },
+      { a: 'Gabriel', hint: 'The angel who visited Mary', alias: ['angel gabriel', 'the angel gabriel'] },
+      { a: 'Zechariah', hint: 'Priest struck silent in the temple', alias: ['zacharias', 'zachariah', 'zacharia', 'zechariah the priest'] },
+      { a: 'Elizabeth', hint: 'Mary\'s relative, pregnant in her old age', alias: ['elisabeth'] },
+      { a: 'John the Baptist', hint: 'Born six months before Jesus', alias: ['john baptist', 'john'] },
+      { a: 'Caesar Augustus', hint: 'Ordered the census', alias: ['augustus', 'caesar', 'augustus caesar'] },
+      { a: 'Quirinius', hint: 'Governor of Syria at the time', alias: ['cyrenius', 'quirinus'] },
+      { a: 'King Herod', hint: 'Tried to kill the newborn king', alias: ['herod', 'herod the great'] },
+      { a: 'The shepherds', hint: 'Watching their flocks by night', alias: ['shepherd', 'shepherds'] },
+      { a: 'The heavenly host', hint: '"Glory to God in the highest"', alias: ['heavenly host', 'angels', 'the angels', 'host of angels', 'multitude of angels'] },
+      { a: 'The wise men', hint: 'Followed a star from the east', alias: ['wise men', 'wisemen', 'magi', 'the magi', 'three wise men', 'three kings', 'kings', 'we three kings'] },
+      { a: 'Simeon', hint: 'Held the baby in the temple, ready to die in peace' },
+      { a: 'Anna', hint: 'Elderly prophetess who never left the temple' }
+    ]},
+    { name: 'Places', items: [
+      { a: 'Bethlehem', hint: 'The town of David, where he was born' },
+      { a: 'Nazareth', hint: 'Mary and Joseph\'s hometown' },
+      { a: 'Jerusalem', hint: 'Where the wise men asked for directions' },
+      { a: 'Egypt', hint: 'Where they fled from Herod' }
+    ]},
+    { name: 'The gifts', items: [
+      { a: 'Gold' },
+      { a: 'Frankincense', alias: ['frankencense', 'frankinsense', 'incense'] },
+      { a: 'Myrrh', alias: ['mir', 'myrr', 'mer', 'murr'] }
+    ]}
+  ]
+},
+{
+  // Exodus 20:1–17, numbered the way most Protestant churches do. Key words count ("steal", "sabbath", "idols").
+  slug: 'ten-commandments',
+  title: 'The Ten Commandments',
+  sub: 'All ten, in order',
+  blurb: 'The Ten Commandments from Exodus 20. You don\'t need the King James wording: the key word is enough ("steal", "sabbath", "idols"). Numbered the way most Protestant churches count them.',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '📜',
+  match: 'full',
+  nope: {
+    lovegod: 'That\'s the greatest commandment (Matthew 22), not one of the ten.',
+    loveyourneighbor: 'That\'s the second greatest commandment (Matthew 22), not one of the ten.',
+    golden: 'The Golden Rule is from Jesus, not the ten.',
+    goldenrule: 'The Golden Rule is from Jesus, not the ten.'
+  },
+  mode: 'timed',
+  time: 180,
+  cols: 'single',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Exodus 20', items: [
+      { a: 'No other gods', rk: '1', hint: 'Exodus 20:3', alias: ['other gods', 'do not other gods', 'dont other gods', 'you shall not other gods', 'thou shalt not other gods', 'shalt not other gods', 'no other gods', 'other gods before me', 'do not other gods before me', 'dont other gods before me', 'you shall not other gods before me', 'thou shalt not other gods before me', 'shalt not other gods before me', 'no other gods before me', 'have other gods', 'do not have other gods', 'dont have other gods', 'you shall not have other gods', 'thou shalt not have other gods', 'shalt not have other gods', 'no have other gods', 'have any other gods', 'do not have any other gods', 'dont have any other gods', 'you shall not have any other gods', 'thou shalt not have any other gods', 'shalt not have any other gods', 'no have any other gods', 'one god', 'only one god', 'no gods before me', 'worship only god', 'worship god only'] },
+      { a: 'No idols', rk: '2', hint: 'Exodus 20:4', alias: ['idols', 'do not idols', 'dont idols', 'you shall not idols', 'thou shalt not idols', 'shalt not idols', 'no idols', 'idol', 'do not idol', 'dont idol', 'you shall not idol', 'thou shalt not idol', 'shalt not idol', 'no idol', 'make idols', 'do not make idols', 'dont make idols', 'you shall not make idols', 'thou shalt not make idols', 'shalt not make idols', 'no make idols', 'worship idols', 'do not worship idols', 'dont worship idols', 'you shall not worship idols', 'thou shalt not worship idols', 'shalt not worship idols', 'no worship idols', 'graven images', 'do not graven images', 'dont graven images', 'you shall not graven images', 'thou shalt not graven images', 'shalt not graven images', 'no graven images', 'graven image', 'do not graven image', 'dont graven image', 'you shall not graven image', 'thou shalt not graven image', 'shalt not graven image', 'no graven image', 'make graven images', 'do not make graven images', 'dont make graven images', 'you shall not make graven images', 'thou shalt not make graven images', 'shalt not make graven images', 'no make graven images', 'carved images', 'do not carved images', 'dont carved images', 'you shall not carved images', 'thou shalt not carved images', 'shalt not carved images', 'no carved images', 'carved image', 'do not carved image', 'dont carved image', 'you shall not carved image', 'thou shalt not carved image', 'shalt not carved image', 'no carved image', 'make an idol', 'do not make an idol', 'dont make an idol', 'you shall not make an idol', 'thou shalt not make an idol', 'shalt not make an idol', 'no make an idol', 'idolatry', 'do not idolatry', 'dont idolatry', 'you shall not idolatry', 'thou shalt not idolatry', 'shalt not idolatry', 'no idolatry', 'make no idols'] },
+      { a: 'Don\'t misuse God\'s name', rk: '3', hint: 'Exodus 20:7', alias: ['take the lords name in vain', 'do not take the lords name in vain', 'dont take the lords name in vain', 'you shall not take the lords name in vain', 'thou shalt not take the lords name in vain', 'shalt not take the lords name in vain', 'no take the lords name in vain', 'take gods name in vain', 'do not take gods name in vain', 'dont take gods name in vain', 'you shall not take gods name in vain', 'thou shalt not take gods name in vain', 'shalt not take gods name in vain', 'no take gods name in vain', 'take the name of the lord in vain', 'do not take the name of the lord in vain', 'dont take the name of the lord in vain', 'you shall not take the name of the lord in vain', 'thou shalt not take the name of the lord in vain', 'shalt not take the name of the lord in vain', 'no take the name of the lord in vain', 'misuse gods name', 'do not misuse gods name', 'dont misuse gods name', 'you shall not misuse gods name', 'thou shalt not misuse gods name', 'shalt not misuse gods name', 'no misuse gods name', 'misuse the lords name', 'do not misuse the lords name', 'dont misuse the lords name', 'you shall not misuse the lords name', 'thou shalt not misuse the lords name', 'shalt not misuse the lords name', 'no misuse the lords name', 'use gods name in vain', 'do not use gods name in vain', 'dont use gods name in vain', 'you shall not use gods name in vain', 'thou shalt not use gods name in vain', 'shalt not use gods name in vain', 'no use gods name in vain', 'blaspheme', 'do not blaspheme', 'dont blaspheme', 'you shall not blaspheme', 'thou shalt not blaspheme', 'shalt not blaspheme', 'no blaspheme', 'lords name in vain', 'gods name in vain', 'name in vain', 'in vain', 'vain', 'taking the lords name in vain', 'taking gods name in vain', 'gods name', 'lords name', 'blasphemy'] },
+      { a: 'Keep the Sabbath holy', rk: '4', hint: 'Exodus 20:8', alias: ['sabbath', 'the sabbath', 'keep the sabbath', 'remember the sabbath', 'remember the sabbath day', 'remember the sabbath day to keep it holy', 'keep the sabbath day holy', 'sabbath day', 'rest on the sabbath', 'keep sabbath holy', 'honor the sabbath', 'observe the sabbath'] },
+      { a: 'Honor your father and mother', rk: '5', hint: 'Exodus 20:12', alias: ['honor your parents', 'honor parents', 'honor thy father and mother', 'honor thy father and thy mother', 'honour your father and mother', 'honour your parents', 'respect your parents', 'obey your parents', 'father and mother', 'parents', 'honor your mother and father', 'honor mom and dad', 'honor'] },
+      { a: 'Do not murder', rk: '6', hint: 'Exodus 20:13', alias: ['murder', 'do not murder', 'dont murder', 'you shall not murder', 'thou shalt not murder', 'shalt not murder', 'no murder', 'kill', 'do not kill', 'dont kill', 'you shall not kill', 'thou shalt not kill', 'shalt not kill', 'no kill', 'commit murder', 'do not commit murder', 'dont commit murder', 'you shall not commit murder', 'thou shalt not commit murder', 'shalt not commit murder', 'no commit murder', 'killing', 'murdering'] },
+      { a: 'Do not commit adultery', rk: '7', hint: 'Exodus 20:14', alias: ['commit adultery', 'do not commit adultery', 'dont commit adultery', 'you shall not commit adultery', 'thou shalt not commit adultery', 'shalt not commit adultery', 'no commit adultery', 'adultery', 'do not adultery', 'dont adultery', 'you shall not adultery', 'thou shalt not adultery', 'shalt not adultery', 'no adultery', 'cheat on your spouse', 'do not cheat on your spouse', 'dont cheat on your spouse', 'you shall not cheat on your spouse', 'thou shalt not cheat on your spouse', 'shalt not cheat on your spouse', 'no cheat on your spouse', 'adultry'] },
+      { a: 'Do not steal', rk: '8', hint: 'Exodus 20:15', alias: ['steal', 'do not steal', 'dont steal', 'you shall not steal', 'thou shalt not steal', 'shalt not steal', 'no steal', 'stealing', 'do not stealing', 'dont stealing', 'you shall not stealing', 'thou shalt not stealing', 'shalt not stealing', 'no stealing', 'theft', 'thief'] },
+      { a: 'Do not lie', rk: '9', hint: 'Exodus 20:16', alias: ['lie', 'do not lie', 'dont lie', 'you shall not lie', 'thou shalt not lie', 'shalt not lie', 'no lie', 'lying', 'do not lying', 'dont lying', 'you shall not lying', 'thou shalt not lying', 'shalt not lying', 'no lying', 'bear false witness', 'do not bear false witness', 'dont bear false witness', 'you shall not bear false witness', 'thou shalt not bear false witness', 'shalt not bear false witness', 'no bear false witness', 'give false testimony', 'do not give false testimony', 'dont give false testimony', 'you shall not give false testimony', 'thou shalt not give false testimony', 'shalt not give false testimony', 'no give false testimony', 'bear false witness against your neighbor', 'do not bear false witness against your neighbor', 'dont bear false witness against your neighbor', 'you shall not bear false witness against your neighbor', 'thou shalt not bear false witness against your neighbor', 'shalt not bear false witness against your neighbor', 'no bear false witness against your neighbor', 'give false witness', 'do not give false witness', 'dont give false witness', 'you shall not give false witness', 'thou shalt not give false witness', 'shalt not give false witness', 'no give false witness', 'false witness', 'false testimony', 'bearing false witness', 'lies', 'tell lies', 'dont tell lies'] },
+      { a: 'Do not covet', rk: '10', hint: 'Exodus 20:17', alias: ['covet', 'do not covet', 'dont covet', 'you shall not covet', 'thou shalt not covet', 'shalt not covet', 'no covet', 'coveting', 'do not coveting', 'dont coveting', 'you shall not coveting', 'thou shalt not coveting', 'shalt not coveting', 'no coveting', 'covet your neighbors stuff', 'do not covet your neighbors stuff', 'dont covet your neighbors stuff', 'you shall not covet your neighbors stuff', 'thou shalt not covet your neighbors stuff', 'shalt not covet your neighbors stuff', 'no covet your neighbors stuff', 'covet thy neighbors house', 'do not covet thy neighbors house', 'dont covet thy neighbors house', 'you shall not covet thy neighbors house', 'thou shalt not covet thy neighbors house', 'shalt not covet thy neighbors house', 'no covet thy neighbors house', 'covet your neighbors house', 'do not covet your neighbors house', 'dont covet your neighbors house', 'you shall not covet your neighbors house', 'thou shalt not covet your neighbors house', 'shalt not covet your neighbors house', 'no covet your neighbors house', 'covet your neighbors wife', 'do not covet your neighbors wife', 'dont covet your neighbors wife', 'you shall not covet your neighbors wife', 'thou shalt not covet your neighbors wife', 'shalt not covet your neighbors wife', 'no covet your neighbors wife', 'covetousness', 'greed', 'jealousy', 'envy'] }
+    ]}
+  ]
+},
+{
+  // Exodus 7–12, in order. The usual names plus the older ones (lice for gnats, murrain/pestilence for livestock).
+  slug: 'ten-plagues',
+  title: 'The 10 Plagues of Egypt',
+  sub: 'In the order Moses called them',
+  blurb: 'The ten plagues on Egypt in Exodus 7–12. The chapter and verse are your clue. One or two words is enough ("frogs", "firstborn").',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '🐸',
+  match: 'full',
+  nope: {
+    snake: 'Aaron\'s staff became a snake, but that wasn\'t a plague.',
+    snakes: 'Aaron\'s staff became a snake, but that wasn\'t a plague.',
+    serpents: 'Aaron\'s staff became a snake, but that wasn\'t a plague.',
+    redsea: 'That came after the plagues.',
+    passover: 'Close: Passover is how Israel was spared from one of them. Which one?',
+    fire: 'Fire came down with one of them. Which one?'
+  },
+  mode: 'timed',
+  time: 150,
+  cols: 'single',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Exodus 7–12', items: [
+      { a: 'Water to blood', rk: '1', hint: 'Exodus 7:14', alias: ['blood', 'water into blood', 'water turned to blood', 'nile to blood', 'river to blood', 'nile turned to blood', 'bloody water', 'bloody nile', 'river of blood'] },
+      { a: 'Frogs', rk: '2', hint: 'Exodus 8:1', alias: ['frog', 'toads'] },
+      { a: 'Gnats', rk: '3', hint: 'Exodus 8:16', alias: ['gnat', 'lice', 'louse', 'mosquitoes', 'mosquitos', 'fleas', 'gnats or lice'] },
+      { a: 'Flies', rk: '4', hint: 'Exodus 8:20', alias: ['fly', 'swarms of flies', 'swarm of flies', 'swarms', 'insects'] },
+      { a: 'Death of livestock', rk: '5', hint: 'Exodus 9:1', alias: ['livestock', 'dead livestock', 'livestock died', 'livestock disease', 'diseased livestock', 'cattle', 'dead cattle', 'cattle died', 'death of cattle', 'death of the livestock', 'animals died', 'dead animals', 'death of animals', 'pestilence', 'murrain', 'plague on livestock', 'cows'] },
+      { a: 'Boils', rk: '6', hint: 'Exodus 9:8', alias: ['boil', 'sores', 'skin sores', 'festering boils', 'boils and sores'] },
+      { a: 'Hail', rk: '7', hint: 'Exodus 9:13', alias: ['hailstorm', 'hail storm', 'hail and fire', 'thunder and hail', 'fiery hail'] },
+      { a: 'Locusts', rk: '8', hint: 'Exodus 10:1', alias: ['locust', 'grasshoppers', 'grasshopper'] },
+      { a: 'Darkness', rk: '9', hint: 'Exodus 10:21', alias: ['dark', 'three days of darkness', '3 days of darkness'] },
+      { a: 'Death of the firstborn', rk: '10', hint: 'Exodus 11–12', alias: ['firstborn', 'first born', 'death of firstborn', 'death of the first born', 'firstborn sons', 'death of the firstborn sons', 'killing of the firstborn', 'firstborns', 'angel of death'] }
+    ]}
+  ]
+},
+{
+  // Jacob's twelve sons by mother, in birth order (Genesis 29–35). Joseph's two sons Ephraim and Manasseh became tribes in his place (Genesis 48).
+  slug: 'twelve-tribes',
+  title: 'The 12 Tribes of Israel',
+  sub: 'Jacob\'s 12 sons, plus Joseph\'s two',
+  blurb: 'The twelve sons of Jacob, grouped by their mothers in birth order, plus Joseph\'s two sons, who each got a tribe of their own. The birth order is your clue.',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '⛺',
+  match: 'full',
+  nope: {
+    dinah: 'Jacob\'s daughter. No tribe.',
+    jacob: 'He\'s the father. Name the sons.',
+    israel: 'That\'s Jacob\'s other name. Name the sons.',
+    isaac: 'Jacob\'s father. Name Jacob\'s sons.',
+    esau: 'Jacob\'s brother. Name Jacob\'s sons.',
+    leah: 'A mother. Name the sons.',
+    rachel: 'A mother. Name the sons.',
+    moses: 'He came from one of the tribes (Levi). Name the sons.',
+    david: 'He came from one of the tribes (Judah). Name the sons.'
+  },
+  mode: 'timed',
+  time: 180,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Sons of Leah', items: [
+      { a: 'Reuben', hint: 'Son #1', alias: ['ruben'] },
+      { a: 'Simeon', hint: 'Son #2', alias: ['simeion'] },
+      { a: 'Levi', hint: 'Son #3', alias: ['levites'] },
+      { a: 'Judah', hint: 'Son #4', alias: ['juda'] },
+      { a: 'Issachar', hint: 'Son #9', alias: ['isachar', 'issacar', 'isacar', 'issachaar'] },
+      { a: 'Zebulun', hint: 'Son #10', alias: ['zebulon', 'zebulan'] }
+    ]},
+    { name: 'Sons of Bilhah', note: 'Rachel\'s servant', items: [
+      { a: 'Dan', hint: 'Son #5' },
+      { a: 'Naphtali', hint: 'Son #6', alias: ['naphthali', 'naftali', 'naphtalie', 'nephtali'] }
+    ]},
+    { name: 'Sons of Zilpah', note: 'Leah\'s servant', items: [
+      { a: 'Gad', hint: 'Son #7' },
+      { a: 'Asher', hint: 'Son #8', alias: ['aser'] }
+    ]},
+    { name: 'Sons of Rachel', items: [
+      { a: 'Joseph', hint: 'Son #11' },
+      { a: 'Benjamin', hint: 'Son #12' }
+    ]},
+    { name: 'Joseph\'s sons', note: 'Genesis 48', items: [
+      { a: 'Ephraim', hint: 'The younger, blessed first', alias: ['ephriam', 'ephram'] },
+      { a: 'Manasseh', hint: 'The older', alias: ['manasses', 'menasseh', 'manasseh', 'manaseh', 'manassah'] }
+    ]}
+  ]
+},
+{
+  // The 39 Old Testament books, split out of Books of the Bible (same groups and spellings).
+  slug: 'old-testament-books',
+  title: 'Old Testament Books',
+  sub: 'Name all 39',
+  blurb: 'Every Old Testament book, Genesis to Malachi, grouped by section. For numbered books like 1 and 2 Samuel, the name alone fills both.',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '📖',
+  match: 'full',
+  nope: {
+    tobit: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    judith: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    maccabees: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    '1maccabees': 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    '2maccabees': 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    wisdom: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    wisdomofsolomon: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    sirach: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    ecclesiasticus: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    baruch: 'That\'s in the Apocrypha. This quiz uses the 66-book Protestant Bible.',
+    matthew: 'That\'s a New Testament book.',
+    mark: 'That\'s a New Testament book.',
+    luke: 'That\'s a New Testament book.',
+    john: 'That\'s a New Testament book.',
+    acts: 'That\'s a New Testament book.',
+    romans: 'That\'s a New Testament book.',
+    '1corinthians': 'That\'s a New Testament book.',
+    '2corinthians': 'That\'s a New Testament book.',
+    galatians: 'That\'s a New Testament book.',
+    ephesians: 'That\'s a New Testament book.',
+    philippians: 'That\'s a New Testament book.',
+    colossians: 'That\'s a New Testament book.',
+    '1thessalonians': 'That\'s a New Testament book.',
+    '2thessalonians': 'That\'s a New Testament book.',
+    '1timothy': 'That\'s a New Testament book.',
+    '2timothy': 'That\'s a New Testament book.',
+    titus: 'That\'s a New Testament book.',
+    philemon: 'That\'s a New Testament book.',
+    hebrews: 'That\'s a New Testament book.',
+    james: 'That\'s a New Testament book.',
+    '1peter': 'That\'s a New Testament book.',
+    '2peter': 'That\'s a New Testament book.',
+    '1john': 'That\'s a New Testament book.',
+    '2john': 'That\'s a New Testament book.',
+    '3john': 'That\'s a New Testament book.',
+    jude: 'That\'s a New Testament book.',
+    revelation: 'That\'s a New Testament book.',
+    corinthians: 'That\'s a New Testament book.',
+    thessalonians: 'That\'s a New Testament book.',
+    timothy: 'That\'s a New Testament book.',
+    peter: 'That\'s a New Testament book.',
+    solomon: 'Not quite. Think Song of…'
+  },
+  mode: 'timed',
+  time: 420,
+  cols: 'multi',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Law', note: '5 books', items: [
+      { a: 'Genesis', rk: '1' },
+      { a: 'Exodus', rk: '2' },
+      { a: 'Leviticus', rk: '3' },
+      { a: 'Numbers', rk: '4' },
+      { a: 'Deuteronomy', rk: '5', alias: ['deutoronomy', 'deuteronomey'] }
+    ]},
+    { name: 'History', note: '12 books', items: [
+      { a: 'Joshua', rk: '6' },
+      { a: 'Judges', rk: '7' },
+      { a: 'Ruth', rk: '8' },
+      { a: '1 Samuel', rk: '9', alias: ['1st samuel', 'first samuel', 'i samuel', 'samuel'] },
+      { a: '2 Samuel', rk: '10', alias: ['2nd samuel', 'second samuel', 'ii samuel', 'samuel'] },
+      { a: '1 Kings', rk: '11', alias: ['1st kings', 'first kings', 'i kings', 'kings'] },
+      { a: '2 Kings', rk: '12', alias: ['2nd kings', 'second kings', 'ii kings', 'kings'] },
+      { a: '1 Chronicles', rk: '13', alias: ['1st chronicles', 'first chronicles', 'i chronicles', 'chronicles'] },
+      { a: '2 Chronicles', rk: '14', alias: ['2nd chronicles', 'second chronicles', 'ii chronicles', 'chronicles'] },
+      { a: 'Ezra', rk: '15' },
+      { a: 'Nehemiah', rk: '16' },
+      { a: 'Esther', rk: '17' }
+    ]},
+    { name: 'Poetry & Wisdom', note: '5 books', items: [
+      { a: 'Job', rk: '18' },
+      { a: 'Psalms', rk: '19', alias: ['psalm', 'psalter'] },
+      { a: 'Proverbs', rk: '20' },
+      { a: 'Ecclesiastes', rk: '21', alias: ['ecclesiates', 'eclesiastes'] },
+      { a: 'Song of Solomon', rk: '22', alias: ['song of songs', 'songs of solomon', 'canticles', 'songs'] }
+    ]},
+    { name: 'Major Prophets', note: '5 books', items: [
+      { a: 'Isaiah', rk: '23' },
+      { a: 'Jeremiah', rk: '24' },
+      { a: 'Lamentations', rk: '25', alias: ['lamentation'] },
+      { a: 'Ezekiel', rk: '26', alias: ['ezekial'] },
+      { a: 'Daniel', rk: '27' }
+    ]},
+    { name: 'Minor Prophets', note: '12 books', items: [
+      { a: 'Hosea', rk: '28' },
+      { a: 'Joel', rk: '29' },
+      { a: 'Amos', rk: '30' },
+      { a: 'Obadiah', rk: '31' },
+      { a: 'Jonah', rk: '32' },
+      { a: 'Micah', rk: '33' },
+      { a: 'Nahum', rk: '34', alias: ['nahim'] },
+      { a: 'Habakkuk', rk: '35', alias: ['habbakuk', 'habakuk', 'habbakkuk'] },
+      { a: 'Zephaniah', rk: '36', alias: ['zepheniah'] },
+      { a: 'Haggai', rk: '37' },
+      { a: 'Zechariah', rk: '38', alias: ['zachariah', 'zecharia'] },
+      { a: 'Malachi', rk: '39' }
+    ]}
+  ]
+},
+{
+  // The 27 New Testament books, split out of Books of the Bible (same groups and spellings).
+  slug: 'new-testament-books',
+  title: 'New Testament Books',
+  sub: 'Name all 27',
+  blurb: 'Every New Testament book, Matthew to Revelation, grouped by section. For numbered books like 1 and 2 Peter, the name alone fills both (but the three letters of John need their number).',
+  category: 'Bible',
+  tags: ['Bible'],
+  icon: '✝️',
+  match: 'full',
+  nope: {
+    genesis: 'That\'s an Old Testament book.',
+    exodus: 'That\'s an Old Testament book.',
+    leviticus: 'That\'s an Old Testament book.',
+    numbers: 'That\'s an Old Testament book.',
+    deuteronomy: 'That\'s an Old Testament book.',
+    joshua: 'That\'s an Old Testament book.',
+    judges: 'That\'s an Old Testament book.',
+    ruth: 'That\'s an Old Testament book.',
+    '1samuel': 'That\'s an Old Testament book.',
+    '2samuel': 'That\'s an Old Testament book.',
+    '1kings': 'That\'s an Old Testament book.',
+    '2kings': 'That\'s an Old Testament book.',
+    '1chronicles': 'That\'s an Old Testament book.',
+    '2chronicles': 'That\'s an Old Testament book.',
+    ezra: 'That\'s an Old Testament book.',
+    nehemiah: 'That\'s an Old Testament book.',
+    esther: 'That\'s an Old Testament book.',
+    job: 'That\'s an Old Testament book.',
+    psalms: 'That\'s an Old Testament book.',
+    proverbs: 'That\'s an Old Testament book.',
+    ecclesiastes: 'That\'s an Old Testament book.',
+    songofsolomon: 'That\'s an Old Testament book.',
+    isaiah: 'That\'s an Old Testament book.',
+    jeremiah: 'That\'s an Old Testament book.',
+    lamentations: 'That\'s an Old Testament book.',
+    ezekiel: 'That\'s an Old Testament book.',
+    daniel: 'That\'s an Old Testament book.',
+    hosea: 'That\'s an Old Testament book.',
+    joel: 'That\'s an Old Testament book.',
+    amos: 'That\'s an Old Testament book.',
+    obadiah: 'That\'s an Old Testament book.',
+    jonah: 'That\'s an Old Testament book.',
+    micah: 'That\'s an Old Testament book.',
+    nahum: 'That\'s an Old Testament book.',
+    habakkuk: 'That\'s an Old Testament book.',
+    zephaniah: 'That\'s an Old Testament book.',
+    haggai: 'That\'s an Old Testament book.',
+    zechariah: 'That\'s an Old Testament book.',
+    malachi: 'That\'s an Old Testament book.',
+    samuel: 'That\'s an Old Testament book.',
+    kings: 'That\'s an Old Testament book.',
+    chronicles: 'That\'s an Old Testament book.',
+    gospel: 'Name the four Gospels one at a time.',
+    paul: 'He wrote a lot of them. Name the letters.'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'multi',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Gospels & Acts', note: '5 books', items: [
+      { a: 'Matthew', rk: '1' },
+      { a: 'Mark', rk: '2' },
+      { a: 'Luke', rk: '3' },
+      { a: 'John', rk: '4' },
+      { a: 'Acts', rk: '5', alias: ['acts of the apostles'] }
+    ]},
+    { name: 'Paul\'s Letters', note: '13 books', items: [
+      { a: 'Romans', rk: '6' },
+      { a: '1 Corinthians', rk: '7', alias: ['1st corinthians', 'first corinthians', 'i corinthians', 'corinthians'] },
+      { a: '2 Corinthians', rk: '8', alias: ['2nd corinthians', 'second corinthians', 'ii corinthians', 'corinthians'] },
+      { a: 'Galatians', rk: '9' },
+      { a: 'Ephesians', rk: '10' },
+      { a: 'Philippians', rk: '11', alias: ['phillipians', 'philipians', 'phillippians'] },
+      { a: 'Colossians', rk: '12', alias: ['collosians', 'colosians'] },
+      { a: '1 Thessalonians', rk: '13', alias: ['1st thessalonians', 'first thessalonians', 'i thessalonians', 'thessalonians'] },
+      { a: '2 Thessalonians', rk: '14', alias: ['2nd thessalonians', 'second thessalonians', 'ii thessalonians', 'thessalonians'] },
+      { a: '1 Timothy', rk: '15', alias: ['1st timothy', 'first timothy', 'i timothy', 'timothy'] },
+      { a: '2 Timothy', rk: '16', alias: ['2nd timothy', 'second timothy', 'ii timothy', 'timothy'] },
+      { a: 'Titus', rk: '17' },
+      { a: 'Philemon', rk: '18' }
+    ]},
+    { name: 'General Letters & Prophecy', note: '9 books', items: [
+      { a: 'Hebrews', rk: '19' },
+      { a: 'James', rk: '20' },
+      { a: '1 Peter', rk: '21', alias: ['1st peter', 'first peter', 'i peter', 'peter'] },
+      { a: '2 Peter', rk: '22', alias: ['2nd peter', 'second peter', 'ii peter', 'peter'] },
+      { a: '1 John', rk: '23', alias: ['1st john', 'first john', 'i john'] },
+      { a: '2 John', rk: '24', alias: ['2nd john', 'second john', 'ii john'] },
+      { a: '3 John', rk: '25', alias: ['3rd john', 'third john', 'iii john'] },
+      { a: 'Jude', rk: '26' },
+      { a: 'Revelation', rk: '27', alias: ['revelations', 'apocalypse', 'revelation of john'] }
+    ]}
+  ]
+},
+{
+  // The bones most people learned once: 24 by their proper names, common names accepted. Meant to be a C+ for the average adult.
+  slug: 'bones-of-the-body',
+  title: 'Bones of the Body',
+  sub: 'The main ones, head to toe',
+  blurb: 'Twenty-four bones (or sets of bones) you learned in school, from skull to heel. The clue tells you where it is or what it does. Proper names and everyday names both count: "femur" or "thighbone".',
+  category: 'Science',
+  tags: ['Anatomy'],
+  icon: '🦴',
+  match: 'full',
+  nope: {
+    malleus: 'An ear bone, but not the smallest one.',
+    hammer: 'An ear bone, but not the smallest one.',
+    incus: 'An ear bone, but not the smallest one.',
+    anvil: 'An ear bone, but not the smallest one.',
+    hyoid: 'Real, but not on this list.',
+    maxilla: 'Real, but not on this list.',
+    ilium: 'Part of a bigger answer. Think about the whole thing.',
+    ischium: 'Part of a bigger answer. Think about the whole thing.',
+    bone: 'Which one?'
+  },
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Head and torso', items: [
+      { a: 'Skull', hint: 'Protects the brain', alias: ['cranium', 'cranial bones'] },
+      { a: 'Mandible', hint: 'The only skull bone that moves', alias: ['jaw', 'jawbone', 'jaw bone', 'lower jaw'] },
+      { a: 'Clavicle', hint: 'Runs from the shoulder to the breastbone', alias: ['collarbone', 'collar bone', 'clavical'] },
+      { a: 'Scapula', hint: 'Flat triangle on your upper back', alias: ['shoulder blade', 'shoulderblade', 'scapulae'] },
+      { a: 'Sternum', hint: 'Where your ribs meet in front', alias: ['breastbone', 'breast bone'] },
+      { a: 'Ribs', hint: 'Twelve pairs that cage your lungs', alias: ['rib', 'rib cage', 'ribcage'] },
+      { a: 'Vertebrae', hint: 'Thirty-three of them stacked down your back', alias: ['vertebra', 'spine', 'backbone', 'back bone', 'spinal column', 'vertebrate', 'vertabrae'] },
+      { a: 'Sacrum', hint: 'Triangle at the base of the spine, between the hips' },
+      { a: 'Coccyx', hint: 'All that\'s left of a tail', alias: ['tailbone', 'tail bone'] },
+      { a: 'Pelvis', hint: 'The basin you sit on', alias: ['hip', 'hips', 'hip bone', 'hipbone', 'hip bones', 'pelvic bone', 'pelvic girdle'] },
+      { a: 'Stapes', hint: 'Smallest bone in the body, in your ear', alias: ['stirrup'] }
+    ]},
+    { name: 'Arms and hands', items: [
+      { a: 'Humerus', hint: 'Upper arm; hit the nerve and it\'s the "funny bone"', alias: ['humorus', 'humerous', 'funny bone'] },
+      { a: 'Radius', hint: 'Forearm bone on the thumb side' },
+      { a: 'Ulna', hint: 'Forearm bone on the pinky side' },
+      { a: 'Carpals', hint: 'Eight small bones of the wrist', alias: ['carpal', 'carpel', 'carpels'] },
+      { a: 'Metacarpals', hint: 'Five long bones of the palm', alias: ['metacarpal'] },
+      { a: 'Phalanges', hint: 'Fingers and toes', alias: ['phalanx', 'phalange', 'phalanges', 'phalenges'] }
+    ]},
+    { name: 'Legs and feet', items: [
+      { a: 'Femur', hint: 'Longest, strongest bone in the body', alias: ['thighbone', 'thigh bone'] },
+      { a: 'Patella', hint: 'Floats in front of the knee', alias: ['kneecap', 'knee cap'] },
+      { a: 'Tibia', hint: 'The one you bang on the coffee table', alias: ['shinbone', 'shin bone', 'shin'] },
+      { a: 'Fibula', hint: 'Thin bone beside it in the lower leg' },
+      { a: 'Tarsals', hint: 'Seven bones of the ankle', alias: ['tarsal'] },
+      { a: 'Metatarsals', hint: 'Five long bones of the foot', alias: ['metatarsal'] },
+      { a: 'Calcaneus', hint: 'The biggest bone in the foot', alias: ['heel', 'heel bone', 'heelbone', 'calcaneous'] }
+    ]}
+  ]
+},
+{
+  // Main cast from Wikipedia plus the Pawnee regulars everyone remembers. match full; first and last names are aliases, like The Office (that's how people know them).
+  slug: 'parks-and-rec-cast',
+  title: 'Parks and Rec Characters',
+  sub: 'The Parks Department and the rest of Pawnee',
+  blurb: 'The twelve regulars of Parks and Recreation, plus eleven Pawnee favorites. First names count, since that\'s how everyone knows them. Their role is your clue.',
+  category: 'TV',
+  tags: ['Sitcoms'],
+  icon: '🌳',
+  match: 'full',
+  nope: {
+    tammy: 'Which Tammy? (One of them is on the board.)',
+    mouserat: 'That\'s the band. Who\'s the frontman?',
+    dukesilver: 'That\'s an alter ego. Whose?',
+    burtmacklin: 'That\'s an alter ego. Whose?',
+    johnnykarate: 'That\'s an alter ego. Whose?'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'The regulars', items: [
+      { a: 'Leslie Knope', hint: 'Deputy parks director with big dreams', alias: ['leslie', 'knope'] },
+      { a: 'Ron Swanson', hint: 'Parks director who hates government', alias: ['ron', 'swanson'] },
+      { a: 'Tom Haverford', hint: 'Treat yo\' self entrepreneur', alias: ['tom', 'haverford'] },
+      { a: 'April Ludgate', hint: 'Deadpan intern turned assistant', alias: ['april', 'ludgate', 'april ludgate dwyer'] },
+      { a: 'Andy Dwyer', hint: 'Shoeshine guy and Mouse Rat frontman', alias: ['andy', 'dwyer', 'burt macklin', 'johnny karate'] },
+      { a: 'Ann Perkins', hint: 'Nurse and Leslie\'s best friend', alias: ['ann', 'perkins'] },
+      { a: 'Ben Wyatt', hint: 'State auditor who loves calzones', alias: ['ben', 'wyatt'] },
+      { a: 'Chris Traeger', hint: 'Literally the most positive city manager', alias: ['chris', 'traeger', 'trager'] },
+      { a: 'Jerry Gergich', hint: 'The office punching bag', alias: ['jerry', 'gergich', 'garry', 'gary', 'larry', 'terry', 'garry gergich', 'larry gergich', 'terry gergich'] },
+      { a: 'Donna Meagle', hint: 'Office manager with a Mercedes', alias: ['donna', 'meagle'] },
+      { a: 'Mark Brendanawicz', hint: 'City planner, seasons 1 and 2', alias: ['mark', 'brendanawicz', 'brendanowicz'] },
+      { a: 'Craig Middlebrooks', hint: 'Loudly passionate about everything', alias: ['craig', 'middlebrooks'] }
+    ]},
+    { name: 'Around Pawnee', items: [
+      { a: 'Jean-Ralphio Saperstein', hint: 'Tom\'s business partner who sings everything', alias: ['jean ralphio', 'jeanralphio', 'jean-ralphio', 'ralphio', 'saperstein'] },
+      { a: 'Mona-Lisa Saperstein', hint: 'His twin sister, the worst', alias: ['mona lisa', 'mona-lisa', 'monalisa'] },
+      { a: 'Tammy Two', hint: 'Ron\'s second ex-wife, a librarian', alias: ['tammy 2', 'tammy swanson', 'tammy ii'] },
+      { a: 'Li\'l Sebastian', hint: 'Pawnee\'s beloved miniature horse', alias: ['lil sebastian', 'little sebastian', 'sebastian'] },
+      { a: 'Perd Hapley', hint: 'TV newsman who states the obvious', alias: ['perd', 'hapley'] },
+      { a: 'Joan Callamezzo', hint: 'Host of Pawnee Today', alias: ['joan', 'callamezzo'] },
+      { a: 'Jeremy Jamm', hint: 'City councilman and Leslie\'s nemesis', alias: ['jamm', 'councilman jamm'] },
+      { a: 'Bobby Newport', hint: 'Candy heir who ran against Leslie', alias: ['bobby', 'newport'] },
+      { a: 'Ethel Beavers', hint: 'Elderly court stenographer', alias: ['ethel', 'beavers'] },
+      { a: 'Orin', hint: 'April\'s silent, creepy friend' },
+      { a: 'Dave Sanderson', hint: 'Cop who dated Leslie in season 2', alias: ['dave', 'sanderson', 'officer dave'] }
+    ]}
+  ]
+},
+{
+  // Wikipedia "List of best-selling music artists", read 2026-11-30: top 20 in the page's order, claimed sales (first figure shown).
+  slug: 'best-selling-artists',
+  title: 'Best-Selling Artists Ever',
+  sub: 'The top 20 by records sold',
+  blurb: 'The 20 best-selling music artists of all time, by claimed sales (Wikipedia\'s list). Sales and home country are your clue. Last names and band names count.',
+  category: 'Music',
+  tags: ['All-Time'],
+  icon: '💿',
+  nope: {
+    drake: 'Just outside the top 20.',
+    coldplay: 'Just outside the top 20.',
+    u2: 'Just outside the top 20.',
+    garthbrooks: 'Just outside the top 20.',
+    garth: 'Just outside the top 20.',
+    abba: 'Further down the list.',
+    bonjovi: 'Further down the list.',
+    justinbieber: 'Further down the list.',
+    billyjoel: 'Further down the list.'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'All-time top 20', items: [
+      { a: 'The Beatles', rk: '1', hint: '600 million · UK' },
+      { a: 'Michael Jackson', rk: '2', hint: '500 million · US', alias: ['mj', 'king of pop'] },
+      { a: 'Elvis Presley', rk: '3', hint: '500 million · US', alias: ['the king'] },
+      { a: 'Madonna', rk: '4', hint: '400 million · US' },
+      { a: 'Elton John', rk: '5', hint: '300 million · UK' },
+      { a: 'Queen', rk: '6', hint: '300 million · UK' },
+      { a: 'Led Zeppelin', rk: '7', hint: '300 million · UK', alias: ['zeppelin'] },
+      { a: 'Rihanna', rk: '8', hint: '250 million · Barbados', alias: ['riri'] },
+      { a: 'Pink Floyd', rk: '9', hint: '250 million · UK', alias: ['floyd'] },
+      { a: 'Cliff Richard', rk: '10', hint: '250 million · UK' },
+      { a: 'Eminem', rk: '11', hint: '220 million · US', alias: ['slim shady', 'marshall mathers'] },
+      { a: 'Mariah Carey', rk: '12', hint: '220 million · US', alias: ['mariah'] },
+      { a: 'Whitney Houston', rk: '13', hint: '220 million · US', alias: ['whitney'] },
+      { a: 'Taylor Swift', rk: '14', hint: '200 million · US', alias: ['taylor', 'tswift', 't swift'] },
+      { a: 'Beyoncé', rk: '15', hint: '200 million · US', alias: ['beyonce', 'queen bey'] },
+      { a: 'Ed Sheeran', rk: '16', hint: '200 million · UK' },
+      { a: 'AC/DC', rk: '17', hint: '200 million · Australia', alias: ['ac dc'] },
+      { a: 'Eagles', rk: '18', hint: '200 million · US', alias: ['the eagles'] },
+      { a: 'Celine Dion', rk: '19', hint: '200 million · Canada', alias: ['céline dion', 'celine'] },
+      { a: 'The Rolling Stones', rk: '20', hint: '200 million · UK', alias: ['stones', 'rolling stones'] }
+    ]}
+  ]
+},
+{
+  // Members: the Fab Four plus the two who left before fame. No. 1s: the 20 Beatles singles that hit No. 1 on the US Billboard Hot 100 (Come Together / Something was one double A-side).
+  slug: 'the-beatles',
+  title: 'The Beatles',
+  sub: 'The band and all 20 US No. 1 hits',
+  blurb: 'Name the six Beatles (the Fab Four and the two who left early), then all 20 of their No. 1 hits on the Billboard Hot 100. The year is your clue.',
+  category: 'Music',
+  tags: ['All-Time'],
+  icon: '🎸',
+  match: 'full',
+  nope: {
+    yoko: 'Not a Beatle.',
+    yokoono: 'Not a Beatle.',
+    brianepstein: 'Their manager, not a Beatle.',
+    epstein: 'Their manager, not a Beatle.',
+    georgemartin: 'Their producer, not a Beatle.',
+    imagine: 'That\'s a John Lennon solo song.',
+    twistandshout: 'It peaked at No. 2.',
+    yellowsubmarine: 'It peaked at No. 2.',
+    herecomesthesun: 'Never released as a single.',
+    blackbird: 'Never released as a single.',
+    heretherandeverywhere: 'Never released as a single.',
+    inmylife: 'Never released as a single.',
+    eleanorrigby: 'It peaked at No. 11.',
+    revolution: 'It peaked at No. 12.'
+  },
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'The Fab Four', items: [
+      { a: 'John Lennon', hint: 'Rhythm guitar', alias: ['john', 'lennon'] },
+      { a: 'Paul McCartney', hint: 'Bass', alias: ['paul', 'mccartney', 'macca'] },
+      { a: 'George Harrison', hint: 'Lead guitar', alias: ['george', 'harrison'] },
+      { a: 'Ringo Starr', hint: 'Drums', alias: ['ringo', 'starr', 'richard starkey'] }
+    ]},
+    { name: 'Left before the fame', items: [
+      { a: 'Stuart Sutcliffe', hint: 'Bass, 1960–61', alias: ['stu', 'stuart', 'sutcliffe', 'stu sutcliffe'] },
+      { a: 'Pete Best', hint: 'Drums, 1960–62', alias: ['pete', 'best'] }
+    ]},
+    { name: 'No. 1 hits', note: 'Billboard Hot 100', items: [
+      { a: 'I Want to Hold Your Hand', hint: '1964', alias: ['hold your hand'] },
+      { a: 'She Loves You', hint: '1964' },
+      { a: 'Can\'t Buy Me Love', hint: '1964' },
+      { a: 'Love Me Do', hint: '1964' },
+      { a: 'A Hard Day\'s Night', hint: '1964', alias: ['hard days night'] },
+      { a: 'I Feel Fine', hint: '1964' },
+      { a: 'Eight Days a Week', hint: '1965', alias: ['8 days a week'] },
+      { a: 'Ticket to Ride', hint: '1965' },
+      { a: 'Help!', hint: '1965' },
+      { a: 'Yesterday', hint: '1965' },
+      { a: 'We Can Work It Out', hint: '1966' },
+      { a: 'Paperback Writer', hint: '1966' },
+      { a: 'Penny Lane', hint: '1967' },
+      { a: 'All You Need Is Love', hint: '1967' },
+      { a: 'Hello, Goodbye', hint: '1967', alias: ['hello goodbye'] },
+      { a: 'Hey Jude', hint: '1968' },
+      { a: 'Get Back', hint: '1969' },
+      { a: 'Come Together / Something', hint: '1969 (one double-sided hit)', alias: ['come together', 'something'] },
+      { a: 'Let It Be', hint: '1970' },
+      { a: 'The Long and Winding Road', hint: '1970', alias: ['long and winding road'] }
+    ]}
+  ]
+},
+{
+  // Every Super Bowl halftime headliner since U2 in 2002 (Super Bowl XXXVI) through Bad Bunny at LX (Feb 2026). Shakira and J.Lo co-headlined LIV. 2004 is Janet Jackson; 2022 is Dr. Dre's show.
+  slug: 'super-bowl-halftime',
+  title: 'Super Bowl Halftime Headliners',
+  sub: 'Every headliner since 2002',
+  blurb: 'Every Super Bowl halftime headliner from U2 in 2002 to Bad Bunny in 2026. The year and the game are your clue. Guests don\'t count, just the headliners.',
+  category: 'Music',
+  tags: ['NFL'],
+  icon: '🎤',
+  nope: {
+    michaeljackson: 'Legendary, but that was 1993. This list starts in 2002.',
+    nodoubt: 'They played 2003, but Shania Twain is the headliner here.',
+    sting: 'He played 2003, but Shania Twain is the headliner here.',
+    snoop: 'On stage in 2022, but it was Dr. Dre\'s show.',
+    snoopdogg: 'On stage in 2022, but it was Dr. Dre\'s show.',
+    eminem: 'On stage in 2022, but it was Dr. Dre\'s show.',
+    '50cent': 'On stage in 2022, but it was Dr. Dre\'s show.',
+    maryjblige: 'On stage in 2022, but it was Dr. Dre\'s show.',
+    nsync: 'That was 2001, before this list starts.',
+    britneyspears: 'That was 2001, before this list starts.',
+    aerosmith: 'That was 2001, before this list starts.',
+    travisscott: 'A guest in 2019, not the headliner.',
+    bigboi: 'A guest in 2019, not the headliner.',
+    lennykravitz: 'A guest in 2015, not the headliner.',
+    missyelliott: 'A guest in 2015, not the headliner.',
+    sza: 'A guest in 2025, not the headliner.',
+    samuelljackson: 'A guest in 2025, not the headliner.'
+  },
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Headliners, 2002 to 2026', items: [
+      { a: 'U2', rk: '2002', hint: 'Super Bowl XXXVI', alias: ['u 2', 'bono'] },
+      { a: 'Shania Twain', rk: '2003', hint: 'Super Bowl XXXVII' },
+      { a: 'Janet Jackson', rk: '2004', hint: 'Super Bowl XXXVIII', alias: ['janet'] },
+      { a: 'Paul McCartney', rk: '2005', hint: 'Super Bowl XXXIX' },
+      { a: 'The Rolling Stones', rk: '2006', hint: 'Super Bowl XL', alias: ['rolling stones', 'stones'] },
+      { a: 'Prince', rk: '2007', hint: 'Super Bowl XLI' },
+      { a: 'Tom Petty', rk: '2008', hint: 'Super Bowl XLII', alias: ['tom petty and the heartbreakers', 'heartbreakers'] },
+      { a: 'Bruce Springsteen', rk: '2009', hint: 'Super Bowl XLIII', alias: ['the boss', 'bruce springsteen and the e street band', 'e street band'] },
+      { a: 'The Who', rk: '2010', hint: 'Super Bowl XLIV', alias: ['the who'] },
+      { a: 'The Black Eyed Peas', rk: '2011', hint: 'Super Bowl XLV', alias: ['black eyed peas', 'blackeyed peas', 'bep'] },
+      { a: 'Madonna', rk: '2012', hint: 'Super Bowl XLVI' },
+      { a: 'Beyoncé', rk: '2013', hint: 'Super Bowl XLVII', alias: ['beyonce'] },
+      { a: 'Bruno Mars', rk: '2014', hint: 'Super Bowl XLVIII', alias: ['bruno'] },
+      { a: 'Katy Perry', rk: '2015', hint: 'Super Bowl XLIX', alias: ['katy', 'katie perry'] },
+      { a: 'Coldplay', rk: '2016', hint: 'Super Bowl 50' },
+      { a: 'Lady Gaga', rk: '2017', hint: 'Super Bowl LI' },
+      { a: 'Justin Timberlake', rk: '2018', hint: 'Super Bowl LII', alias: ['jt'] },
+      { a: 'Maroon 5', rk: '2019', hint: 'Super Bowl LIII', alias: ['maroon five', 'adam levine'] },
+      { a: 'Shakira', rk: '2020', hint: 'Super Bowl LIV (co-headliner)' },
+      { a: 'Jennifer Lopez', rk: '2020', hint: 'Super Bowl LIV (co-headliner)', alias: ['jlo', 'j lo', 'j.lo'] },
+      { a: 'The Weeknd', rk: '2021', hint: 'Super Bowl LV', alias: ['weeknd', 'the weekend', 'weekend'] },
+      { a: 'Dr. Dre', rk: '2022', hint: 'Super Bowl LVI (with friends)', alias: ['dre', 'dr dre', 'doctor dre'] },
+      { a: 'Rihanna', rk: '2023', hint: 'Super Bowl LVII', alias: ['riri'] },
+      { a: 'Usher', rk: '2024', hint: 'Super Bowl LVIII' },
+      { a: 'Kendrick Lamar', rk: '2025', hint: 'Super Bowl LIX', alias: ['kendrick'] },
+      { a: 'Bad Bunny', rk: '2026', hint: 'Super Bowl LX', alias: ['benito'] }
+    ]}
+  ]
+},
+{
+  // Baseball-Reference HOU career leaders (batting and pitching), site updated 2026-11-29, so through the 2026 season. Colt .45s years included.
+  slug: 'astros-career-leaders',
+  title: 'Astros All-Time Leaders',
+  sub: 'Top 5 in hits, homers, RBI, steals, wins, Ks and saves',
+  blurb: 'The Houston Astros franchise leaders (regular season, Colt .45s years included), through the 2026 season. The numbers are your clue. Last names count.',
+  category: 'Sports',
+  tags: ['MLB', 'Baseball', 'Career Leaders'],
+  nope: {
+    bregman: 'A big part of the title teams, but not in these top 5s.',
+    springer: 'A big part of the title teams, but not in these top 5s.',
+    correa: 'A big part of the title teams, but not in these top 5s.',
+    verlander: 'A Hall of Famer, but not in these Astros top 5s.',
+    tucker: 'Not in these top 5s.',
+    clemens: 'Not in these Astros top 5s.',
+    pettitte: 'Not in these Astros top 5s.',
+    keuchel: 'Not in these top 5s.',
+    valdez: 'Not in these top 5s yet.',
+    alvarez: 'Not in these top 5s yet.',
+    yordan: 'Not in these top 5s yet.'
+  },
+  mode: 'timed',
+  time: 420,
+  cols: 'multi',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'Hits', items: [
+      { a: 'Craig Biggio', hint: '3,060', alias: ['bidge'] },
+      { a: 'José Altuve', hint: '2,519', alias: ['jose altuve', 'tuve', 'gigante'] },
+      { a: 'Jeff Bagwell', hint: '2,314', alias: ['bags', 'baggy'] },
+      { a: 'José Cruz', hint: '1,937', alias: ['jose cruz', 'cheo', 'jose cruz sr'] },
+      { a: 'César Cedeño', hint: '1,659', alias: ['cesar cedeno', 'cedeno'] }
+    ]},
+    { name: 'Home runs', items: [
+      { a: 'Jeff Bagwell', hint: '449', alias: ['bags', 'baggy'] },
+      { a: 'Lance Berkman', hint: '326', alias: ['big puma', 'puma', 'fat elvis'] },
+      { a: 'Craig Biggio', hint: '291', alias: ['bidge'] },
+      { a: 'José Altuve', hint: '271', alias: ['jose altuve', 'tuve', 'gigante'] },
+      { a: 'Jimmy Wynn', hint: '223', alias: ['jim wynn', 'toy cannon'] }
+    ]},
+    { name: 'RBI', items: [
+      { a: 'Jeff Bagwell', hint: '1,529', alias: ['bags', 'baggy'] },
+      { a: 'Craig Biggio', hint: '1,175', alias: ['bidge'] },
+      { a: 'Lance Berkman', hint: '1,090', alias: ['big puma', 'puma', 'fat elvis'] },
+      { a: 'José Cruz', hint: '942', alias: ['jose cruz', 'cheo', 'jose cruz sr'] },
+      { a: 'José Altuve', hint: '939', alias: ['jose altuve', 'tuve', 'gigante'] }
+    ]},
+    { name: 'Stolen bases', items: [
+      { a: 'César Cedeño', hint: '487', alias: ['cesar cedeno', 'cedeno'] },
+      { a: 'Craig Biggio', hint: '414', alias: ['bidge'] },
+      { a: 'José Altuve', hint: '330', alias: ['jose altuve', 'tuve', 'gigante'] },
+      { a: 'José Cruz', hint: '288', alias: ['jose cruz', 'cheo', 'jose cruz sr'] },
+      { a: 'Joe Morgan', hint: '219' }
+    ]},
+    { name: 'Pitching wins', items: [
+      { a: 'Joe Niekro', hint: '144' },
+      { a: 'Roy Oswalt', hint: '143' },
+      { a: 'Larry Dierker', hint: '137' },
+      { a: 'Mike Scott', hint: '110' },
+      { a: 'J.R. Richard', hint: '107', alias: ['jr richard', 'j r richard', 'james rodney richard'] }
+    ]},
+    { name: 'Strikeouts', items: [
+      { a: 'Nolan Ryan', hint: '1,866', alias: ['ryan express'] },
+      { a: 'Roy Oswalt', hint: '1,593' },
+      { a: 'J.R. Richard', hint: '1,493', alias: ['jr richard', 'j r richard', 'james rodney richard'] },
+      { a: 'Larry Dierker', hint: '1,487' },
+      { a: 'Mike Scott', hint: '1,318' }
+    ]},
+    { name: 'Saves', items: [
+      { a: 'Billy Wagner', hint: '225', alias: ['billy the kid'] },
+      { a: 'Dave Smith', hint: '199' },
+      { a: 'Brad Lidge', hint: '123', alias: ['lights out'] },
+      { a: 'Ryan Pressly', hint: '111' },
+      { a: 'Josh Hader', hint: '88' }
+    ]}
+  ]
+},
+{
+  // Steven's idea: school is the clue, nickname is the answer. Forty big programs, each with a nickname no other school on the board shares (one Tigers, one Bulldogs, one Wildcats).
+  slug: 'college-team-names',
+  title: 'College Team Names',
+  sub: 'Notre Dame? Fighting Irish.',
+  blurb: 'Forty big college programs. The school is your clue: name the team. Singular is fine ("Longhorn"), and so are the short names fans use ("Vols", "Noles", "Canes").',
+  category: 'Sports',
+  tags: ['NCAA', 'Football'],
+  icon: '🎓',
+  match: 'full',
+  nope: {
+    bevo: 'That\'s the mascot. What\'s the team called?',
+    reveille: 'That\'s the mascot. What\'s the team called?',
+    uga: 'That\'s the mascot. What\'s the team called?',
+    miketiger: 'That\'s the mascot. What\'s the team called?',
+    mikethetiger: 'That\'s the mascot. What\'s the team called?',
+    sparty: 'That\'s the mascot. What\'s the team called?',
+    brutus: 'That\'s the mascot. What\'s the team called?',
+    albert: 'That\'s the mascot. What\'s the team called?',
+    bigal: 'That\'s the mascot. What\'s the team called?',
+    leprechaun: 'That\'s the mascot. What\'s the team called?',
+    smokey: 'That\'s the mascot. What\'s the team called?',
+    ralphie: 'That\'s the mascot. What\'s the team called?',
+    rolltide: 'That\'s the cheer. What\'s the team called?',
+    hookem: 'That\'s the cheer. What\'s the team called?',
+    gigem: 'That\'s the cheer. What\'s the team called?',
+    woopig: 'That\'s the cheer. What\'s the team called?',
+    wareagle: 'That\'s Auburn\'s battle cry, and Auburn isn\'t on this board.',
+    cardinals: 'Close, but it\'s singular for this school.'
+  },
+  mode: 'timed',
+  time: 480,
+  cols: 'two',
+  created: '2026-11-30T17:30:00-06:00',
+  groups: [
+    { name: 'SEC', items: [
+      { a: 'Aggies', hint: 'Texas A&M', alias: ['aggie'] },
+      { a: 'Longhorns', hint: 'Texas', alias: ['longhorn', 'horns'] },
+      { a: 'Crimson Tide', hint: 'Alabama', alias: ['tide'] },
+      { a: 'Tigers', hint: 'LSU', alias: ['tiger'] },
+      { a: 'Bulldogs', hint: 'Georgia', alias: ['bulldog', 'dawgs', 'dogs'] },
+      { a: 'Gators', hint: 'Florida', alias: ['gator'] },
+      { a: 'Volunteers', hint: 'Tennessee', alias: ['volunteer', 'vols', 'vol'] },
+      { a: 'Rebels', hint: 'Ole Miss', alias: ['rebel'] },
+      { a: 'Razorbacks', hint: 'Arkansas', alias: ['razorback', 'hogs'] },
+      { a: 'Sooners', hint: 'Oklahoma', alias: ['sooner'] },
+      { a: 'Gamecocks', hint: 'South Carolina', alias: ['gamecock'] },
+      { a: 'Commodores', hint: 'Vanderbilt', alias: ['commodore', 'dores'] },
+      { a: 'Wildcats', hint: 'Kentucky', alias: ['wildcat', 'cats'] }
+    ]},
+    { name: 'Big Ten', items: [
+      { a: 'Buckeyes', hint: 'Ohio State', alias: ['buckeye', 'bucks'] },
+      { a: 'Wolverines', hint: 'Michigan', alias: ['wolverine'] },
+      { a: 'Nittany Lions', hint: 'Penn State', alias: ['nittany lion', 'lions'] },
+      { a: 'Ducks', hint: 'Oregon', alias: ['duck'] },
+      { a: 'Trojans', hint: 'USC', alias: ['trojan'] },
+      { a: 'Bruins', hint: 'UCLA', alias: ['bruin'] },
+      { a: 'Badgers', hint: 'Wisconsin', alias: ['badger'] },
+      { a: 'Hawkeyes', hint: 'Iowa', alias: ['hawkeye'] },
+      { a: 'Cornhuskers', hint: 'Nebraska', alias: ['cornhusker', 'huskers', 'husker'] },
+      { a: 'Spartans', hint: 'Michigan State', alias: ['spartan'] },
+      { a: 'Boilermakers', hint: 'Purdue', alias: ['boilermaker', 'boilers'] },
+      { a: 'Hoosiers', hint: 'Indiana', alias: ['hoosier'] }
+    ]},
+    { name: 'ACC', items: [
+      { a: 'Seminoles', hint: 'Florida State', alias: ['seminole', 'noles'] },
+      { a: 'Hurricanes', hint: 'Miami', alias: ['hurricane', 'canes'] },
+      { a: 'Blue Devils', hint: 'Duke', alias: ['blue devil', 'devils'] },
+      { a: 'Tar Heels', hint: 'North Carolina', alias: ['tar heel', 'tarheels', 'tarheel', 'heels'] },
+      { a: 'Hokies', hint: 'Virginia Tech', alias: ['hokie'] },
+      { a: 'Yellow Jackets', hint: 'Georgia Tech', alias: ['yellow jacket', 'yellowjackets', 'yellowjacket', 'jackets'] },
+      { a: 'Orange', hint: 'Syracuse', alias: ['orangemen'] },
+      { a: 'Cardinal', hint: 'Stanford', alias: ['the cardinal'] }
+    ]},
+    { name: 'Big 12', items: [
+      { a: 'Bears', hint: 'Baylor', alias: ['bear'] },
+      { a: 'Horned Frogs', hint: 'TCU', alias: ['horned frog', 'frogs'] },
+      { a: 'Red Raiders', hint: 'Texas Tech', alias: ['red raider', 'raiders'] },
+      { a: 'Cougars', hint: 'Houston', alias: ['cougar', 'coogs'] },
+      { a: 'Jayhawks', hint: 'Kansas', alias: ['jayhawk'] },
+      { a: 'Mountaineers', hint: 'West Virginia', alias: ['mountaineer', 'eers'] }
+    ]},
+    { name: 'Independent', items: [
+      { a: 'Fighting Irish', hint: 'Notre Dame', alias: ['irish'] }
+    ]}
+  ]
+},
 ];

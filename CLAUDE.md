@@ -130,7 +130,7 @@ works well." The single source of truth is `window.TAXONOMY` at the top of
 `quizzes.js`:
 
 * **Categories** (exactly one per quiz): `Sports`, `Movies`, `TV`, `Games`,
-  `Business`, `Food & Drink`, `History`, `Geography`, `Science` — more as the site grows. Add it to the list
+  `Business`, `Food & Drink`, `History`, `Geography`, `Science`, `Music`, `Culture`, `Bible` — more as the site grows. Add it to the list
   before using it.
 * **Tags** (a few per quiz), in three groups, written in this order:
   * league — `NFL`, `NBA`, `MLB`, `NHL`, `NCAA`
@@ -589,6 +589,21 @@ number (0 = pick'em).
 | `2017-astros-ws-roster` | 2017 Astros World Series Roster — official 25-man roster vs the Dodgers (MLB.com announcement groups: 12 P, 3 C, 5 INF, 5 OF), jersey # clue; Wikipedia and Baseball-Reference confirm the same 25 names | 25 | Timed 6:00 · No pressure |
 | `planets-and-moons` | Planets and Moons — for Jamesyn (10); 8 planets in Sun order (NASA) plus 12 famous moons (planet as clue; Charon labeled as orbiting Pluto, a dwarf planet); `nope` for Pluto and other dwarf planets and the Sun; generous misspellings (jupitor, satturn, luna) | 20 | No pressure · Timed 10:00 |
 | `continents-and-oceans` | Continents and Oceans — for Jamesyn (10); 7 continents by land area (CIA World Factbook) and 5 oceans by area (NOAA); Australia accepts Oceania, Southern accepts Antarctic; `match: 'full'` so America/Ocean do not sweep; size-rank clues | 12 | No pressure · Timed 8:00 |
+| `christmas-songs` | Christmas Songs — 30 holiday standards, artist · year of the famous recording as the clue (no lyrics, on purpose); `featured` for the season; `match: 'full'` with short-title aliases ("chestnuts", "holly jolly") | 30 | Timed 8:00 · No pressure |
+| `christmas-movies` | Christmas Movies — 24 theatrical films 1946–2024 (no TV specials), year · one-line plot that never uses a title word; Die Hard included on purpose | 24 | Timed 6:00 · No pressure |
+| `santas-reindeer` | Santa's Reindeer — the 8 from the 1823 poem in order plus Rudolph; Donder/Dunder/Blixem accepted; `nope` for Olive, Sven, Clarice | 9 | Timed 1:30 · No pressure |
+| `the-christmas-story` | The Christmas Story — people from Matthew 1–2 and Luke 1–2, plus places and the three gifts; `nope` for the innkeeper, donkey, drummer boy and the traditional Magi names | 22 | Timed 5:00 · No pressure |
+| `ten-commandments` | The Ten Commandments — Exodus 20, Protestant numbering; key words count ("steal", "sabbath"), aliases generated from do not / thou shalt not / you shall not phrasings | 10 | Timed 3:00 · No pressure |
+| `ten-plagues` | The 10 Plagues of Egypt — Exodus 7–12 in order, verse as clue; older names accepted (lice, murrain, pestilence) | 10 | Timed 2:30 · No pressure |
+| `twelve-tribes` | The 12 Tribes of Israel — Jacob's 12 sons by mother in birth order (clue "Son #n"), plus Ephraim and Manasseh | 14 | Timed 3:00 · No pressure |
+| `old-testament-books` / `new-testament-books` | OT and NT Books — split from `books-of-the-bible` (same groups and spellings); each `nope`s the other testament's books | 39 / 27 | Timed 7:00 / 5:00 · No pressure |
+| `bones-of-the-body` | Bones of the Body — 24 main bones (Steven: "something an average person might get a C+ on"); proper and common names both count, clues avoid the common name | 24 | Timed 6:00 · No pressure |
+| `parks-and-rec-cast` | Parks and Rec Characters — 12 regulars + 11 Pawnee favorites, role as clue; `match: 'full'` with first/last names as aliases (so "Saperstein" doesn't sweep the twins) | 23 | Timed 5:00 · No pressure |
+| `best-selling-artists` | Best-Selling Artists Ever — Wikipedia "List of best-selling music artists" (read 2026-11-30), top 20 in page order, claimed sales · country as clue | 20 | Timed 5:00 · No pressure |
+| `the-beatles` | The Beatles — 4 members + Best and Sutcliffe, then all 20 Billboard Hot 100 No. 1s with year (Come Together / Something is one row) | 26 | Timed 6:00 · No pressure |
+| `super-bowl-halftime` | Super Bowl Halftime Headliners — U2 (2002) through Bad Bunny (LX, 2026); Shakira and J.Lo both rows for 2020; guests get `nope` replies | 26 | Timed 5:00 · No pressure |
+| `astros-career-leaders` | Astros All-Time Leaders — Baseball-Reference HOU leaders (updated 2026-11-29, through 2026): top 5 in H, HR, RBI, SB, W, K, SV. Altuve 2,519 hits is active and moves | 35 | Timed 7:00 · No pressure |
+| `college-team-names` | College Team Names — Steven's idea: school is the clue, nickname the answer; 40 programs by conference, each nickname unique on the board (one Tigers = LSU, one Bulldogs = Georgia, one Wildcats = Kentucky); mascot/cheer `nope`s | 40 | Timed 8:00 · No pressure |
 | `line-game` | NFL Line Game: Week 12 (replaced weekly) | 16 games | No pressure · Timed 5:00 |
 
 The slug stays `top5-by-position` even though the title changed, so old links
