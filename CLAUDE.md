@@ -539,8 +539,7 @@ number (0 = pick'em).
   `sports.betmgm.com/en/blog/nfl/<away>-<home>-prediction-odds-player-prop-bets-picks-week-N-jaa/`
   (Raiders-Broncos sat under `/blog/article-new/`), each stating "the spread
   sitting at -X" with a timestamp. Yahoo Sports' weekly list is also BetMGM but
-  is usually posted Monday morning and goes stale. Note the date in the blurb. For a new week, add a new quiz with
-  a new slug rather than overwriting, so old best scores stay meaningful.
+  is usually posted Monday morning and goes stale. Note the date in the blurb.
 
 `bump.sh` uses macOS `sed -i ''`; on Linux run the same substitution with
 `sed -i -E`.
