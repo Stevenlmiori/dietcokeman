@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261201110247';
+} from './leaderboards.js?v=20261201234312';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -348,9 +348,17 @@ async function importLocalBests() {
   for (const q of qs) {
     const total = q.groups.reduce((a, g) => a + g.items.length, 0);
     for (const mode of (q.modes || ['timed', 'chill'])) {
-      let v = 0;
-      try { v = parseInt(localStorage.getItem('dcm-best-' + (q.scoreKey || q.slug) + '-' + mode) || '0', 10) || 0; } catch (e) {}
-      if (v > 0) await saveRun({ slug: q.slug, scoreKey: q.scoreKey || q.slug, title: q.title, mode, score: Math.min(v, total), total });
+      const key = 'dcm-best-' + (q.scoreKey || q.slug) + '-' + mode;
+      let v = 0, seconds = 0;
+      try {
+        v = parseInt(localStorage.getItem(key) || '0', 10) || 0;
+        const sec = parseInt(localStorage.getItem(key + '-sec') || '', 10);
+        if (Number.isFinite(sec) && sec >= 0) seconds = sec;
+      } catch (e) {}
+      if (v > 0) await saveRun({
+        slug: q.slug, scoreKey: q.scoreKey || q.slug, title: q.title, mode,
+        score: Math.min(v, total), total, seconds
+      });
     }
   }
 }

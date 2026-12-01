@@ -54,9 +54,16 @@ window.TAXONOMY = {
     tags: {
       Football: '🏈', Basketball: '🏀', Baseball: '⚾', Hockey: '🏒', Golf: '⛳', Soccer: '⚽',
       Drinks: '🥤', Restaurants: '🍔', Oscars: '🏆', 'Box Office': '🎬',
-      Stocks: '📈', 'S&P 500': '📈', Minecraft: '⛏️', Disney: '👑', Presidents: '🇺🇸', World: '🌎', Pokémon: '⚡', Space: '🪐', Comics: '🦸', Christmas: '🎄', Anatomy: '🦴'
+      Stocks: '📈', 'S&P 500': '📈', Minecraft: '⛏️', Disney: '👑', Presidents: '🇺🇸', World: '🌎',
+      Pokémon: '⚡', Space: '🪐', Comics: '🦸', Christmas: '🎄', Anatomy: '🦴',
+      Kids: '🧒', 'Video Games': '🕹️', Candy: '🍬', Cereal: '🥣', 'Baby Names': '👶',
+      'Star Wars': '🌌', Currencies: '💱', Chemistry: '⚗️', Sitcoms: '🛋️', Favorites: '⭐',
+      'US States': '🗺️', Bible: '📖'
     },
-    categories: { Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️', History: '🏛️', Geography: '🗺️', Science: '🔬', Music: '🎵', Bible: '📖' }
+    categories: {
+      Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️',
+      History: '🏛️', Geography: '🗺️', Science: '🔬', Music: '🎵', Culture: '🎭', Bible: '📖'
+    }
   }
 };
 
@@ -1024,6 +1031,7 @@ window.QUIZZES = [
   // Basketball-Reference NBA career points leaders (NBA only, regular season; ABA points not counted), read 2026-11-28. LeBron, Durant, Harden and Westbrook are still adding to theirs.
   // Last names count; "Malone" fills both Karl and Moses by design.
   slug: 'nba-top15-scorers',
+  created: '2026-11-28T21:23:41-06:00',
   title: 'NBA\'s Top 15 Scorers',
   sub: 'Most career points, all time',
   blurb: 'The 15 players with the most points in NBA regular-season history (ABA not included), as of November 28, 2026. Their point totals are your clue. Last names count.',
@@ -1843,6 +1851,7 @@ window.QUIZZES = [
 {
   // companiesmarketcap.com "Largest oil and gas companies by market cap", read 2026-11-28. Utilities (Southern Co., Duke) and pipelines (Enbridge) in that list are skipped: oil producers only.
   slug: 'biggest-oil-companies',
+  created: '2026-11-28T21:25:47-06:00',
   title: 'World\'s Biggest Oil Companies',
   sub: 'Top 10 by market cap',
   blurb: 'The 10 most valuable oil companies in the world by market cap, as of November 28, 2026. The country and market value are your clues.',
@@ -1903,6 +1912,7 @@ window.QUIZZES = [
 {
   // Pasted by Steven; matches Wikipedia's Most traded currencies template (BIS Triennial Central Bank Survey, April 2025). Shares sum to 200% because every trade has two sides.
   slug: 'most-traded-currencies',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Most Traded Currencies',
   sub: 'The top 10 in global FX',
   blurb: 'The 10 most traded currencies in the world, by share of daily foreign-exchange trading (BIS survey, April 2025). Every trade involves two currencies, so the shares add up to 200%. The code and share are your clues.',
@@ -2365,6 +2375,7 @@ window.QUIZZES = [
   // Sums of each player's regular-season yards in the 2000 through 2020 seasons only, from ESPN season-by-season stats (pulled 2026-11-28; mid-season trade "Totals" rows skipped).
   // So Peyton Manning's 1998–99 and Brady's 2021–22 don't count; checked against known career totals (Brees 80,358, Gore 16,000, Fitzgerald 17,492).
   slug: 'nfl-yardage-leaders-2000-2020',
+  created: '2026-11-28T21:23:41-06:00',
   title: 'NFL Yardage Leaders: 2000–2020',
   sub: 'Top 5 in passing, rushing and receiving yards',
   blurb: 'The most regular-season yards from 2000 through 2020, counting only those 21 seasons (so Peyton Manning\'s first two years and Tom Brady\'s Tampa finale don\'t count). The yards are your clue. Last names count.',
@@ -2464,6 +2475,7 @@ window.QUIZZES = [
 {
   // Basketball-Reference, Houston Rockets career leaders (franchise totals incl. San Diego, 1967–71), read Nov 28 2026. Regular season only.
   slug: 'rockets-all-time-leaders',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Rockets All-Time Leaders',
   sub: 'Top 5 in points, rebounds, assists, steals, blocks and 3s',
   blurb: 'The Houston Rockets franchise leaders (regular season, San Diego years included), as of late November 2026. The numbers are your clue. Last names count.',
@@ -2529,6 +2541,7 @@ window.QUIZZES = [
   // Wikipedia, "Texas A&M Aggies football statistical leaders" (career tables, from the 12th Man record book), read 2026-11-28.
   // Marcel Reed (7,119) is active; ESPN season stats agree (374 + 1,864 + 3,169 + 1,712 in 2026 so far).
   slug: 'texas-am-career-leaders',
+  created: '2026-11-28T21:25:47-06:00',
   title: 'Texas A&M All-Time Leaders',
   sub: 'Top 5 in passing, rushing and receiving yards',
   blurb: 'Texas A&M\'s career leaders in passing, rushing and receiving yards, as of November 28, 2026 (Marcel Reed is still adding to his). The yards and years are your clue. Last names count.',
@@ -2775,6 +2788,7 @@ window.QUIZZES = [
 {
   // Walt Disney Animation Studios features people have heard of (Steven: skip the obscure ones). Omitted on purpose: Saludos Amigos-era package films, Oliver & Company, Black Cauldron, Atlantis, Treasure Planet, Brother Bear, Home on the Range, Chicken Little, Meet the Robinsons, Bolt, Raya, Strange World, Wish.
   slug: 'disney-animated-movies',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Disney Animated Movies',
   sub: '41 classics you\'ve heard of',
   blurb: 'The best-known Walt Disney Animation Studios films, from Snow White to Zootopia 2. Pixar\'s are their own quiz. The year is your clue.',
@@ -3014,6 +3028,7 @@ window.QUIZZES = [
 {
   // The 23 independent countries of North America, Central America and the Caribbean (UN members). Territories get a note instead.
   slug: 'north-america-caribbean-countries',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Countries of North America',
   sub: 'Name all 23, Caribbean included',
   blurb: 'Every independent country in North America, including Central America and the Caribbean. Grouped by region, no other clues. Territories like Puerto Rico and Greenland don\'t count.',
@@ -3325,6 +3340,7 @@ window.QUIZZES = [
 {
   // Iconic Star Wars characters across the films and the big Disney+ shows. Vader and Anakin are one row.
   slug: 'star-wars-characters',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Star Wars Characters',
   sub: '33 icons from a galaxy far, far away',
   blurb: 'The most iconic Star Wars characters, from the original trilogy to The Mandalorian. Darth Vader and Anakin count as one. First names and nicknames work.',
@@ -3678,6 +3694,7 @@ window.QUIZZES = [
 {
   // All 32 NFL teams by division, 2026 season alignment. Nickname or (unshared) city alone counts.
   slug: 'nfl-teams',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'NFL Teams',
   sub: 'Name all 32',
   blurb: 'Every NFL team, grouped by division (2026 season). The team name or its city counts, unless two teams share the city.',
@@ -3750,6 +3767,7 @@ window.QUIZZES = [
 {
   // All 30 NBA teams by division, 2026-27 season.
   slug: 'nba-teams',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'NBA Teams',
   sub: 'Name all 30',
   blurb: 'Every NBA team, grouped by division (2026–27 season). The team name or its city counts, unless two teams share the city.',
@@ -3816,6 +3834,7 @@ window.QUIZZES = [
 {
   // All 30 MLB teams by division, 2026 season. The Athletics have no city in their name (Sacramento 2025-27, Las Vegas planned).
   slug: 'mlb-teams',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'MLB Teams',
   sub: 'Name all 30',
   blurb: 'Every Major League Baseball team, grouped by division (2026 season). The team name or its city counts, unless two teams share the city.',
@@ -3883,6 +3902,7 @@ window.QUIZZES = [
 {
   // All 32 NHL teams by division, 2026-27 season. Utah Hockey Club became the Utah Mammoth in 2025.
   slug: 'nhl-teams',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'NHL Teams',
   sub: 'Name all 32',
   blurb: 'Every NHL team, grouped by division (2026–27 season). The team name or its city counts, unless two teams share the city.',
@@ -3950,6 +3970,7 @@ window.QUIZZES = [
   // Skipped: 1984, 1985 (no data on the list) and 1989 ("Unknown"). Space Invaders led 1980-81 and Donkey Kong Country 1994-95, one row each.
   // Steven: too hard to get every subtitle. A series name fills the whole series: "call of duty" fills every CoD, "mario" every Mario, "donkey kong" both DKs. Subtitles still fill just their own row.
   slug: 'best-selling-video-game-by-year',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'No. 1 Video Game Every Year',
   sub: 'America\'s best-seller, 1980–2025',
   blurb: 'The best-selling video game in the U.S. each year from 1980 to 2025 (Circana/NPD charts from 1998). The year and publisher are your clues. A few early years with no reliable figures are left out.',
@@ -4018,6 +4039,7 @@ window.QUIZZES = [
 {
   // The six friends plus characters who came back across several episodes. First names count (match full + aliases, so "Geller" does not fill the whole family).
   slug: 'friends-cast',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Friends Characters',
   sub: 'The six, plus the regulars',
   blurb: 'The six friends and the people who kept coming back to Central Perk: family, exes, neighbors and coworkers. First names count. Who they are is your clue.',
@@ -4087,6 +4109,7 @@ window.QUIZZES = [
 {
   // The four leads plus recurring characters (multiple episodes). match full + aliases: "Costanza" alone is George, not Frank/Estelle.
   slug: 'seinfeld-cast',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Seinfeld Characters',
   sub: 'The four, plus the regulars',
   blurb: 'Jerry, George, Elaine and Kramer, plus the recurring characters around them. Last names and first names both count where they\'re how people know them. Who they are is your clue.',
@@ -4151,6 +4174,7 @@ window.QUIZZES = [
   // pets, toy and grandma the article names. Aired Oct 12, 2012 – Sep 25, 2015, 3 seasons.
   // match full: "James" and "Jennings" are shared by several, so only first names / full names count.
   slug: 'dog-with-a-blog-cast',
+  created: '2026-11-28T11:37:53-06:00',
   title: 'Dog with a Blog Characters',
   sub: 'Disney Channel, 2012–2015',
   blurb: 'Stan the blogging dog, the James–Jennings family and the friends around them, across all three seasons. First names count. Who they are is your clue.',
@@ -4193,6 +4217,7 @@ window.QUIZZES = [
   // The 66 books of the Protestant canon in order, grouped by section. No hints; rows are numbered 1–66.
   // Steven asked for it. Typing "Samuel", "Kings", "Corinthians" (etc.) alone fills both books; John alone is the Gospel.
   slug: 'books-of-the-bible',
+  created: '2026-11-28T15:28:58-06:00',
   title: 'Books of the Bible',
   sub: 'Name all 66',
   blurb: 'Every book of the Bible, Genesis to Revelation, grouped by section (the 66-book Protestant canon). For numbered books like 1 and 2 Samuel, the name alone fills both.',
@@ -4292,6 +4317,7 @@ window.QUIZZES = [
 {
   // The Twelve, per Matthew 10:2–4 (with Mark 3, Luke 6 and Acts 1). Two Jameses and two Simons: the name alone asks which one.
   slug: 'twelve-disciples',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'The 12 Disciples',
   sub: 'Name all 12 apostles',
   blurb: 'The twelve apostles Jesus chose, as listed in Matthew 10. Two are named James and two Simon, so say which. Other names they go by (Levi, Nathanael, Jude) count too.',
@@ -4339,6 +4365,7 @@ window.QUIZZES = [
   // Steven: no hints, alphabetical order. Rank and births show once a name is found (hideSub).
   // Exact spellings only (match full): Sophia and Sofia are separate names on the girls' list.
   slug: 'top-baby-boy-names-2025',
+  created: '2026-11-28T12:46:12-06:00',
   title: 'Top 25 Boy Names: 2025',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby boys born in the U.S. in 2025, from Social Security card applications. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4387,6 +4414,7 @@ window.QUIZZES = [
   // Steven: no hints, alphabetical order. Rank and births show once a name is found (hideSub).
   // Exact spellings only (match full): Sophia and Sofia are separate names on the girls' list.
   slug: 'top-baby-girl-names-2025',
+  created: '2026-11-28T12:46:12-06:00',
   title: 'Top 25 Girl Names: 2025',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby girls born in the U.S. in 2025, from Social Security card applications. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4435,6 +4463,7 @@ window.QUIZZES = [
   // Source: Social Security Administration, Popular Baby Names, 2000 (ssa.gov/oact/babynames, top 30 by number of births).
   // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
   slug: 'top-baby-boy-names-2000',
+  created: '2026-11-28T15:27:31-06:00',
   title: 'Top 25 Boy Names: 2000',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby boys born in the U.S. in 2000, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4483,6 +4512,7 @@ window.QUIZZES = [
   // Source: Social Security Administration, Popular Baby Names, 2000 (ssa.gov/oact/babynames, top 30 by number of births).
   // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
   slug: 'top-baby-girl-names-2000',
+  created: '2026-11-28T15:27:31-06:00',
   title: 'Top 25 Girl Names: 2000',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby girls born in the U.S. in 2000, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4531,6 +4561,7 @@ window.QUIZZES = [
   // Source: Social Security Administration, Popular Baby Names, 1980 (ssa.gov/oact/babynames, top 30 by number of births).
   // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
   slug: 'top-baby-boy-names-1980',
+  created: '2026-11-28T15:27:31-06:00',
   title: 'Top 25 Boy Names: 1980',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby boys born in the U.S. in 1980, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4579,6 +4610,7 @@ window.QUIZZES = [
   // Source: Social Security Administration, Popular Baby Names, 1980 (ssa.gov/oact/babynames, top 30 by number of births).
   // Steven: same format as the 2025 and 1960 lists: no hints, A–Z, rank shows once found. match full, exact spellings.
   slug: 'top-baby-girl-names-1980',
+  created: '2026-11-28T15:27:31-06:00',
   title: 'Top 25 Girl Names: 1980',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby girls born in the U.S. in 1980, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4628,6 +4660,7 @@ window.QUIZZES = [
   // Steven: the 2025 lists plus an old year. Same format: no hints, A–Z, rank shows once found.
   // match full, exact spellings: Debra, Deborah and Debbie are three separate names on the girls' list.
   slug: 'top-baby-boy-names-1960',
+  created: '2026-11-28T12:46:12-06:00',
   title: 'Top 25 Boy Names: 1960',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby boys born in the U.S. in 1960, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4677,6 +4710,7 @@ window.QUIZZES = [
   // Steven: the 2025 lists plus an old year. Same format: no hints, A–Z, rank shows once found.
   // match full, exact spellings: Debra, Deborah and Debbie are three separate names on the girls' list.
   slug: 'top-baby-girl-names-1960',
+  created: '2026-11-28T12:46:12-06:00',
   title: 'Top 25 Girl Names: 1960',
   sub: 'America\'s most popular, per Social Security',
   blurb: 'The 25 most popular names for baby girls born in the U.S. in 1960, from Social Security records. Listed alphabetically, no hints. Each name\'s rank shows when you find it.',
@@ -4724,6 +4758,7 @@ window.QUIZZES = [
   // UN M49 "Europe" region: 43 UN member states plus the Holy See (observer) = 44. Grouped by M49 subregion.
   // Cyprus, Turkey, Georgia, Armenia, Azerbaijan are Western Asia in M49 (they are on the Asia quiz); Kazakhstan is Central Asia; Kosovo is not a UN member.
   slug: 'europe-countries',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Countries of Europe',
   sub: 'Name all 44',
   blurb: 'All 44 countries of Europe as the UN groups them, including Vatican City. Grouped by region, A to Z.',
@@ -4815,6 +4850,7 @@ window.QUIZZES = [
   // UN M49 "Asia" region: 47 UN member states plus the State of Palestine (observer) = 48. Grouped by M49 subregion.
   // Russia is Eastern Europe in M49 (on the Europe quiz). Taiwan, Hong Kong, Macau are not separate UN members/observers.
   slug: 'asia-countries',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Countries of Asia',
   sub: 'Name all 48',
   blurb: 'All 48 countries of Asia as the UN groups them, from Turkey and Cyprus in the west to Japan in the east. Grouped by region, A to Z.',
@@ -4904,6 +4940,7 @@ window.QUIZZES = [
 {
   // US Census Bureau Vintage 2025 city population estimates (July 1, 2025), per Wikipedia "List of United States cities by population" (read 2026-11-26).
   slug: 'largest-us-cities-top10',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Largest U.S. Cities: Top 10',
   sub: 'By population, 2025',
   blurb: 'The 10 biggest U.S. cities by population within city limits, from the Census Bureau\'s July 2025 estimates. Metro areas don\'t count. Population is your clue.',
@@ -4960,6 +4997,7 @@ window.QUIZZES = [
 {
   // US Census Bureau Vintage 2025 city population estimates (July 1, 2025), per Wikipedia "List of United States cities by population" (read 2026-11-26).
   slug: 'largest-us-cities-top30',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Largest U.S. Cities: Top 30',
   sub: 'By population, 2025',
   blurb: 'The 30 biggest U.S. cities by population within city limits, from the Census Bureau\'s July 2025 estimates. Metro areas don\'t count. Population is your clue.',
@@ -5016,6 +5054,7 @@ window.QUIZZES = [
 {
   // Elements 1-20 in atomic-number order (IUPAC). US spellings shown; British spellings accepted.
   slug: 'periodic-table-first-20',
+  created: '2026-11-26T00:05:33-06:00',
   title: 'Periodic Table: First 20',
   sub: 'Hydrogen to calcium',
   blurb: 'Name the first 20 elements of the periodic table. The atomic number and chemical symbol are your clues.',
@@ -5074,6 +5113,7 @@ window.QUIZZES = [
   // https://www.zippia.com/advice/largest-cereal-brands/ . Ranked by boxes sold, as Zippia lists them; annual sales shown in hints.
   // Zippia's dollar figures match IRI numbers reported around 2018 (e.g. Frosted Flakes $412.6M), so the label stays "as of 2023".
   slug: 'largest-cereal-brands',
+  created: '2026-11-26T11:11:24-06:00',
   title: 'America\'s Biggest Cereal Brands',
   sub: 'The top 10, by boxes sold',
   blurb: 'The 10 biggest cereal brands in the U.S. by boxes sold, per Zippia\'s 2023 ranking. The maker and boxes sold per year are your clues.',
@@ -5106,6 +5146,7 @@ window.QUIZZES = [
 {
   // Classic U.S. candy bars, grouped by who makes them in the U.S. today (Hershey makes Kit Kat and Caramello under license). No reliable bar-by-bar sales ranking exists publicly, so this isn't ranked.
   slug: 'candy-bars',
+  created: '2026-11-28T15:51:45-06:00',
   title: 'Classic Candy Bars',
   sub: 'Name 31, grouped by maker',
   blurb: 'The classic candy bars on U.S. shelves, grouped by the company that makes them here today. The maker is your only clue.',

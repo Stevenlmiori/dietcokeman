@@ -298,8 +298,25 @@ function wireLinesBoard() {
 // `scoreKey` lets a quiz keep one permanent slug (the Line Game's link never
 // changes) while each week's best score is stored separately.
 function bestKey() { return 'dcm-best-' + (Q.scoreKey || Q.slug) + '-' + mode; }
+function bestSecKey() { return bestKey() + '-sec'; }
 function getBest() { try { return parseInt(localStorage.getItem(bestKey()) || '0', 10) || 0; } catch (e) { return 0; } }
-function setBest(v) { try { localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+function getBestSeconds() {
+  try {
+    const v = parseInt(localStorage.getItem(bestSecKey()) || '', 10);
+    return Number.isFinite(v) && v >= 0 ? v : null;
+  } catch (e) { return null; }
+}
+// Keep the better run: higher score, or same score with a faster time.
+function setBest(score, seconds) {
+  try {
+    const prev = getBest();
+    const prevSec = getBestSeconds();
+    const better = score > prev || (score === prev && seconds != null && (prevSec == null || seconds < prevSec));
+    if (!better && prev > 0) return;
+    localStorage.setItem(bestKey(), String(score));
+    if (seconds != null) localStorage.setItem(bestSecKey(), String(seconds));
+  } catch (e) {}
+}
 
 function fmt(sec) {
   sec = Math.max(0, Math.ceil(sec));
@@ -483,6 +500,21 @@ function updateStats() {
 }
 
 /* ---------- lifecycle ---------- */
+function syncClock() {
+  if (!running || !startedAt) return;
+  // Wall clock, not interval ticks: background tabs throttle setInterval and
+  // used to let timed runs run long (or jump) when you came back.
+  const elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+  spent = elapsed;
+  if (mode === 'timed') {
+    left = Math.max(0, Q.time - elapsed);
+    updateStats();
+    if (left <= 0) end('time');
+  } else {
+    updateStats();
+  }
+}
+
 function start() {
   filled = new Set(); wrong = 0; left = Q.time; spent = 0; running = true; startedAt = Date.now(); carry = null;
   picks = {}; graded = false;
@@ -502,12 +534,7 @@ function start() {
   if (isLines()) { gu.textContent = 'Stop & finish'; setTimeout(() => $('pts-0').focus({ preventScroll: true }), 60); }
   else setTimeout(() => box.focus({ preventScroll: true }), 60);
   clearInterval(timer);
-  timer = setInterval(() => {
-    spent += 1;
-    if (mode === 'timed') left -= 1;
-    updateStats();
-    if (mode === 'timed' && left <= 0) end('time');
-  }, 1000);
+  timer = setInterval(syncClock, 250);
 }
 
 /* Back to "pick a mode and press play", with the board blank again. */
@@ -560,8 +587,10 @@ function end(reason) {
 
   const score = filled.size;
   const prevBest = getBest();
-  const isBest = score > prevBest;
-  if (isBest) setBest(score);
+  const prevSec = getBestSeconds();
+  const isNewHigh = score > prevBest;
+  const isBetterTime = score === prevBest && score > 0 && (prevSec == null || elapsed < prevSec);
+  if (isNewHigh || isBetterTime) setBest(score, elapsed);
 
   const heads = {
     locked: score === total ? ['Sharp.', 'Every line within a point. Vegas should hire you.']
@@ -575,12 +604,12 @@ function end(reason) {
   $('mVerdict').textContent = h[1];
   $('mScore').innerHTML = score + '<small>/' + total + '</small>';
   $('mPct').textContent = Math.round((score / total) * 100) + (isLines() ? '% within a point' : '% of the board')
-    + (isBest ? ' · new personal best' : prevBest ? ' · your best is ' + prevBest : '');
+    + (isNewHigh ? ' · new personal best' : prevBest ? ' · your best is ' + prevBest : '');
 
   const bits = [];
   bits.push(`<span class="pill">${mode === 'timed' && reason === 'time'
     ? 'Full ' + fmt(Q.time) : fmt(elapsed) + ' used'}</span>`);
-  if (isBest) bits.push('<span class="pill">Personal best</span>');
+  if (isNewHigh) bits.push('<span class="pill">Personal best</span>');
   $('mStats').innerHTML = bits.join('');
 
   const link = `${location.origin}${location.pathname}?q=${Q.slug}`;
@@ -597,7 +626,7 @@ function end(reason) {
   const gu = $('giveup');
   gu.textContent = 'Show results';
   gu.dataset.done = '1';
-  $('scrim').classList.add('on');
+  openModal();
 
   // account.js (optional) listens for this to offer sign-in and save the score.
   window.dispatchEvent(new CustomEvent('dcm:end', { detail: {
@@ -686,40 +715,107 @@ function boot() {
   $('guess').addEventListener('input', onInput);
   $('giveup').addEventListener('click', () => {
     if (running) end('gave');
-    else if ($('giveup').dataset.done) $('scrim').classList.add('on');   // bring the card back
+    else if ($('giveup').dataset.done) openModal();   // bring the card back
   });
   // The result card sits on top of the very board it is talking about, so there has
   // to be a way past it: the X, the review button, the backdrop and Escape all step
   // aside and leave the revealed answers on screen.
-  const closeModal = (scrollToMiss) => {
-    $('scrim').classList.remove('on');
-    if (scrollToMiss) {
-      const first = document.querySelector('.row.miss');
-      if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
-  };
   $('mclose').addEventListener('click', () => closeModal(false));
   $('review').addEventListener('click', () => closeModal(true));
   $('scrim').addEventListener('click', (e) => { if (e.target === $('scrim')) closeModal(false); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && $('scrim').classList.contains('on')) closeModal(false);
+    if (!$('scrim').classList.contains('on')) return;
+    if (e.key === 'Escape') { closeModal(false); return; }
+    if (e.key !== 'Tab') return;
+    // Keep Tab inside the dialog while it is open.
+    const focusable = modalFocusable();
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncClock();
   });
   $('again').addEventListener('click', () => {
-    $('scrim').classList.remove('on');
+    closeModal(false);
     reset();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('copy').addEventListener('click', async () => {
+    const text = window._share || '';
+    const btn = $('copy');
+    const done = (label) => {
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = 'Copy my result'; }, 1600);
+    };
     try {
-      await navigator.clipboard.writeText(window._share || '');
-      $('copy').textContent = 'Copied!';
-      setTimeout(() => { $('copy').textContent = 'Copy my result'; }, 1600);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        done('Copied!');
+        return;
+      }
+      throw new Error('no clipboard');
     } catch (e) {
-      $('copy').textContent = 'Press ⌘C';
+      // Mobile Safari (and some in-app browsers) often block clipboard; share
+      // sheet or a select+copy fallback still get the result out.
+      try {
+        if (navigator.share) {
+          await navigator.share({ text });
+          done('Shared!');
+          return;
+        }
+      } catch (shareErr) { /* user cancelled or unavailable */ }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok ? 'Copied!' : 'Copy failed');
+      } catch (err) {
+        done('Copy failed');
+      }
     }
   });
   // tapping the board refocuses the box so phone keyboards stay handy
   $('board').addEventListener('click', () => { if (running && !isLines()) $('guess').focus({ preventScroll: true }); });
+}
+
+/* Result modal: trap focus while open, restore it on close. */
+let modalReturnFocus = null;
+function modalFocusable() {
+  const root = document.querySelector('#scrim .modal');
+  if (!root) return [];
+  return [...root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+}
+function openModal() {
+  const scrim = $('scrim');
+  if (!scrim.classList.contains('on')) modalReturnFocus = document.activeElement;
+  scrim.classList.add('on');
+  const main = document.querySelector('main');
+  if (main) main.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    const close = $('mclose');
+    if (close) close.focus({ preventScroll: true });
+  }, 30);
+}
+function closeModal(scrollToMiss) {
+  $('scrim').classList.remove('on');
+  const main = document.querySelector('main');
+  if (main) main.removeAttribute('aria-hidden');
+  if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+    try { modalReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  modalReturnFocus = null;
+  if (scrollToMiss) {
+    const first = document.querySelector('.row.miss');
+    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
 }
 
 function showBest() {
