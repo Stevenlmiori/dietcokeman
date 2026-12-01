@@ -799,3 +799,5 @@ a.lbx-who:hover{color:var(--ice)}
   .lbx-detail{padding:0 8px 14px}
   .lbx-ranks li{grid-template-columns:26px minmax(0,1fr) auto 62px;gap:8px;padding:7px 8px}
 }
+.lbx-fail{padding:48px 16px;text-align:center;color:var(--silver)}
+.lbx-fail p{margin:0 0 14px}

@@ -326,7 +326,7 @@ async function paintHubPreview() {
   };
   // One read of every board feeds both the most-played card at the top and this
   // section, so it starts with the page rather than waiting for a scroll.
-  window._dcmBoardsP = loadEverything(window.QUIZZES || []);
+  window._dcmBoardsP = loadEverything(window.QUIZZES || []).catch(() => []);
   window._dcmBoardsP.then((boards) => {
     const pop = {};
     boards.forEach((b) => { pop[b.q.slug] = { players: b.players, runs: b.modes.reduce((n, m) => n + b.byMode[m].length, 0) }; });
@@ -381,17 +381,55 @@ function playerLink(p, meUid) {
 
 const plural = (n, w) => `${n} ${n === 1 ? w : (w === 'quiz' ? 'quizzes' : w + 's')}`;
 
+/* Every board at once. Preferred path: one collection-group query over all
+   boards/{board}/entries (needs the {path=**}/entries read rule). If that is
+   refused, fall back to one query per board, a few at a time: firing ~200 at
+   once made Safari stall until every request timed out and the page showed
+   zeros (2026-12-01). Throws if most boards could not be read, so callers show
+   an error instead of an empty leaderboard. */
+let groupOk = true;
+async function readAllEntries() {
+  const snap = await Promise.race([fb.getDocs(fb.collectionGroup(fb.db, 'entries')),
+    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
+  const by = new Map();
+  snap.docs.forEach((d) => {
+    const board = d.ref.parent.parent;
+    if (!board || board.parent.id !== 'boards') return;
+    if (!by.has(board.id)) by.set(board.id, []);
+    by.get(board.id).push({ uid: d.id, ...d.data() });
+  });
+  return by;
+}
+
 async function loadEverything(quizzes) {
   const jobs = [];
-  quizzes.forEach((q) => ['timed', 'chill'].forEach((mode) => {
-    jobs.push(fetchBoard(boardIdFromQuiz(q, mode), 100)
-      .then((rows) => ({ q, mode, rows }))
-      .catch(() => ({ q, mode, rows: [] })));
-  }));
-  const res = await Promise.all(jobs);
+  quizzes.forEach((q) => (q.modes || ['timed', 'chill']).forEach((mode) => jobs.push({ q, mode })));
+  let failed = 0;
+  let all = null;
+  if (groupOk && fb.collectionGroup) {
+    try { all = await readAllEntries(); }
+    catch (e) { if (/permission/i.test(String(e && (e.code || e.message)))) groupOk = false; }
+  }
+  if (all) {
+    jobs.forEach((j) => { j.rows = rankRows(all.get(boardIdFromQuiz(j.q, j.mode)) || []).slice(0, 100); });
+  } else {
+    let next = 0;
+    const worker = async () => {
+      while (next < jobs.length) {
+        const j = jobs[next++];
+        const id = boardIdFromQuiz(j.q, j.mode);
+        try { j.rows = await fetchBoard(id, 100); }
+        catch (e) {
+          try { j.rows = await fetchBoard(id, 100); } catch (e2) { j.rows = []; failed += 1; }
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 16 }, worker));
+    if (failed > jobs.length / 2) throw new Error('boards-unavailable');
+  }
   return quizzes.map((q) => {
     const byMode = {};
-    res.filter((r) => r.q === q).forEach((r) => { byMode[r.mode] = r.rows; });
+    jobs.filter((r) => r.q === q).forEach((r) => { byMode[r.mode] = r.rows; });
     const modes = ['timed', 'chill'].filter((m) => byMode[m] && byMode[m].length);
     const main = modes.slice().sort((a, b) => byMode[b].length - byMode[a].length)[0] || null;
     const uids = new Set();
@@ -529,7 +567,14 @@ async function paintLeaderboardPage() {
   const root = document.getElementById('allLb');
   if (!root || !fb) return;
   const quizzes = (window.QUIZZES || []).filter((q) => q.type !== 'lines' || q.slug === 'line-game');
-  const boards = await loadEverything(quizzes);
+  let boards;
+  try { boards = await loadEverything(quizzes); }
+  catch (e) {
+    root.innerHTML = `<div class="lbx-fail"><p>Couldn't load the leaderboards right now.</p>
+      <button type="button" class="btn">Try again</button></div>`;
+    root.querySelector('button').addEventListener('click', () => { root.innerHTML = ''; paintLeaderboardPage(); });
+    return;
+  }
   const state = { showAll: false, open: new Map(), cat: 'All', term: '' };
   const meUid = () => fb.auth?.currentUser?.uid || null;
 
