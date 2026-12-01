@@ -386,14 +386,15 @@ a{color:inherit}
 .mu .where{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--silver-dim);font-weight:800;margin-top:1px}
 .lctl{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto}
-.fav{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.fv{border:0;background:rgba(255,255,255,.03);color:var(--silver-dim);font:inherit;
-  font-size:12px;font-weight:800;letter-spacing:.04em;padding:8px 0;width:48px;cursor:pointer;
-  transition:background .14s,color .14s}
-.fv + .fv{border-left:1px solid var(--line)}
-.fv:hover:not(:disabled){background:rgba(255,255,255,.07);color:var(--white)}
-.fv[aria-pressed="true"]{background:rgba(240,25,50,.16);color:var(--white);
-  box-shadow:inset 0 0 0 1px rgba(240,25,50,.45)}
+.fav{display:flex;gap:2px;padding:3px;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);border-radius:11px}
+.fv{border:0;border-radius:8px;background:transparent;color:var(--silver-dim);font:inherit;
+  font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 0;width:44px;cursor:pointer;
+  transition:background .16s,color .16s,box-shadow .16s}
+.fv:hover:not(:disabled):not([aria-pressed="true"]){color:var(--white);background:rgba(255,255,255,.06)}
+.fv[aria-pressed="true"]{color:#fff;
+  background:linear-gradient(180deg,#FF3148,var(--red) 55%,var(--red-dk));
+  box-shadow:0 2px 8px rgba(240,25,50,.28),inset 0 1px 0 rgba(255,255,255,.2)}
 .pts{width:62px;font:inherit;font-size:16px;font-weight:800;text-align:center;
   font-variant-numeric:tabular-nums;color:var(--white);background:rgba(255,255,255,.055);
   border:1.5px solid var(--line);border-radius:10px;padding:6px 4px;outline:none}
@@ -415,7 +416,7 @@ a{color:inherit}
 .lgo:hover:not(:disabled){filter:brightness(1.08)}
 .lgo:disabled{background:rgba(255,255,255,.06);box-shadow:none;color:var(--silver-dim)}
 .lrow.got .lgo{color:var(--good)} .lrow.miss .lgo{color:#FF6476}
-.lrow.got .fv[aria-pressed="true"],.lrow.miss .fv[aria-pressed="true"]{background:rgba(255,255,255,.1);box-shadow:none}
+.lrow.got .fv[aria-pressed="true"],.lrow.miss .fv[aria-pressed="true"]{background:rgba(255,255,255,.14);box-shadow:none}
 @keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 .lrow.nudge .fav{animation:nudge .32s;border-color:var(--warn)}
 .lstat{flex:1;display:flex;align-items:center;font-size:14px;font-weight:800;color:var(--silver);
