@@ -5413,62 +5413,60 @@ window.QUIZZES = [
 },
 
 {
-  // Classic and modern Christmas standards that dominate holiday radio and the Billboard Holiday 100 every December. Artist and year of the best-known recording are the clue (no lyrics).
+  // The 20 Christmas songs most people know: 10 carols and 10 classics.
+  // Carol clues are public-domain lines; the rest use the famous recording or a description.
   slug: 'christmas-songs',
+  scoreKey: 'christmas-songs-20',
   title: 'Christmas Songs',
-  sub: 'Name the song from the artist and year',
-  blurb: 'Thirty Christmas songs you hear every December. The artist and year of the famous recording are your clue. Type the song title (the main words are enough, like "chestnuts" or "holly jolly").',
+  sub: 'The 20 everybody knows',
+  blurb: 'Twenty Christmas songs everybody knows, from church carols to radio classics.',
   category: 'Music',
   tags: ['Christmas'],
   icon: '🎶',
   featured: true,
   match: 'full',
   nope: {
-    christmas: 'Which one? Most of these have Christmas in the title.',
-    jinglebells: 'Older than all of these. Think rock and roll.',
-    silentnight: 'A hymn, and not on this list.',
-    winterwonderland: 'A classic, but not on this list.',
-    silverbells: 'A classic, but not on this list.',
-    santaclausiscomingtotown: 'A classic, but not on this list.'
+    christmas: 'Which one?',
+    silverbells: 'Not on this list.',
+    feliznavidad: 'Not on this list.',
+    lastchristmas: 'Not on this list.',
+    littledrummerboy: 'Not on this list.',
+    thelittledrummerboy: 'Not on this list.',
+    sleighride: 'Not on this list.',
+    wewishyouamerrychristmas: 'Not on this list.',
+    thetwelvedaysofchristmas: 'Not on this list.',
+    twelvedaysofchristmas: 'Not on this list.',
+    whatchildisthis: 'Not on this list.',
+    godrestyemerrygentlemen: 'Not on this list.'
   },
   mode: 'timed',
-  time: 480,
+  time: 300,
   cols: 'two',
   created: '2026-11-30T17:30:00-06:00',
   groups: [
-    { name: 'The classics', note: '1940s–60s', items: [
-      { a: 'White Christmas', hint: 'Bing Crosby · 1942' },
-      { a: 'Have Yourself a Merry Little Christmas', hint: 'Judy Garland · 1944', alias: ['merry little christmas'] },
-      { a: 'The Christmas Song', hint: 'Nat King Cole · 1946', alias: ['chestnuts', 'chestnuts roasting', 'chestnuts roasting on an open fire'] },
-      { a: 'Rudolph the Red-Nosed Reindeer', hint: 'Gene Autry · 1949', alias: ['rudolph', 'rudolph the red nosed reindeer', 'rudolph the rednosed reindeer'] },
-      { a: 'Frosty the Snowman', hint: 'Gene Autry · 1950', alias: ['frosty'] },
-      { a: 'Santa Baby', hint: 'Eartha Kitt · 1953' },
-      { a: 'Jingle Bell Rock', hint: 'Bobby Helms · 1957' },
-      { a: 'Blue Christmas', hint: 'Elvis Presley · 1957' },
-      { a: 'Rockin\' Around the Christmas Tree', hint: 'Brenda Lee · 1958', alias: ['rocking around the christmas tree', 'rockin around', 'rocking around'] },
-      { a: 'Run Rudolph Run', hint: 'Chuck Berry · 1958' },
-      { a: 'Let It Snow! Let It Snow! Let It Snow!', hint: 'Dean Martin · 1959', alias: ['let it snow'] },
-      { a: 'It\'s the Most Wonderful Time of the Year', hint: 'Andy Williams · 1963', alias: ['most wonderful time', 'most wonderful time of the year'] },
-      { a: 'Sleigh Ride', hint: 'The Ronettes · 1963' },
-      { a: 'Christmas (Baby Please Come Home)', hint: 'Darlene Love · 1963', alias: ['baby please come home', 'christmas baby please come home'] },
-      { a: 'Little Saint Nick', hint: 'The Beach Boys · 1963', alias: ['little st nick'] },
-      { a: 'A Holly Jolly Christmas', hint: 'Burl Ives · 1964', alias: ['holly jolly'] },
-      { a: 'Christmas Time Is Here', hint: 'Vince Guaraldi Trio · 1965', alias: ['christmastime is here'] },
-      { a: 'You\'re a Mean One, Mr. Grinch', hint: 'Thurl Ravenscroft · 1966', alias: ['mean one', 'mr grinch', 'mister grinch', 'grinch', 'the grinch', 'youre a mean one'] }
+    { name: 'Carols', items: [
+      { a: 'Joy to the World', hint: '"The Lord is come; let earth receive her King"' },
+      { a: 'Silent Night', hint: '"All is calm, all is bright"' },
+      { a: 'O Holy Night', hint: '"The stars are brightly shining"', alias: ['oh holy night', 'holy night'] },
+      { a: 'Hark! The Herald Angels Sing', hint: '"Glory to the newborn King"', alias: ['hark the herald angels sing', 'hark the herald', 'hark'] },
+      { a: 'O Come, All Ye Faithful', hint: '"Joyful and triumphant"', alias: ['oh come all ye faithful', 'come all ye faithful', 'adeste fideles'] },
+      { a: 'Away in a Manger', hint: '"No crib for a bed"', alias: ['away in the manger'] },
+      { a: 'The First Noel', hint: '"Was to certain poor shepherds in fields as they lay"', alias: ['first noel', 'the first nowell', 'first nowell'] },
+      { a: 'O Little Town of Bethlehem', hint: '"How still we see thee lie"', alias: ['oh little town of bethlehem', 'little town of bethlehem'] },
+      { a: 'Deck the Halls', hint: '"Fa la la la la, la la la la"', alias: ['deck the hall'] },
+      { a: 'Jingle Bells', hint: '"Dashing through the snow"' }
     ]},
-    { name: 'Since 1970', items: [
-      { a: 'Feliz Navidad', hint: 'José Feliciano · 1970' },
-      { a: 'Happy Xmas (War Is Over)', hint: 'John Lennon & Yoko Ono · 1971', alias: ['happy xmas', 'happy christmas', 'war is over', 'happy christmas war is over'] },
-      { a: 'Wonderful Christmastime', hint: 'Paul McCartney · 1979', alias: ['wonderful christmas time'] },
-      { a: 'Last Christmas', hint: 'Wham! · 1984' },
-      { a: 'Do They Know It\'s Christmas?', hint: 'Band Aid · 1984', alias: ['do they know'] },
-      { a: 'All I Want for Christmas Is You', hint: 'Mariah Carey · 1994', alias: ['all i want for christmas'] },
-      { a: 'Mistletoe', hint: 'Justin Bieber · 2011' },
-      { a: 'It\'s Beginning to Look a Lot Like Christmas', hint: 'Michael Bublé · 2011', alias: ['beginning to look a lot like christmas', 'look a lot like christmas'] },
-      { a: 'Underneath the Tree', hint: 'Kelly Clarkson · 2013' },
-      { a: 'Santa Tell Me', hint: 'Ariana Grande · 2014' },
-      { a: 'Mary, Did You Know?', hint: 'Pentatonix · 2014', alias: ['mary did you know'] },
-      { a: 'Christmas Tree Farm', hint: 'Taylor Swift · 2019' }
+    { name: 'Classics', items: [
+      { a: 'White Christmas', hint: 'Bing Crosby · 1942' },
+      { a: 'Santa Claus Is Comin\' to Town', hint: 'Better be good, he\'s making a list', alias: ['santa claus is coming to town', 'santa claus is comin to town'] },
+      { a: 'Winter Wonderland', hint: 'Sleigh bells ring and we build a snowman' },
+      { a: 'The Christmas Song', hint: 'Nat King Cole · 1946', alias: ['chestnuts', 'chestnuts roasting', 'chestnuts roasting on an open fire'] },
+      { a: 'Rudolph the Red-Nosed Reindeer', hint: 'Gene Autry · 1949', alias: ['rudolph', 'rudolph the red nosed reindeer'] },
+      { a: 'Frosty the Snowman', hint: 'Gene Autry · 1950', alias: ['frosty'] },
+      { a: 'Jingle Bell Rock', hint: 'Bobby Helms · 1957' },
+      { a: 'Rockin\' Around the Christmas Tree', hint: 'Brenda Lee · 1958', alias: ['rocking around the christmas tree', 'rockin around', 'rocking around'] },
+      { a: 'Let It Snow! Let It Snow! Let It Snow!', hint: 'Dean Martin · 1959', alias: ['let it snow'] },
+      { a: 'All I Want for Christmas Is You', hint: 'Mariah Carey · 1994', alias: ['all i want for christmas'] }
     ]}
   ]
 },
