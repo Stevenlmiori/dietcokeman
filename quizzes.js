@@ -530,11 +530,13 @@ window.QUIZZES = [
    positive = away favoured, 0 = pick'em. `aw` / `hm` are the
    abbreviations on the pick buttons. `where` marks a neutral site.
 
-   Week 12, 2026 (Thanksgiving week, Nov 25 to Nov 30). BetMGM lines from
-   BetMGM's own per-game pages (sports.betmgm.com/en/blog/nfl/<away>-<home>-
-   prediction-odds-...-week-12-jaa; Giants-Colts and Jets-Dolphins sat under
-   /blog/article-new/), pulled the afternoon of Tue Nov 24. Pages dated
-   12:34 to 12:40 PM ET (11:34 to 11:40 AM CT). Steven wants BetMGM, same-day.
+   Week 13, 2026 (Dec 3 to Dec 7; Jets, Ravens, Colts, Raiders on bye).
+   BetMGM did not post its usual per-game "-jaa" pages this week, so the
+   lines are BetMGM's own column in VegasInsider's per-book odds table
+   (vegasinsider.com/nfl/nfl-week-13-odds-2026, "Last Updated Dec 1 2026,
+   12:07 AM"), cross-checked against the BetMGM column on FantasyInfoCentral
+   (updated 12/1/26 5:07 AM ET) and BetMGM's own blog pages where they exist
+   (Broncos -15, Bears -3.5, Seahawks -6.5). Read the morning of Tue Dec 1.
    ----------------------------------------------------------- */
 {
   slug: 'nba-top25-by-category',
@@ -3469,11 +3471,11 @@ window.QUIZZES = [
   slug: 'line-game',               // permanent: the weekly link never changes
   created: '2026-11-17T13:18:48-06:00',
   featured: true,                  // weekly and time-sensitive: shown in the hub's "This week" section
-  scoreKey: 'line-game-2026-w12',  // per-week best scores
+  scoreKey: 'line-game-2026-w13',  // per-week best scores
   type: 'lines',
-  title: 'NFL Line Game: Week 12',
+  title: 'NFL Line Game: Week 13',
   sub: 'Guess the Vegas spread on every game',
-  blurb: 'Pick the favorite and guess the spread for all 16 Week 12 games. Within one point of the real Vegas line counts. BetMGM lines as of Nov 24.',
+  blurb: 'Pick the favorite and guess the spread for all 14 Week 13 games. Within one point of the real Vegas line counts. BetMGM lines as of Dec 1.',
   category: 'Sports',
   tags: ['NFL', 'Football', 'Betting', 'This Season'],
   mode: 'chill',
@@ -3481,34 +3483,29 @@ window.QUIZZES = [
   modes: ['chill', 'timed'],
   cols: 'single',
   groups: [
-    { name: 'Wednesday', note: 'Nov 25', items: [
-      { a: 'Packers @ Rams',       away: 'Packers',    home: 'Rams',       aw: 'GB',  hm: 'LAR', line: -4 }
+    { name: 'Thursday', note: 'Dec 3', items: [
+      { a: 'Chiefs @ Rams', away: 'Chiefs', home: 'Rams', aw: 'KC', hm: 'LAR', line: 2 }
     ]},
-    { name: 'Thursday', note: 'Nov 26', items: [
-      { a: 'Bears @ Lions',        away: 'Bears',      home: 'Lions',      aw: 'CHI', hm: 'DET', line: 2.5 },
-      { a: 'Eagles @ Cowboys',     away: 'Eagles',     home: 'Cowboys',    aw: 'PHI', hm: 'DAL', line: -7 },
-      { a: 'Chiefs @ Bills',       away: 'Chiefs',     home: 'Bills',      aw: 'KC',  hm: 'BUF', line: -2.5 }
+    { name: 'Sunday', note: 'Dec 6', items: [
+      { a: 'Bengals @ Browns', away: 'Bengals', home: 'Browns', aw: 'CIN', hm: 'CLE', line: 7 },
+      { a: 'Lions @ Falcons', away: 'Lions', home: 'Falcons', aw: 'DET', hm: 'ATL', line: 5.5 },
+      { a: 'Packers @ Saints', away: 'Packers', home: 'Saints', aw: 'GB', hm: 'NO', line: 7 },
+      { a: 'Jaguars @ Bears', away: 'Jaguars', home: 'Bears', aw: 'JAX', hm: 'CHI', line: -3.5 },
+      { a: 'Chargers @ Buccaneers', away: 'Chargers', home: 'Buccaneers', aw: 'LAC', hm: 'TB', line: -6.5 },
+      { a: '49ers @ Giants', away: '49ers', home: 'Giants', aw: 'SF', hm: 'NYG', line: 6 },
+      { a: 'Commanders @ Titans', away: 'Commanders', home: 'Titans', aw: 'WAS', hm: 'TEN', line: 5.5 },
+      { a: 'Dolphins @ Broncos', away: 'Dolphins', home: 'Broncos', aw: 'MIA', hm: 'DEN', line: -15 },
+      { a: 'Eagles @ Cardinals', away: 'Eagles', home: 'Cardinals', aw: 'PHI', hm: 'ARI', line: 4.5 },
+      { a: 'Bills @ Patriots', away: 'Bills', home: 'Patriots', aw: 'BUF', hm: 'NE', line: 10 },
+      { a: 'Panthers @ Vikings', away: 'Panthers', home: 'Vikings', aw: 'CAR', hm: 'MIN', line: -6.5 },
+      { a: 'Texans @ Steelers', away: 'Texans', home: 'Steelers', aw: 'HOU', hm: 'PIT', line: 2.5 }
     ]},
-    { name: 'Friday', note: 'Nov 27', items: [
-      { a: 'Broncos @ Steelers',   away: 'Broncos',    home: 'Steelers',   aw: 'DEN', hm: 'PIT', line: 2.5 }
-    ]},
-    { name: 'Sunday', note: 'Nov 29', items: [
-      { a: 'Saints @ Bengals',     away: 'Saints',     home: 'Bengals',    aw: 'NO',  hm: 'CIN', line: -10 },
-      { a: 'Ravens @ Texans',      away: 'Ravens',     home: 'Texans',     aw: 'BAL', hm: 'HOU', line: -6.5 },
-      { a: 'Giants @ Colts',       away: 'Giants',     home: 'Colts',      aw: 'NYG', hm: 'IND', line: 7 },
-      { a: 'Jets @ Dolphins',      away: 'Jets',       home: 'Dolphins',   aw: 'NYJ', hm: 'MIA', line: 4 },
-      { a: 'Falcons @ Vikings',    away: 'Falcons',    home: 'Vikings',    aw: 'ATL', hm: 'MIN', line: -7 },
-      { a: 'Titans @ Jaguars',     away: 'Titans',     home: 'Jaguars',    aw: 'TEN', hm: 'JAX', line: -14 },
-      { a: 'Patriots @ Chargers',  away: 'Patriots',   home: 'Chargers',   aw: 'NE',  hm: 'LAC', line: -3.5 },
-      { a: 'Commanders @ Cardinals', away: 'Commanders', home: 'Cardinals', aw: 'WAS', hm: 'ARI', line: 7 },
-      { a: 'Seahawks @ 49ers',     away: 'Seahawks',   home: '49ers',      aw: 'SEA', hm: 'SF',  line: -2 },
-      { a: 'Raiders @ Browns',     away: 'Raiders',    home: 'Browns',     aw: 'LV',  hm: 'CLE', line: -5 }
-    ]},
-    { name: 'Monday', note: 'Nov 30', items: [
-      { a: 'Panthers @ Buccaneers', away: 'Panthers',  home: 'Buccaneers', aw: 'CAR', hm: 'TB',  line: -2.5 }
+    { name: 'Monday', note: 'Dec 7', items: [
+      { a: 'Cowboys @ Seahawks', away: 'Cowboys', home: 'Seahawks', aw: 'DAL', hm: 'SEA', line: -6.5 }
     ]}
   ]
 },
+
 
 {
   // 2017 World Series 25-man roster. Names and groupings from the official
