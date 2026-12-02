@@ -356,54 +356,102 @@ async function paintQuizPage() {
 
 /* Homepage: the overall top players, two short lists (Steven, 2026-11-26:
    "most Golds, and most podiums"). Same counting as the Leaderboards page
-   (buildStandings: a gold is a #1 finish on a quiz, best placing across modes).
-   It reads every board, so it waits until the section is near the screen. */
+   (buildStandings: a gold is a #1 finish on a quiz, best placing across modes). */
+const HUB_LB_CACHE = 'dcm-hub-lb';
+
+function renderHubStandings(standings, meUid) {
+  const list = (key, other, label) => {
+    const rows = standings.filter((p) => p[key] > 0)
+      .sort((x, y) => y[key] - x[key] || y[other] - x[other] || x.name.localeCompare(y.name))
+      .slice(0, 5);
+    return `<div class="hub-lb-col"><h3>${label}</h3><ol>${rows.map((p, i) => `<li>
+      <span class="rk">${i + 1}</span>${playerLink(p, meUid)}<b>${p[key]}</b></li>`).join('')
+      || '<li class="none">Nobody yet</li>'}</ol></div>`;
+  };
+  return list('crowns', 'podiums', '🥇 Most golds') + list('podiums', 'crowns', '🏅 Most podiums');
+}
+
+function cacheHubStandings(standings, mostPlayed, pop) {
+  try {
+    localStorage.setItem(HUB_LB_CACHE, JSON.stringify({
+      at: Date.now(),
+      mostPlayed: mostPlayed || '',
+      pop: pop || {},
+      standings: standings.slice(0, 40).map((p) => ({
+        uid: p.uid, name: p.name, username: p.username, guest: !!p.guest,
+        crowns: p.crowns, podiums: p.podiums
+      }))
+    }));
+  } catch (e) {}
+}
+
 async function paintHubPreview() {
   const root = document.getElementById('hubLb');
   if (!root || !fb) return;
-  const go = async () => {
-    const boards = await (window._dcmBoardsP || loadEverything(window.QUIZZES || []));
+  const listEl = root.querySelector('.hub-lb-list');
+  if (!listEl) return;
+
+  // Paint last week's standings immediately so the section is never a blank
+  // hole for several seconds while Firestore catches up.
+  let hadCache = false;
+  try {
+    const c = JSON.parse(localStorage.getItem(HUB_LB_CACHE) || 'null');
+    if (c && Array.isArray(c.standings) && c.standings.length) {
+      listEl.innerHTML = renderHubStandings(c.standings, null);
+      hadCache = true;
+      if (c.pop) {
+        window._dcmPop = c.pop;
+        window.dispatchEvent(new CustomEvent('dcm:pop', { detail: c.pop }));
+      }
+      if (c.mostPlayed) {
+        window._dcmMostPlayed = c.mostPlayed;
+        window.dispatchEvent(new CustomEvent('dcm:mostplayed', { detail: c.mostPlayed }));
+      }
+    }
+  } catch (e) {}
+  if (!hadCache) listEl.innerHTML = '<p class="lb-loading">Loading top players…</p>';
+  root.hidden = false;
+
+  const paintFresh = (boards) => {
     const standings = buildStandings(boards);
-    if (!standings.length) { root.hidden = true; return; }
+    if (!standings.length) {
+      if (!hadCache) root.hidden = true;
+      return;
+    }
     const me = fb.auth && fb.auth.currentUser ? fb.auth.currentUser.uid : null;
-    const list = (key, other, label) => {
-      const rows = standings.filter((p) => p[key] > 0)
-        .sort((x, y) => y[key] - x[key] || y[other] - x[other] || x.name.localeCompare(y.name))
-        .slice(0, 5);
-      return `<div class="hub-lb-col"><h3>${label}</h3><ol>${rows.map((p, i) => `<li>
-        <span class="rk">${i + 1}</span>${playerLink(p, me)}<b>${p[key]}</b></li>`).join('')
-        || '<li class="none">Nobody yet</li>'}</ol></div>`;
-    };
-    root.querySelector('.hub-lb-list').innerHTML = list('crowns', 'podiums', '🥇 Most golds') + list('podiums', 'crowns', '🏅 Most podiums');
+    listEl.innerHTML = renderHubStandings(standings, me);
     root.hidden = false;
-  };
-  // One read of every board feeds both the most-played card at the top and this
-  // section, so it starts with the page rather than waiting for a scroll.
-  window._dcmBoardsP = loadEverything(window.QUIZZES || []).catch(() => []);
-  window._dcmBoardsP.then((boards) => {
+
     const pop = {};
-    boards.forEach((b) => { pop[b.q.slug] = { players: b.players, runs: b.modes.reduce((n, m) => n + b.byMode[m].length, 0) }; });
+    boards.forEach((b) => {
+      pop[b.q.slug] = {
+        players: b.players,
+        runs: b.modes.reduce((n, m) => n + b.byMode[m].length, 0)
+      };
+    });
     window._dcmPop = pop;
     window.dispatchEvent(new CustomEvent('dcm:pop', { detail: pop }));
     const best = boards.filter((b) => !b.q.featured && !(b.q.pin && b.q === (window.QUIZZES || []).find((q) => q.pin)))
-      // most players; ties go to the board with more scores, then the most recent one
       .map((b) => {
         const rows = b.modes.flatMap((m) => b.byMode[m]);
         return { ...b, runs: rows.length, last: Math.max(0, ...rows.map((r) => atMs(r.at))) };
       })
       .reduce((a, b) => (!a || b.players > a.players
         || (b.players === a.players && (b.runs > a.runs || (b.runs === a.runs && b.last > a.last))) ? b : a), null);
-    if (best && best.players) {
-      window._dcmMostPlayed = best.q.slug;
-      window.dispatchEvent(new CustomEvent('dcm:mostplayed', { detail: best.q.slug }));
+    const mostPlayed = best && best.players ? best.q.slug : '';
+    if (mostPlayed) {
+      window._dcmMostPlayed = mostPlayed;
+      window.dispatchEvent(new CustomEvent('dcm:mostplayed', { detail: mostPlayed }));
     }
-  }).catch((e) => console.warn(e));
-  root.hidden = false;
-  if (!('IntersectionObserver' in window)) { go(); return; }
-  const io = new IntersectionObserver((ents) => {
-    if (ents.some((e) => e.isIntersecting)) { io.disconnect(); go(); }
-  }, { rootMargin: '600px 0px' });
-  io.observe(root);
+    cacheHubStandings(standings, mostPlayed, pop);
+  };
+
+  // Kick the read off with the page (REST path is ~150ms); don't wait for scroll.
+  window._dcmBoardsP = loadEverything(window.QUIZZES || []).catch((e) => {
+    console.warn(e);
+    return [];
+  });
+  window._dcmBoardsP.then(paintFresh);
 }
 
 /* ---------- leaderboard page (overall + every quiz) ---------- */
@@ -434,35 +482,79 @@ function playerLink(p, meUid) {
 
 const plural = (n, w) => `${n} ${n === 1 ? w : (w === 'quiz' ? 'quizzes' : w + 's')}`;
 
-/* Every board at once. Preferred path: one collection-group query over all
-   boards/{board}/entries (needs the {path=**}/entries read rule). If that is
-   refused, fall back to one query per board, a few at a time: firing ~200 at
-   once made Safari stall until every request timed out and the page showed
-   zeros (2026-12-01). Throws if most boards could not be read, so callers show
-   an error instead of an empty leaderboard. */
+/* Every board at once. Prefer the public REST runQuery (~150ms for ~160
+   entries) over the SDK WebChannel, which was making the hub "Top players"
+   sit empty for 6–7s. Fall back to SDK, then to per-board reads. */
 let groupOk = true;
+
+async function readAllEntriesRest() {
+  const projectId = fb && fb.projectId;
+  const apiKey = fb && fb.apiKey;
+  if (!projectId || !apiKey || String(projectId).startsWith('demo')) throw new Error('rest-unavailable');
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents:runQuery?key=${encodeURIComponent(apiKey)}`;
+  const res = await withTimeout(fetch(url, {
+    method: 'POST',
+    credentials: 'omit',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'entries', allDescendants: true }],
+        limit: 1000
+      }
+    })
+  }), 8000, 'cg-rest-timeout');
+  if (!res.ok) throw new Error('cg-rest-' + res.status);
+  const data = await res.json();
+  const by = new Map();
+  (Array.isArray(data) ? data : []).forEach((row) => {
+    const doc = row && row.document;
+    if (!doc || !doc.name) return;
+    // .../documents/boards/{boardId}/entries/{uid}
+    const parts = doc.name.split('/');
+    const entriesAt = parts.indexOf('entries');
+    const boardsAt = parts.indexOf('boards');
+    if (entriesAt < 1 || boardsAt < 0 || parts[boardsAt + 1] == null) return;
+    const boardId = parts[boardsAt + 1];
+    const uid = parts[entriesAt + 1];
+    if (!by.has(boardId)) by.set(boardId, []);
+    by.get(boardId).push({ uid, ...restFields(doc.fields) });
+  });
+  return by;
+}
+
+async function readAllEntriesSdk() {
+  const get = fb.getDocsFromServer || fb.getDocs;
+  const snap = await withTimeout(get(fb.collectionGroup(fb.db, 'entries')), 5000, 'cg-timeout');
+  const by = new Map();
+  snap.docs.forEach((d) => {
+    const board = d.ref.parent.parent;
+    if (!board || board.parent.id !== 'boards') return;
+    if (!by.has(board.id)) by.set(board.id, []);
+    by.get(board.id).push({ uid: d.id, ...d.data() });
+  });
+  return by;
+}
+
 async function readAllEntries() {
-  const pull = async () => {
-    const get = fb.getDocsFromServer || fb.getDocs;
-    const snap = await withTimeout(get(fb.collectionGroup(fb.db, 'entries')), 12000, 'cg-timeout');
-    const by = new Map();
-    snap.docs.forEach((d) => {
-      const board = d.ref.parent.parent;
-      if (!board || board.parent.id !== 'boards') return;
-      if (!by.has(board.id)) by.set(board.id, []);
-      by.get(board.id).push({ uid: d.id, ...d.data() });
-    });
-    return by;
-  };
   try {
-    return await pull();
+    return await readAllEntriesRest();
   } catch (e) {
-    if (typeof fb.resetDb === 'function') {
-      await fb.resetDb();
-      return await pull();
-    }
-    throw e;
+    console.warn('readAllEntries rest', e);
   }
+  try {
+    return await readAllEntriesSdk();
+  } catch (e) {
+    console.warn('readAllEntries sdk', e);
+    if (typeof fb.resetDb === 'function') {
+      try {
+        await fb.resetDb();
+        return await readAllEntriesSdk();
+      } catch (e2) {
+        console.warn('readAllEntries sdk after reset', e2);
+      }
+    }
+  }
+  throw new Error('entries-unavailable');
 }
 
 async function loadEverything(quizzes) {
@@ -470,9 +562,12 @@ async function loadEverything(quizzes) {
   quizzes.forEach((q) => (q.modes || ['timed', 'chill']).forEach((mode) => jobs.push({ q, mode })));
   let failed = 0;
   let all = null;
-  if (groupOk && fb.collectionGroup) {
+  if (groupOk) {
     try { all = await readAllEntries(); }
-    catch (e) { if (/permission/i.test(String(e && (e.code || e.message)))) groupOk = false; }
+    catch (e) {
+      console.warn(e);
+      if (/permission/i.test(String(e && (e.code || e.message)))) groupOk = false;
+    }
   }
   if (all) {
     jobs.forEach((j) => { j.rows = rankRows(all.get(boardIdFromQuiz(j.q, j.mode)) || []).slice(0, 100); });
