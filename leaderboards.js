@@ -112,15 +112,79 @@ export function rankRows(rows) {
   });
 }
 
+function withTimeout(p, ms, label = 'timeout') {
+  let t;
+  const fail = new Promise((_, no) => { t = setTimeout(() => no(new Error(label)), ms); });
+  return Promise.race([p, fail]).finally(() => clearTimeout(t));
+}
+
+function restFields(fields) {
+  if (!fields) return {};
+  const out = {};
+  for (const [k, v] of Object.entries(fields)) {
+    if ('stringValue' in v) out[k] = v.stringValue;
+    else if ('integerValue' in v) out[k] = parseInt(v.integerValue, 10);
+    else if ('doubleValue' in v) out[k] = v.doubleValue;
+    else if ('booleanValue' in v) out[k] = v.booleanValue;
+    else if ('timestampValue' in v) out[k] = { seconds: Math.floor(Date.parse(v.timestampValue) / 1000) };
+    else if ('nullValue' in v) out[k] = null;
+  }
+  return out;
+}
+
+/* Last-resort public read that does not use the Firestore WebChannel. Used
+   when the SDK channel is wedged; the REST API answered college-team-names
+   in ~200ms while the page sat on "Still loading…". */
+async function fetchBoardRest(board, limit = 25) {
+  const projectId = fb && fb.projectId;
+  const apiKey = fb && fb.apiKey;
+  if (!projectId || !apiKey || projectId.startsWith('demo')) throw new Error('rest-unavailable');
+  const pageSize = Math.min(Math.max(limit * 3, limit), 100);
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/boards/${encodeURIComponent(board)}/entries?pageSize=${pageSize}&key=${encodeURIComponent(apiKey)}`;
+  const res = await withTimeout(fetch(url, { credentials: 'omit' }), 8000, 'rest-timeout');
+  if (!res.ok) throw new Error('rest-' + res.status);
+  const data = await res.json();
+  const rows = (data.documents || []).map((doc) => {
+    const id = doc.name ? doc.name.split('/').pop() : '';
+    return { uid: id, ...restFields(doc.fields) };
+  });
+  return rankRows(rows).slice(0, limit);
+}
+
+async function fetchBoardSdk(board, limit = 25, ms = 5000) {
+  const q = fb.query(fb.collection(fb.db, 'boards', board, 'entries'), fb.limit(Math.min(limit * 3, 100)));
+  // getDocsFromServer: plain getDocs "succeeds" from an empty offline cache when
+  // the WebChannel is down, which made the quiz page show "Be the first…" /
+  // skip the REST fallback even though scores exist on the server.
+  const get = fb.getDocsFromServer || fb.getDocs;
+  const snap = await withTimeout(get(q), ms, 'sdk-timeout');
+  return rankRows(snap.docs.map((d) => ({ uid: d.id, ...d.data() }))).slice(0, limit);
+}
+
 export async function fetchBoard(board, limit = 25) {
   if (!fb) return [];
-  const q = fb.query(fb.collection(fb.db, 'boards', board, 'entries'), fb.limit(Math.min(limit * 3, 100)));
-  // A stalled Firestore connection never answers; give up after 10s so no
-  // page sits on "Loading…" forever (callers retry or show what they have).
-  const snap = await Promise.race([fb.getDocs(q),
-    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10000))]);
-  const rows = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
-  return rankRows(rows).slice(0, limit);
+  // 1) SDK  2) terminate+retry once  3) REST fallback. Nested Promise.race
+  // without cancel used to leave zombie getDocs on a dead channel, so every
+  // retry hung too and the quiz page ended on "Couldn't load the leaderboard."
+  try {
+    return await fetchBoardSdk(board, limit, 5000);
+  } catch (e1) {
+    console.warn('fetchBoard sdk', e1);
+  }
+  if (typeof fb.resetDb === 'function') {
+    try {
+      await fb.resetDb();
+      return await fetchBoardSdk(board, limit, 5000);
+    } catch (e2) {
+      console.warn('fetchBoard sdk after reset', e2);
+    }
+  }
+  try {
+    return await fetchBoardRest(board, limit);
+  } catch (e3) {
+    console.warn('fetchBoard rest', e3);
+    throw e3;
+  }
 }
 
 export function rowName(row) {
@@ -251,13 +315,10 @@ async function paintQuizPage() {
     }
   };
 
-  /* Steven (2026-11-28): the board sat on "Loading…" forever. The data was
-     fine; the page's Firestore connection had stalled (laptop asleep, network
-     changed), and getDocs just waits on a stalled connection. Each try now gives
-     up after 8s, it retries twice on its own, then shows a Try again button.
-     It also reloads by itself when the tab comes back or the network returns. */
-  const withTimeout = (p, ms) => Promise.race([p,
-    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+  /* Steven (2026-11-28 / 2026-12-01): the board sat on "Loading…" / "Still
+     loading…" then failed. Data was fine in the REST API; the Firestore
+     WebChannel had stalled. fetchBoard now times out, terminate()s the
+     client, retries, then falls back to REST — so this UI path is one call. */
   let token = 0, failed = false;
   const load = async () => {
     if (!body) return;
@@ -265,33 +326,25 @@ async function paintQuizPage() {
     syncTitle();
     body.innerHTML = '<p class="lb-loading">Loading…</p>';
     const id = boardIdFromQuiz(Q, mode);
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const rows = await withTimeout(fetchBoard(id, 15), 8000);
-        if (my !== token) return;
-        failed = false;
-        const meUid = fb.auth?.currentUser?.uid || null;
-        body.innerHTML = renderLeaderboardPanel(rows, {
-          compactQuiz: true,
-          mode: modes.length < 2 ? mode : undefined,
-          meUid,
-          sub: false
-        });
-        return;
-      } catch (e) {
-        console.warn(e);
-        if (my !== token) return;
-        if (attempt < 2) {
-          body.innerHTML = '<p class="lb-loading">Still loading…</p>';
-          await new Promise((r) => setTimeout(r, 1500));
-          if (my !== token) return;
-        }
-      }
+    try {
+      const rows = await fetchBoard(id, 15);
+      if (my !== token) return;
+      failed = false;
+      const meUid = fb.auth?.currentUser?.uid || null;
+      body.innerHTML = renderLeaderboardPanel(rows, {
+        compactQuiz: true,
+        mode: modes.length < 2 ? mode : undefined,
+        meUid,
+        sub: false
+      });
+    } catch (e) {
+      console.warn(e);
+      if (my !== token) return;
+      failed = true;
+      body.innerHTML = '<p class="lb-empty">Couldn’t load the leaderboard. <button type="button" class="linkbtn" id="lbRetry">Try again</button></p>';
+      const b = document.getElementById('lbRetry');
+      if (b) b.onclick = load;
     }
-    failed = true;
-    body.innerHTML = '<p class="lb-empty">Couldn’t load the leaderboard. <button type="button" class="linkbtn" id="lbRetry">Try again</button></p>';
-    const b = document.getElementById('lbRetry');
-    if (b) b.onclick = load;
   };
 
   drawModes();
@@ -389,16 +442,27 @@ const plural = (n, w) => `${n} ${n === 1 ? w : (w === 'quiz' ? 'quizzes' : w + '
    an error instead of an empty leaderboard. */
 let groupOk = true;
 async function readAllEntries() {
-  const snap = await Promise.race([fb.getDocs(fb.collectionGroup(fb.db, 'entries')),
-    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
-  const by = new Map();
-  snap.docs.forEach((d) => {
-    const board = d.ref.parent.parent;
-    if (!board || board.parent.id !== 'boards') return;
-    if (!by.has(board.id)) by.set(board.id, []);
-    by.get(board.id).push({ uid: d.id, ...d.data() });
-  });
-  return by;
+  const pull = async () => {
+    const get = fb.getDocsFromServer || fb.getDocs;
+    const snap = await withTimeout(get(fb.collectionGroup(fb.db, 'entries')), 12000, 'cg-timeout');
+    const by = new Map();
+    snap.docs.forEach((d) => {
+      const board = d.ref.parent.parent;
+      if (!board || board.parent.id !== 'boards') return;
+      if (!by.has(board.id)) by.set(board.id, []);
+      by.get(board.id).push({ uid: d.id, ...d.data() });
+    });
+    return by;
+  };
+  try {
+    return await pull();
+  } catch (e) {
+    if (typeof fb.resetDb === 'function') {
+      await fb.resetDb();
+      return await pull();
+    }
+    throw e;
+  }
 }
 
 async function loadEverything(quizzes) {
