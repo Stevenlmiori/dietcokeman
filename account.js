@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261201110247';
+} from './leaderboards.js?v=20261202030907';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -73,7 +73,36 @@ async function load() {
     ]);
     const cfg = EMU ? { apiKey: 'demo', authDomain: 'localhost', projectId: 'demo-dietcokeman', appId: 'demo' } : firebaseConfig;
     const a = app.initializeApp(cfg);
-    fb = { ...auth, ...fs, auth: auth.getAuth(a), db: fs.getFirestore(a) };
+    // Auto-detect long polling: plain WebChannel stalls on some networks/VPNs/
+    // iOS in-app browsers and then getDocs never resolves (Steven: quiz
+    // leaderboard sat on "Still loading…" then "Couldn't load").
+    const makeDb = () => fs.initializeFirestore(a, EMU ? undefined : {
+      experimentalAutoDetectLongPolling: true
+    });
+    let db = makeDb();
+    let resetting = null;
+    async function resetDb() {
+      // One reset at a time. terminate() drops the dead channel so the next
+      // getDocs is not queued behind a zombie listen.
+      if (resetting) return resetting;
+      resetting = (async () => {
+        try { await fs.terminate(db); } catch (e) { /* already gone */ }
+        db = makeDb();
+        fb.db = db;
+        setFirebase(fb);
+      })();
+      try { await resetting; } finally { resetting = null; }
+    }
+    fb = {
+      ...auth, ...fs,
+      auth: auth.getAuth(a),
+      get db() { return db; },
+      set db(v) { db = v; },
+      resetDb,
+      // Public config bits leaderboards.js needs for the REST read fallback.
+      projectId: cfg.projectId,
+      apiKey: cfg.apiKey
+    };
     if (EMU) {
       auth.connectAuthEmulator(fb.auth, 'http://localhost:9099', { disableWarnings: true });
       fs.connectFirestoreEmulator(fb.db, 'localhost', 8080);
@@ -348,9 +377,17 @@ async function importLocalBests() {
   for (const q of qs) {
     const total = q.groups.reduce((a, g) => a + g.items.length, 0);
     for (const mode of (q.modes || ['timed', 'chill'])) {
-      let v = 0;
-      try { v = parseInt(localStorage.getItem('dcm-best-' + (q.scoreKey || q.slug) + '-' + mode) || '0', 10) || 0; } catch (e) {}
-      if (v > 0) await saveRun({ slug: q.slug, scoreKey: q.scoreKey || q.slug, title: q.title, mode, score: Math.min(v, total), total });
+      const key = 'dcm-best-' + (q.scoreKey || q.slug) + '-' + mode;
+      let v = 0, seconds = 0;
+      try {
+        v = parseInt(localStorage.getItem(key) || '0', 10) || 0;
+        const sec = parseInt(localStorage.getItem(key + '-sec') || '', 10);
+        if (Number.isFinite(sec) && sec >= 0) seconds = sec;
+      } catch (e) {}
+      if (v > 0) await saveRun({
+        slug: q.slug, scoreKey: q.scoreKey || q.slug, title: q.title, mode,
+        score: Math.min(v, total), total, seconds
+      });
     }
   }
 }

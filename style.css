@@ -643,7 +643,12 @@ a{color:inherit}
   background-size:200% 100%;animation:lbxShim 1.3s ease-in-out infinite}
 .lbx-skel i:nth-child(2){height:220px}
 @keyframes lbxShim{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.lbx-skel i{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  .lbx-skel i{animation:none}
+  .guess.bad,.row.just,.row.just .nm,.lrow.nudge .fav{animation:none}
+  .scrim .modal,.card-ico,.lbx-chev,.btn{transition:none}
+  .scrim.on .modal{transform:none}
+}
 
 .lbx-stats{display:flex;gap:34px;margin:14px 0 26px;flex-wrap:wrap}
 .lbx-stats div{display:flex;flex-direction:column}
