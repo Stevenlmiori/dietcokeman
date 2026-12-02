@@ -3490,8 +3490,8 @@ window.QUIZZES = [
   scoreKey: 'line-game-2026-w13',  // per-week best scores
   type: 'lines',
   title: 'NFL Line Game: Week 13',
-  sub: 'Guess the Vegas spread on every game',
-  blurb: 'Pick the favorite and guess the spread for all 14 Week 13 games. Within one point of the real Vegas line counts. BetMGM lines as of Dec 1.',
+  sub: 'Lock in each spread as you go',
+  blurb: 'For each Week 13 game: pick the favorite, type the points, then Lock in. It grades that game right away. Within one point of the real Vegas line counts. BetMGM lines as of Dec 1.',
   category: 'Sports',
   tags: ['NFL', 'Football', 'Betting', 'This Season'],
   mode: 'chill',
