@@ -220,6 +220,8 @@ function buildLinesBoard() {
   board.innerHTML = Q.groups.map(g => {
     const rows = g.items.map(it => {
       const i = it._i;
+      // "Lock in" as a word, not a bare check: friends kept filling every
+      // spread and never submitting, then finished 0/14 (Steven, twice).
       return `<div class="row lrow" id="row-${i}">
         <span class="rk">${esc(String(it._n))}</span>
         <span class="nm mu">${esc(it.away)} <i>@</i> ${esc(it.home)}${it.where ? `<small class="where">${esc(it.where)}</small>` : ''}</span>
@@ -232,8 +234,8 @@ function buildLinesBoard() {
                  maxlength="5" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                  enterkeyhint="go" aria-label="Spread for ${esc(it.a)}"
                  data-form-type="other" data-lpignore="true" data-1p-ignore="true">
-          <button type="button" class="lgo" data-i="${i}" aria-label="Submit ${esc(it.a)}" title="Submit">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <button type="button" class="lgo" data-i="${i}" aria-label="Lock in ${esc(it.a)}" title="Lock in this game">
+            <span class="lgo-lab">Lock in</span>
           </button>
         </span>
         <span class="actual" id="act-${i}"></span>
@@ -242,17 +244,37 @@ function buildLinesBoard() {
     return `<section class="grp"><h4>${esc(g.name)}${g.note ? `<em>${esc(g.note)}</em>` : ''}</h4>${rows}</section>`;
   }).join('');
   setLocked(!running);
+  items.forEach(it => paintLineReady(it._i));
 }
 function nextOpen(after) {
   const open = items.filter(it => !(picks[it._i] && picks[it._i].done));
   return open.find(it => it._i > after) || open[0];
 }
-function submitGame(i) {
-  if (!running) return;
+function paintLineReady(i) {
+  const row = $('row-' + i);
+  const btn = row && row.querySelector('.lgo');
+  if (!row || !btn) return;
+  const p = picks[i];
+  const ready = !!(running && p && !p.done && isPicked(i));
+  row.classList.toggle('ready', ready);
+  btn.classList.toggle('ready', ready);
+}
+// Grade one game. `opts.focusNext` (default true) jumps to the next open
+// spread; `opts.toast` (default true) announces the result. Finish/flush
+// paths turn both off so a slate of ready picks can grade quietly.
+function submitGame(i, opts) {
+  opts = opts || {};
+  if (!running && !opts.force) return;
   const it = items[i], p = pickOf(i), row = $('row-' + i);
   if (p.done) return;
-  if (p.pts == null) { toast('Type a spread for ' + it.a + ' first', 'hint'); $('pts-' + i).focus(); return; }
+  if (p.pts == null) {
+    if (opts.force) return;
+    toast('Type a spread for ' + it.a + ' first', 'hint');
+    $('pts-' + i).focus();
+    return;
+  }
   if (!isPicked(i)) {
+    if (opts.force) return;
     toast('Pick who’s favored in ' + it.a + ' first', 'hint');
     row.classList.remove('nudge'); void row.offsetWidth; row.classList.add('nudge');
     return;
@@ -260,14 +282,36 @@ function submitGame(i) {
   p.done = true;
   const ok = lineRight(it);
   if (ok) filled.add(i);
-  row.classList.add(ok ? 'got' : 'miss'); if (ok) row.classList.add('just');
+  row.classList.remove('ready');
+  row.classList.add(ok ? 'got' : 'miss'); if (ok && opts.toast !== false) row.classList.add('just');
   setRowLocked(i, true);
   $('act-' + i).textContent = (ok ? 'Hit' : 'Miss') + ' · line ' + fmtLine(it, it.line);
-  toast((ok ? 'Hit. ' : 'Miss. ') + it.a + ' line is ' + fmtLine(it, it.line), ok ? 'ok' : 'no');
+  if (opts.toast !== false) {
+    toast((ok ? 'Hit. ' : 'Miss. ') + it.a + ' line is ' + fmtLine(it, it.line), ok ? 'ok' : 'no');
+  }
   updateStats();
-  if (doneCount() === total) { setTimeout(() => end('locked'), 700); return; }
-  const nx = nextOpen(i);
-  if (nx) $('pts-' + nx._i).focus({ preventScroll: false });
+  if (doneCount() === total) {
+    if (opts.toast !== false) setTimeout(() => end('locked'), 700);
+    return true;
+  }
+  if (opts.focusNext !== false) {
+    const nx = nextOpen(i);
+    if (nx) $('pts-' + nx._i).focus({ preventScroll: false });
+  }
+  return false;
+}
+// Any row with a favorite + spread already typed gets graded before we mark
+// the rest as misses — so filling the slate and hitting Stop still counts.
+function flushReadyLines() {
+  let finished = false;
+  items.forEach(it => {
+    if (finished) return;
+    const p = picks[it._i];
+    if (p && p.done) return;
+    if (!isPicked(it._i)) return;
+    finished = !!submitGame(it._i, { force: true, focusNext: false, toast: false });
+  });
+  return finished;
 }
 function wireLinesBoard() {
   const board = $('board');
@@ -281,13 +325,16 @@ function wireLinesBoard() {
     if (p.done) return;
     p.fav = p.fav === b.dataset.t ? null : b.dataset.t;
     b.parentNode.querySelectorAll('.fv').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.t === p.fav)));
+    paintLineReady(i);
   });
   board.addEventListener('input', (e) => {
     const box = e.target.closest('.pts');
     if (!box || !running) return;
-    pickOf(+box.dataset.i).pts = parsePts(box.value);
+    const i = +box.dataset.i;
+    pickOf(i).pts = parsePts(box.value);
+    paintLineReady(i);
   });
-  // Enter in a spread box submits that game
+  // Enter in a spread box locks that game in
   board.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !e.target.classList.contains('pts')) return;
     e.preventDefault();
@@ -484,7 +531,13 @@ function updateStats() {
   $('sc').textContent = filled.size;
   $('scTot').textContent = '/' + total;
   $('scLbl').textContent = isLines() ? 'Hits' : 'Found';
-  if (isLines()) $('lstat').textContent = doneCount() + ' of ' + total + ' games in';
+  if (isLines()) {
+    const n = doneCount();
+    // Lead with the verb until they’ve locked one in — that’s the habit we need.
+    $('lstat').textContent = n === 0
+      ? 'Lock each game in as you go'
+      : n + ' of ' + total + ' locked in';
+  }
   const pct = total ? ((isLines() ? doneCount() : filled.size) / total) * 100 : 0;
   $('pbar').style.width = pct + '%';
 
@@ -531,8 +584,13 @@ function start() {
   box.value = '';
   box.disabled = false;
   // a tick of delay keeps iOS from fighting the keyboard
-  if (isLines()) { gu.textContent = 'Stop & finish'; setTimeout(() => $('pts-0').focus({ preventScroll: true }), 60); }
-  else setTimeout(() => box.focus({ preventScroll: true }), 60);
+  if (isLines()) {
+    gu.textContent = 'Stop & finish';
+    toast('Pick a favorite, type the points, then Lock in (or press Enter)', 'hint');
+    setTimeout(() => $('pts-0').focus({ preventScroll: true }), 60);
+  } else {
+    setTimeout(() => box.focus({ preventScroll: true }), 60);
+  }
   clearInterval(timer);
   timer = setInterval(syncClock, 250);
 }
@@ -565,12 +623,16 @@ function end(reason) {
 
   const elapsed = Math.round((Date.now() - startedAt) / 1000);
   if (isLines()) {
+    // Fail-safe: Stop & finish / clock expiry still grades any row that already
+    // has a favorite + spread, so a filled slate is not a free 0.
+    flushReadyLines();
     setLocked(true);
     $('live').hidden = true;
-    // anything never submitted is a miss, and its real line is shown
+    // anything still open (no pick) is a miss, and its real line is shown
     items.forEach(it => {
       if (picks[it._i] && picks[it._i].done) return;
-      $('row-' + it._i).classList.add('miss');
+      const row = $('row-' + it._i);
+      if (row) { row.classList.remove('ready'); row.classList.add('miss'); }
       $('act-' + it._i).textContent = 'Not submitted · line ' + fmtLine(it, it.line);
     });
     graded = true;
@@ -683,9 +745,9 @@ function boot() {
   if (isLines()) {
     $('guess').hidden = true;
     $('lstat').hidden = false;
-    $('fine').textContent = 'Pick the favorite, type the spread, then hit the check or Enter · each game is graded ' +
-      'as you submit it · within one point of the real line counts, exactly one off included · type 0 for a pick’em · ' +
-      'lines are a snapshot and will move before kickoff';
+    $('fine').textContent = 'Lock in each game as you go (button or Enter) — it grades right away · ' +
+      'Stop & finish still locks in any games you already filled · within one point counts · ' +
+      'type 0 for a pick’em · no minus sign needed · lines are a snapshot and will move before kickoff';
     wireLinesBoard();
   }
 
