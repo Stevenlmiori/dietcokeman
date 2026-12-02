@@ -1,7 +1,7 @@
 import {
   setFirebase, boardIdFromQuiz, cleanDisplay, displayProblem, submitCooldownLeft, markSubmitted,
   fetchBoard, renderLeaderboardPanel, initPages, refreshQuizLeaderboard
-} from './leaderboards.js?v=20261202030907';
+} from './leaderboards.js?v=20261202033637';
 
 /* ===========================================================
    DietCokeMan Challenge: accounts (optional)
@@ -116,20 +116,43 @@ async function load() {
     setFirebase(fb);
     initPages();
     document.documentElement.classList.add('has-accounts');
+    // Auth often fires null once while restoring the session, then the real
+    // user. Treating that null as "signed out" used to wipe the hub bests
+    // cache mid-refresh (Steven: scores flicker on/off). Ignore the initial
+    // null; only clear after a real user → signed-out transition.
+    let authGen = 0;
+    let seenUser = false;
     auth.onAuthStateChanged(fb.auth, async (u) => {
+      const my = ++authGen;
       user = u;
       // On the hub, ask for the bests alongside the profile instead of after it.
       const bestsP = u && $('shelves') ? fetchBests(u.uid) : null;
       if (bestsP) bestsP.catch(() => {});
-      try { profile = u ? await readProfile(u.uid) : null; }
-      catch (e) { profile = null; console.warn(e); }
+      let nextProfile = null;
+      if (u) {
+        try { nextProfile = await readProfile(u.uid); }
+        catch (e) {
+          console.warn(e);
+          // Keep the previous profile on a flaky read so the top bar does not
+          // bounce to "Set username" and bests do not disappear.
+          if (settledUid === u.uid) nextProfile = profile;
+        }
+      }
+      if (my !== authGen) return;
+      profile = u ? nextProfile : null;
       ready = true;
       waiters.splice(0).forEach(f => f());
       settledUid = u ? u.uid : null;
       paintTopbar();
       if (pending) paintSave();
       if ($('profile')) paintProfilePage();
-      paintBests(bestsP);
+      if (u) {
+        seenUser = true;
+        paintBests(bestsP);
+      } else if (seenUser) {
+        clearBests();
+      }
+      // else: initial null while restoring — leave the cached hub scores up
     });
   } catch (e) {
     console.warn('Accounts unavailable:', e);
@@ -148,7 +171,8 @@ setTimeout(() => { if (!fb) lbUnavailable(); }, 12000);
 const whenReady = () => new Promise(r => ready ? r() : waiters.push(r));
 
 async function readProfile(uid) {
-  const s = await fb.getDoc(fb.doc(fb.db, 'users', uid));
+  const get = fb.getDocFromServer || fb.getDoc;
+  const s = await get(fb.doc(fb.db, 'users', uid));
   return s.exists() ? s.data() : null;
 }
 
@@ -177,26 +201,72 @@ function sendBests(map) {
   window._dcmBests = map;
   window.dispatchEvent(new CustomEvent('dcm:bests', { detail: map }));
 }
+function clearBests() {
+  try { localStorage.removeItem(BESTS_CACHE); } catch (e) {}
+  sendBests(null);
+}
 if ($('shelves')) {
   try { const c = JSON.parse(localStorage.getItem(BESTS_CACHE) || 'null'); if (c && c.map) sendBests(c.map); } catch (e) {}
 }
-async function fetchBests(uid) {
-  const snap = await fb.getDocs(fb.collection(fb.db, 'users', uid, 'bests'));
+function restBestsFields(fields) {
+  if (!fields) return {};
+  const out = {};
+  for (const [k, v] of Object.entries(fields)) {
+    if ('integerValue' in v) out[k] = parseInt(v.integerValue, 10);
+    else if ('doubleValue' in v) out[k] = v.doubleValue;
+    else if ('stringValue' in v) out[k] = v.stringValue;
+  }
+  return out;
+}
+async function fetchBestsRest(uid) {
+  if (!fb.projectId || !fb.apiKey || String(fb.projectId).startsWith('demo')) throw new Error('rest-unavailable');
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fb.projectId)}/databases/(default)/documents/users/${encodeURIComponent(uid)}/bests?pageSize=300&key=${encodeURIComponent(fb.apiKey)}`;
+  const res = await fetch(url, { credentials: 'omit' });
+  if (!res.ok) throw new Error('rest-' + res.status);
+  const data = await res.json();
   const map = {};
-  snap.forEach(d => { const x = d.data(); map[d.id] = { best: x.best, total: x.total }; });
+  (data.documents || []).forEach((doc) => {
+    const id = doc.name ? doc.name.split('/').pop() : '';
+    const x = restBestsFields(doc.fields);
+    if (id && x.best != null && x.total != null) map[id] = { best: x.best, total: x.total };
+  });
   return map;
 }
-async function paintBests(bestsP) {
-  if (!$('shelves')) return;
-  let map = null;
-  if (user && profile) {
-    try { map = await (bestsP || fetchBests(user.uid)); }
-    catch (e) { console.warn(e); return; }   // keep whatever is on screen
-  }
+async function fetchBests(uid) {
+  const get = fb.getDocsFromServer || fb.getDocs;
+  const pull = async () => {
+    const snap = await get(fb.collection(fb.db, 'users', uid, 'bests'));
+    const map = {};
+    snap.forEach(d => { const x = d.data(); map[d.id] = { best: x.best, total: x.total }; });
+    return map;
+  };
   try {
-    if (map) localStorage.setItem(BESTS_CACHE, JSON.stringify({ uid: user.uid, map }));
-    else localStorage.removeItem(BESTS_CACHE);
-  } catch (e) {}
+    return await pull();
+  } catch (e1) {
+    console.warn('fetchBests sdk', e1);
+    if (typeof fb.resetDb === 'function') {
+      try {
+        await fb.resetDb();
+        return await pull();
+      } catch (e2) {
+        console.warn('fetchBests sdk after reset', e2);
+      }
+    }
+    return await fetchBestsRest(uid);
+  }
+}
+async function paintBests(bestsP) {
+  if (!$('shelves') || !user) return;
+  // Card scores only need the uid. Do not wait on a username/profile — a
+  // missing profile used to send null and erase the scores on refresh.
+  let map;
+  try {
+    map = await (bestsP || fetchBests(user.uid));
+  } catch (e) {
+    console.warn(e);
+    return;   // keep whatever is already on screen / in the cache
+  }
+  try { localStorage.setItem(BESTS_CACHE, JSON.stringify({ uid: user.uid, map })); } catch (e) {}
   sendBests(map);
 }
 
