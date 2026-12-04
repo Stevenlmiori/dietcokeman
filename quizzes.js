@@ -401,13 +401,15 @@ window.QUIZZES = [
   created: '2026-11-17T08:00:09-06:00',
   title: 'NFL 2026 Yardage Leaders',
   sub: 'Top 5 in passing, rushing and receiving',
-  blurb: 'The five biggest 2026 totals in passing, rushing and receiving yards, through the Week 13 Thursday game. Season yards are your clue.',
+  blurb: 'The five biggest 2026 totals in passing, rushing and receiving yards, through Week 12. Season yards are your clue.',
   // Kickers and defenses were cut 2026-11-17 (30 answers became 20), so scores
   // restart under a new key; the slug stays so old links still work.
   // 2026-12-04: no longer fantasy points. Steven asked for the top 5 in passing,
-  // rushing and receiving yards; StatMuse "most X yards this season", through
-  // KC @ LAR on Thursday 12/3. New scoreKey because the answer set changed.
-  scoreKey: 'top5-by-position-2026-yds-w13',
+  // rushing and receiving yards, through COMPLETE weeks only (never a Thursday
+  // game of the week in progress). Updated every Tuesday morning ("through Week
+  // N"); after Week 18 it locks as the final 2026 totals. One scoreKey for the
+  // whole season: weekly refreshes keep the leaderboard.
+  scoreKey: 'top5-by-position-2026-yds',
   category: 'Sports',
   tags: ['NFL', 'Football', 'This Season'],
   mode: 'timed',
@@ -418,9 +420,9 @@ window.QUIZZES = [
     { name: 'Passing Yards', note: 'yds', items: [
       { a: 'Dak Prescott',        sub: 'DAL', hint: '3,340' },
       { a: 'Joe Burrow',          sub: 'CIN', hint: '3,236' },
-      { a: 'Patrick Mahomes',     sub: 'KC',  hint: '3,198' },
       { a: 'Jordan Love',         sub: 'GB',  hint: '3,036' },
-      { a: 'Jared Goff',          sub: 'DET', hint: '3,029' }
+      { a: 'Jared Goff',          sub: 'DET', hint: '3,029' },
+      { a: 'C.J. Stroud',         sub: 'HOU', hint: '3,002', alias: ['cj stroud','c j stroud'] }
     ]},
     { name: 'Rushing Yards', note: 'yds', items: [
       { a: 'Jahmyr Gibbs',        sub: 'DET', hint: '1,303', alias: ['sonic'] },

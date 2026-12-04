@@ -565,7 +565,7 @@ number (0 = pick'em).
 | `disney-princesses` | Disney Princesses — **for Jamesyn (Steven's daughter, 10)**; 13 official + Anna & Elsa bonus; opens in No pressure | 15 | No pressure · Timed 3:00 |
 | `minecraft-mobs` | Minecraft Mobs — **for Steven's boys**; all 88 from minecraft.wiki "Mob" (through the Sulfur Cube), passive/neutral/hostile/bosses, kid clue per row, full names | 88 | No pressure · Timed 10:00 |
 | `dietcokeman-favorite-movies` | DietCokeMan's Favorite Movies — Steven's own ranked 64, **second on the hub**; years from Wikipedia short descriptions | 64 | Timed 10:00 · No pressure |
-| `top5-by-position` | NFL 2026 Yardage Leaders (top 5 in passing, rushing and receiving yards; StatMuse "most X yards this season", through the Week 13 Thursday game, 12/3) | 15 | Timed 4:00 · No pressure |
+| `top5-by-position` | NFL 2026 Yardage Leaders (top 5 in passing, rushing and receiving yards; StatMuse "most X yards this season", through Week 12; refreshed every Tuesday, locks after Week 18) | 15 | Timed 4:00 · No pressure |
 | `nfl-all-time-top20` | NFL All-Time Top 20 | 60 | Timed 15:00 · No pressure |
 | `nba-top25-by-category` | NBA Top 25 by Category (8 career stats) | 200 | Timed 15:00 · No pressure |
 | `nfl-mvps` | NFL MVPs (AP, 1957–2025, by decade) | 71 | Timed 10:00 · No pressure |
@@ -629,9 +629,13 @@ deleted from the signed-in preview page; other players' rows need the Firebase
 console (Firestore → Data → doc ⋮ → Delete document), which the browser pane is
 signed in to as the owner.
 
-NFL 2026 Yardage Leaders (was NFL Fantasy Leaders until 2026-12-04; scoreKey now
-`top5-by-position-2026-yds-w13`) is a snapshot through the Week 13 Thursday game and does
-not auto-update; re-pull `statmuse.com/nfl/ask/most-<passing|rushing|receiving>-yards-this-season`. NBA Top 25 by Category is Basketball-Reference's **NBA-only**
+NFL 2026 Yardage Leaders (was NFL Fantasy Leaders until 2026-12-04; scoreKey
+`top5-by-position-2026-yds`, kept all season) counts **complete weeks only**.
+Steven: never include a Thursday game of the week in progress. A scheduled task
+refreshes it every Tuesday morning to "through Week N" (StatMuse
+`statmuse.com/nfl/ask/most-<passing|rushing|receiving>-yards-this-season`, minus
+any game already played in week N+1, from the ESPN box score). After Week 18 it
+locks: blurb says final 2026 regular-season totals and it never changes again. NBA Top 25 by Category is Basketball-Reference's **NBA-only**
 career leaders (not NBA+ABA — Moses Malone's 27,409 points, not 29,580),
 pulled 2026-11-17 through games of Nov 16; active players' totals move
 nightly, so re-pull (`basketball-reference.com/leaders/<stat>_career.html`,
@@ -789,5 +793,5 @@ saving a legit score and a 160-char bio must be allowed.
 **Play-test quizzes with `?emu=1` even when you aren't testing accounts.** The
 preview pane at localhost:8917 is signed in as @dietcokeman against the **live**
 project, so finishing a run there without `?emu=1` posts a real score (it
-happened 2026-12-04 on the new yardage board; both rows were deleted by hand).
+happened 2026-12-04 on the first yardage board; both rows were deleted by hand).
 Without the emulator running, `?emu=1` just means nothing gets saved.
