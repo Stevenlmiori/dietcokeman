@@ -689,6 +689,7 @@ function end(reason) {
   gu.textContent = 'Show results';
   gu.dataset.done = '1';
   openModal();
+  if (score === total && total > 0) confetti();
 
   // account.js (optional) listens for this to offer sign-in and save the score.
   window.dispatchEvent(new CustomEvent('dcm:end', { detail: {
@@ -855,6 +856,63 @@ function modalFocusable() {
   return [...root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
     .filter(el => !el.disabled && el.offsetParent !== null);
 }
+/* ---------- confetti ----------
+   A perfect run (every answer, or every line within a point) gets a confetti
+   pop as the result card opens. Steven asked for it. One canvas over
+   everything, never in the way of a click, gone after about four seconds.
+   Skipped for people who ask their device for reduced motion. */
+function confetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas');
+  c.className = 'confetti';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  ctx.scale(dpr, dpr);
+  const colors = ['#E4002B', '#FF3B4E', '#FFFFFF', '#CFEFFF', '#8FD3F4', '#C9D2DC'];
+  const parts = [];
+  // two cannons from the bottom corners, and one pop from behind the card
+  const burst = (x, y, n, angle, spread, speed) => {
+    for (let i = 0; i < n; i++) {
+      const a = angle + (Math.random() - 0.5) * spread;
+      const v = speed * (0.55 + Math.random() * 0.6);
+      parts.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 8,
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
+        tilt: Math.random() * Math.PI, vt: 0.05 + Math.random() * 0.12,
+        round: Math.random() < 0.25,
+        color: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+  };
+  const sp = Math.max(H, 600) / 42;
+  burst(0, H, 70, -Math.PI / 3, 0.7, sp);
+  burst(W, H, 70, -Math.PI * 2 / 3, 0.7, sp);
+  burst(W / 2, H * 0.38, 60, -Math.PI / 2, Math.PI * 1.6, sp * 0.7);
+  const t0 = performance.now();
+  (function frame(t) {
+    const age = t - t0;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = age > 2800 ? Math.max(0, 1 - (age - 2800) / 1200) : 1;
+    for (const p of parts) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.32;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr; p.tilt += p.vt;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.scale(1, Math.cos(p.tilt));          // the flutter: paper turning over
+      ctx.fillStyle = p.color;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2.4, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (age < 4000) requestAnimationFrame(frame); else c.remove();
+  })(t0);
+}
+
 function openModal() {
   const scrim = $('scrim');
   if (!scrim.classList.contains('on')) modalReturnFocus = document.activeElement;

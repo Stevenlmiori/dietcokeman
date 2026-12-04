@@ -370,6 +370,17 @@ from the sibling Astroworld project; if you add a table here, remember that
 
 ---
 
+### Perfect runs get confetti
+
+Steven asked for "a nice confetti pop" when someone gets 100%. `end()` calls
+`confetti()` right after `openModal()` when `score === total` — every answer
+on a name quiz, every game within a point on the Line Game. It's a
+dependency-free canvas burst in the site's colors (red, white, icy blue,
+silver) from both bottom corners and behind the card, `pointer-events:none`
+above the scrim (`.confetti`, z-index 200), gone after ~4 s. Reopening the card
+with **Show results** doesn't replay it. Skipped under
+`prefers-reduced-motion`.
+
 ### The result card must be dismissable
 
 It sits on top of the board it is describing, so "Here's everything you missed"

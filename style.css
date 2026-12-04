@@ -826,3 +826,6 @@ a.lbx-who:hover{color:var(--ice)}
 }
 .lbx-fail{padding:48px 16px;text-align:center;color:var(--silver)}
 .lbx-fail p{margin:0 0 14px}
+
+/* Perfect-run confetti (engine.js confetti()): above the result card, never catches a click */
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
