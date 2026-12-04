@@ -12,7 +12,7 @@
      tags:  ['NFL','Football','All-Time'], // from TAXONOMY.tags; league, sport, then kind
      mode:  'timed'|'chill',       // preselected mode
      time:  300,                   // seconds, timed mode
-     cols:  'multi'|'single'|'two'|'four', // board layout ('two'/'four' = fixed columns on desktop)
+     cols:  'multi'|'single'|'two'|'three'|'four', // board layout ('two'/'three'/'four' = fixed columns on desktop)
      hideSub: true,                // hide each item's `sub` until that row is solved
      modes: ['timed','chill'],     // which mode buttons to offer (default: both)
      match: 'full',                // optional: full names only (no last-name shortcut)
@@ -399,48 +399,42 @@ window.QUIZZES = [
 {
   slug: 'top5-by-position',
   created: '2026-11-17T08:00:09-06:00',
-  title: 'NFL Fantasy Leaders',
-  sub: 'Astroworld 2026 scoring leaders',
-  blurb: 'The five highest scorers at QB, RB, WR and TE through Week 11 of the 2026 season, entering Week 12. Yahoo fantasy points are your clue.',
+  title: 'NFL 2026 Yardage Leaders',
+  sub: 'Top 5 in passing, rushing and receiving',
+  blurb: 'The five biggest 2026 totals in passing, rushing and receiving yards, through the Week 13 Thursday game. Season yards are your clue.',
   // Kickers and defenses were cut 2026-11-17 (30 answers became 20), so scores
   // restart under a new key; the slug stays so old links still work.
-  // 2026-11-24: refreshed from Steven's Yahoo Fantasy season-leader screenshots
-  // (totals through Week 11). New scoreKey because the answer set and clues changed.
-  scoreKey: 'top5-by-position-2026-w11',
+  // 2026-12-04: no longer fantasy points. Steven asked for the top 5 in passing,
+  // rushing and receiving yards; StatMuse "most X yards this season", through
+  // KC @ LAR on Thursday 12/3. New scoreKey because the answer set changed.
+  scoreKey: 'top5-by-position-2026-yds-w13',
   category: 'Sports',
-  tags: ['NFL', 'Football', 'Fantasy', 'This Season'],
+  tags: ['NFL', 'Football', 'This Season'],
   mode: 'timed',
-  time: 300,
-  cols: 'two',            // four positions read as a 2x2
+  time: 240,
+  cols: 'three',          // one column per stat
   hideSub: true,          // the NFL team would give the player away
   groups: [
-    { name: 'Quarterbacks', note: 'pts', items: [
-      { a: 'Joe Burrow',          sub: 'CIN', hint: '315.84' },
-      { a: 'Dak Prescott',        sub: 'DAL', hint: '293.28' },
-      { a: 'Brock Purdy',         sub: 'SF',  hint: '275.28' },
-      { a: 'Josh Allen',          sub: 'BUF', hint: '267.06' },
-      { a: 'C.J. Stroud',         sub: 'HOU', hint: '253.38', alias: ['cj stroud','c j stroud'] }
+    { name: 'Passing Yards', note: 'yds', items: [
+      { a: 'Dak Prescott',        sub: 'DAL', hint: '3,340' },
+      { a: 'Joe Burrow',          sub: 'CIN', hint: '3,236' },
+      { a: 'Patrick Mahomes',     sub: 'KC',  hint: '3,198' },
+      { a: 'Jordan Love',         sub: 'GB',  hint: '3,036' },
+      { a: 'Jared Goff',          sub: 'DET', hint: '3,029' }
     ]},
-    { name: 'Running Backs', note: 'pts', items: [
-      { a: 'Jahmyr Gibbs',        sub: 'DET', hint: '281.20', alias: ['sonic'] },
-      { a: 'Christian McCaffrey', sub: 'SF',  hint: '227.20', alias: ['cmc','mccaffery'] },
-      { a: 'Chuba Hubbard',       sub: 'CAR', hint: '206.80' },
-      { a: 'Bijan Robinson',      sub: 'ATL', hint: '197.70' },
-      { a: 'Kenneth Walker III',  sub: 'KC',  hint: '196.40', alias: ['kenneth walker','k9','kenny walker'] }
+    { name: 'Rushing Yards', note: 'yds', items: [
+      { a: 'Jahmyr Gibbs',        sub: 'DET', hint: '1,303', alias: ['sonic'] },
+      { a: 'James Cook III',      sub: 'BUF', hint: '1,177', alias: ['james cook'] },
+      { a: 'Bijan Robinson',      sub: 'ATL', hint: '1,102' },
+      { a: 'Bucky Irving',        sub: 'TB',  hint: '1,037' },
+      { a: 'Chuba Hubbard',       sub: 'CAR', hint: '1,029' }
     ]},
-    { name: 'Wide Receivers', note: 'pts', items: [
-      { a: 'Jaxon Smith-Njigba',  sub: 'SEA', hint: '263.18', alias: ['jsn','smith njigba','njigba'] },
-      { a: 'CeeDee Lamb',         sub: 'DAL', hint: '252.20', alias: ['cd lamb','ceedee'] },
-      { a: "Ja'Marr Chase",       sub: 'CIN', hint: '201.90', alias: ['jamar chase','jamarr'] },
-      { a: 'Amon-Ra St. Brown',   sub: 'DET', hint: '198.10', alias: ['amon ra','st brown','saint brown','sun god'] },
-      { a: 'Tee Higgins',         sub: 'CIN', hint: '183.70' }
-    ]},
-    { name: 'Tight Ends', note: 'pts', items: [
-      { a: 'Trey McBride',        sub: 'ARI', hint: '186.30', alias: ['macbride'] },
-      { a: 'Isaiah Likely',       sub: 'NYG', hint: '161.00' },
-      { a: 'Brock Bowers',        sub: 'LV',  hint: '149.80' },
-      { a: 'George Kittle',       sub: 'SF',  hint: '146.10' },
-      { a: 'Travis Kelce',        sub: 'KC',  hint: '129.70', alias: ['kelce'] }
+    { name: 'Receiving Yards', note: 'yds', items: [
+      { a: 'Jaxon Smith-Njigba',  sub: 'SEA', hint: '1,345', alias: ['jsn','smith njigba','njigba'] },
+      { a: 'CeeDee Lamb',         sub: 'DAL', hint: '1,242', alias: ['cd lamb','ceedee'] },
+      { a: 'Chris Olave',         sub: 'NO',  hint: '995' },
+      { a: 'Christian Watson',    sub: 'GB',  hint: '981' },
+      { a: 'Amon-Ra St. Brown',   sub: 'DET', hint: '938', alias: ['amon ra','st brown','saint brown','sun god'] }
     ]}
   ]
 },
