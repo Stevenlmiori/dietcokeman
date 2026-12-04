@@ -623,6 +623,11 @@ changes (kickers and defenses cut, 30 → 20), give it a new `scoreKey`
 and delete the old Firestore rows (`boards/<old>-<mode>/entries/*`,
 `users/*/bests/<old>-<mode>`) — Steven: "it won't be apples to apples."
 That was done for the 30-answer version (one row, @dietcokeman 23/30).
+Done again 2026-12-04 for the fantasy `-w11` boards when the quiz became
+Yardage Leaders (@dietcokeman 19/20, gibsonm10r1 16/20). Your own rows can be
+deleted from the signed-in preview page; other players' rows need the Firebase
+console (Firestore → Data → doc ⋮ → Delete document), which the browser pane is
+signed in to as the owner.
 
 NFL 2026 Yardage Leaders (was NFL Fantasy Leaders until 2026-12-04; scoreKey now
 `top5-by-position-2026-yds-w13`) is a snapshot through the Week 13 Thursday game and does
