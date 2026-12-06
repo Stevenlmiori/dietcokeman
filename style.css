@@ -832,3 +832,16 @@ a.lbx-who:hover{color:var(--ice)}
 
 /* Perfect-run confetti (engine.js confetti()): above the result card, never catches a click */
 .confetti{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
+
+/* type:'numbers' — one guess box per position, misses as dots */
+.nctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px}
+.nctl .lgo{min-width:72px}
+.ndots{display:flex;gap:5px;margin-left:4px}
+.ndots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--silver-dim)}
+.ndots i.x{background:#FF6476;border-color:#FF6476}
+.nmsg{flex:1 1 100%;font-size:12px;font-weight:700;color:var(--silver)}
+.nmsg:empty{display:none}
+.nmsg.ok{color:var(--good)}
+.nmsg.no{color:#FF8A98}
+.pts.bad{animation:nudge .32s;border-color:#FF6476}
+.grp.closed .nctl{opacity:.55}

@@ -342,6 +342,114 @@ function wireLinesBoard() {
   });
 }
 
+/* ---------- number board ----------
+   `type: 'numbers'` quizzes (Most-Worn Jersey Numbers) answer with a number,
+   and a number board that filled itself as you typed could be beaten by
+   typing 0 to 99 (Steven: "someone cant just guess all numbers and get
+   100%"). So nothing fills while typing. Each section (a position) has its
+   own box; a guess is graded when it is submitted, and every section allows
+   `Q.misses` wrong guesses (default 2). Miss that many and the section locks
+   with its remaining answers shown as misses. A section's `near` map
+   ({'12': '4th'}) answers a just-missed number kindly without charging a miss.
+   This is the one place a wrong guess costs something, and it works only
+   because nothing here is ever answered without submitting. */
+let ng = [];
+const isNumbers = () => !!(Q && Q.type === 'numbers');
+const missLimit = () => Q.misses || 2;
+function ngOf(gi) { return ng[gi] || (ng[gi] = { miss: 0, done: false, tried: new Set() }); }
+function numDoneCount() { return Q.groups.filter((g, gi) => ngOf(gi).done).length; }
+function buildNumbersBoard() {
+  const board = $('board');
+  board.className = 'board' + (Q.cols === 'two' ? ' two' : Q.cols === 'three' ? ' three' : '') + ' nums';
+  board.innerHTML = Q.groups.map((g, gi) => {
+    const rows = g.items.map(it => `<div class="row" id="row-${it._i}">
+        <span class="rk">${esc(String(it._n))}</span>
+        <span class="nm blank" id="nm-${it._i}">#${esc(it.a)}</span>
+        ${it.hint ? `<span class="hintv">${esc(it.hint)}</span>` : ''}
+      </div>`).join('');
+    const dots = Array.from({ length: missLimit() }, () => '<i></i>').join('');
+    return `<section class="grp" id="grp-${gi}"><h4>${esc(g.name)}${g.note ? `<em>${esc(g.note)}</em>` : ''}</h4>${rows}
+      <form class="nctl" data-g="${gi}" autocomplete="off">
+        <input class="pts" id="num-${gi}" data-g="${gi}" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="#"
+               maxlength="2" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
+               aria-label="Guess a number for ${esc(g.name)}" data-form-type="other" data-lpignore="true" data-1p-ignore="true" disabled>
+        <button type="submit" class="lgo" data-g="${gi}" disabled><span class="lgo-lab">Guess</span></button>
+        <span class="ndots" id="dots-${gi}" title="${missLimit()} misses allowed">${dots}</span>
+        <span class="nmsg" id="nmsg-${gi}"></span>
+      </form></section>`;
+  }).join('');
+}
+function setNumLocked(locked) {
+  Q.groups.forEach((g, gi) => {
+    const off = locked || ngOf(gi).done;
+    const inp = $('num-' + gi), btn = document.querySelector('#grp-' + gi + ' .lgo');
+    if (inp) inp.disabled = off;
+    if (btn) btn.disabled = off;
+  });
+}
+function closeGroup(gi) {
+  const s = ngOf(gi);
+  s.done = true;
+  Q.groups[gi].items.forEach(it => {
+    if (filled.has(it._i)) return;
+    const row = $('row-' + it._i), nm = $('nm-' + it._i);
+    if (row) row.classList.add('miss');
+    if (nm) nm.classList.remove('blank');
+  });
+  $('grp-' + gi).classList.add('closed');
+  setNumLocked(!running);
+}
+function guessNumber(gi, raw) {
+  if (!running) return;
+  const g = Q.groups[gi], s = ngOf(gi), box = $('num-' + gi), msg = $('nmsg-' + gi);
+  if (s.done) return;
+  const v = String(raw == null ? box.value : raw).trim().replace(/^#/, '');
+  if (!/^\d{1,2}$/.test(v)) { msg.textContent = 'Type a number, 0 to 99'; return; }
+  const n = String(parseInt(v, 10));
+  box.value = '';
+  if (s.tried.has(n)) { msg.textContent = '#' + n + ' already guessed'; return; }
+  s.tried.add(n);
+  const hit = g.items.find(it => it.a === n);
+  if (hit) {
+    reveal(hit);
+    msg.textContent = 'Yes, #' + n;
+    msg.className = 'nmsg ok';
+    if (g.items.every(it => filled.has(it._i))) closeGroup(gi);
+  } else if (g.near && g.near[n]) {
+    msg.textContent = 'So close: #' + n + ' is ' + g.near[n] + '. No miss for that one.';
+    msg.className = 'nmsg';
+  } else {
+    s.miss++;
+    const dots = $('dots-' + gi).children;
+    for (let k = 0; k < s.miss && k < dots.length; k++) dots[k].className = 'x';
+    msg.textContent = s.miss >= missLimit() ? 'Out of misses' : 'No, not #' + n;
+    msg.className = 'nmsg no';
+    box.classList.remove('bad'); void box.offsetWidth; box.classList.add('bad');
+    if (s.miss >= missLimit()) closeGroup(gi);
+  }
+  updateStats();
+  if (numDoneCount() === Q.groups.length) { setTimeout(() => end(filled.size === total ? 'swept' : 'numbers'), 600); return; }
+  if (s.done) {
+    const next = Q.groups.findIndex((x, k) => k > gi && !ngOf(k).done);
+    const nx = next >= 0 ? next : Q.groups.findIndex((x, k) => !ngOf(k).done);
+    if (nx >= 0) $('num-' + nx).focus({ preventScroll: false });
+  } else box.focus({ preventScroll: true });
+}
+function wireNumbersBoard() {
+  const board = $('board');
+  board.addEventListener('submit', (e) => {
+    const f = e.target.closest('.nctl');
+    if (!f) return;
+    e.preventDefault();
+    guessNumber(+f.dataset.g);
+  });
+  // digits only in the box
+  board.addEventListener('input', (e) => {
+    if (!e.target.matches('.nctl .pts')) return;
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2);
+  });
+}
+
 // `scoreKey` lets a quiz keep one permanent slug (the Line Game's link never
 // changes) while each week's best score is stored separately.
 function bestKey() { return 'dcm-best-' + (Q.scoreKey || Q.slug) + '-' + mode; }
@@ -373,6 +481,7 @@ function fmt(sec) {
 /* ---------- board ---------- */
 function buildBoard() {
   if (isLines()) { buildLinesBoard(); return; }
+  if (isNumbers()) { buildNumbersBoard(); return; }
   const board = $('board');
   board.className = 'board' + (Q.cols === 'single' ? ' single' : Q.cols === 'two' ? ' two' : Q.cols === 'three' ? ' three' : Q.cols === 'four' ? ' four' : '') + (Q.hideSub ? ' hidesub' : '');
   board.innerHTML = Q.groups.map((g, gi) => {
@@ -531,6 +640,10 @@ function updateStats() {
   $('sc').textContent = filled.size;
   $('scTot').textContent = '/' + total;
   $('scLbl').textContent = isLines() ? 'Hits' : 'Found';
+  if (isNumbers()) {
+    const d = numDoneCount();
+    $('lstat').textContent = d === 0 ? 'Guess in any position. ' + missLimit() + ' misses each.' : d + ' of ' + Q.groups.length + ' positions done';
+  }
   if (isLines()) {
     const n = doneCount();
     // Lead with the verb until they’ve locked one in — that’s the habit we need.
@@ -570,7 +683,7 @@ function syncClock() {
 
 function start() {
   filled = new Set(); wrong = 0; left = Q.time; spent = 0; running = true; startedAt = Date.now(); carry = null;
-  picks = {}; graded = false;
+  picks = {}; graded = false; ng = [];
   $('pre').hidden = true;
   $('live').hidden = false;
   $('giveup').hidden = false;
@@ -584,7 +697,11 @@ function start() {
   box.value = '';
   box.disabled = false;
   // a tick of delay keeps iOS from fighting the keyboard
-  if (isLines()) {
+  if (isNumbers()) {
+    gu.textContent = 'Give up & reveal';
+    setNumLocked(false);
+    setTimeout(() => $('num-0').focus({ preventScroll: true }), 60);
+  } else if (isLines()) {
     gu.textContent = 'Stop & finish';
     toast('Pick a favorite, type the points, then Lock in (or press Enter)', 'hint');
     setTimeout(() => $('pts-0').focus({ preventScroll: true }), 60);
@@ -600,7 +717,7 @@ function reset() {
   running = false;
   clearInterval(timer);
   filled = new Set(); wrong = 0; left = Q.time; spent = 0; carry = null;
-  picks = {}; graded = false;
+  picks = {}; graded = false; ng = [];
   $('pre').hidden = false;
   $('live').hidden = true;
   const gu = $('giveup');
@@ -639,6 +756,7 @@ function end(reason) {
     $('giveup').hidden = false;
     updateStats();
   }
+  if (isNumbers()) { Q.groups.forEach((g, gi) => { if (!ngOf(gi).done) closeGroup(gi); }); setNumLocked(true); $('live').hidden = true; $('giveup').hidden = false; }
   items.forEach(it => {
     if (!isLines() && !filled.has(it._i)) {
       const row = $('row-' + it._i), nm = $('nm-' + it._i);
@@ -655,6 +773,7 @@ function end(reason) {
   if (isNewHigh || isBetterTime) setBest(score, elapsed);
 
   const heads = {
+    numbers: ['Numbers in.', 'Here’s how your guesses landed.'],
     locked: score === total ? ['Sharp.', 'Every line within a point. Vegas should hire you.']
                             : ['Lines locked.', 'Here’s how close you were.'],
     swept: ['Perfect run.', 'You cleared the whole board. Ice cold.'],
@@ -680,6 +799,10 @@ function end(reason) {
     // yet, so it shows hit or miss per game and never a pick or a real line.
     const grid = items.map(it => filled.has(it._i) ? '🟩' : '🟥').join('');
     window._share = `${Q.title}\n${score}/${total} within a point\n${grid}\n\nYour turn: ${link}`;
+  } else if (isNumbers()) {
+    // Spoiler-free too: one square per number, by position, never the numbers.
+    const grid = Q.groups.map(g => (g.short || g.name) + ' ' + g.items.map(it => filled.has(it._i) ? '🟩' : '🟥').join('')).join('\n');
+    window._share = `DietCokeMan Challenge: ${Q.title}\n${score}/${total}\n${grid}\n\nYour turn: ${link}`;
   } else {
     window._share = `DietCokeMan Challenge: ${Q.title}\n${score}/${total} (${Math.round((score / total) * 100)}%)` +
       ` in ${fmt(elapsed)}\n${link}`;
@@ -750,6 +873,13 @@ function boot() {
       'Stop & finish still locks in any games you already filled · within one point counts · ' +
       'type 0 for a pick’em · no minus sign needed · lines are a snapshot and will move before kickoff';
     wireLinesBoard();
+  }
+  if (isNumbers()) {
+    $('guess').hidden = true;
+    $('lstat').hidden = false;
+    $('fine').textContent = 'Each position has its own box · type a number and press Enter or Guess · ' +
+      missLimit() + ' misses per position, then it locks · a near miss (4th place) is free';
+    wireNumbersBoard();
   }
 
   const allowed = Q.modes || ['timed', 'chill'];
@@ -845,7 +975,7 @@ function boot() {
     }
   });
   // tapping the board refocuses the box so phone keyboards stay handy
-  $('board').addEventListener('click', () => { if (running && !isLines()) $('guess').focus({ preventScroll: true }); });
+  $('board').addEventListener('click', () => { if (running && !isLines() && !isNumbers()) $('guess').focus({ preventScroll: true }); });
 }
 
 /* Result modal: trap focus while open, restore it on close. */
@@ -955,7 +1085,7 @@ window._dcm = {
   submit(s) { const b = $('guess'); b.value = s; onSubmit(); return { filled: filled.size, wrong }; },
   setMode(m) { mode = m; },
   pick(i, fav, pts) { picks[i] = { fav, pts, done: false }; },
-  submitGame,
+  submitGame, guessNumber,
   items: () => items
 };
 })();

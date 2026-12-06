@@ -6354,6 +6354,82 @@ window.QUIZZES = [
   ]
 },
 {
+  slug: 'most-worn-jersey-numbers',
+  created: '2026-12-05T10:00:00-06:00',
+  title: 'Most-Worn Jersey Numbers',
+  sub: 'The top 3 numbers at every position',
+  blurb: 'The three numbers worn most at each position, NFL and college blended. Each position gets its own box and 2 misses, so guess carefully.',
+  // Steven's idea, 2026-12-05: "most numbers worn for each position (average
+  // between college and NFL)". ESPN roster APIs pulled 2026-12-05: all 32 NFL
+  // teams (2,435 players) and every FBS team (29,284). Each number's share of
+  // its position is taken on each side and the two shares are averaged, so
+  // college's bigger rosters don't drown out the NFL. Positions: RB includes
+  // FB; OL = OT/G/C/OL; DL = DE/DT/DL/NT/EDGE; DB = CB/S/DB (college rosters
+  // mostly just say DB). The hint is the blended share. `near` is the 4th
+  // number, answered kindly without costing a miss (several 3rd/4th gaps are
+  // under 0.1 points). type:'numbers' = per-position boxes, 2 misses each.
+  type: 'numbers',
+  misses: 2,
+  category: 'Sports',
+  tags: ['NFL', 'NCAA', 'Football'],
+  icon: '👕',
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'Quarterbacks', short: 'QB', note: 'share', near: { '12': '4th' }, items: [
+      { a: '10', hint: '9.5%' },
+      { a: '16', hint: '9.5%' },
+      { a: '15', hint: '8.1%' }
+    ]},
+    { name: 'Running Backs', short: 'RB', note: 'share', near: { '23': '4th' }, items: [
+      { a: '26', hint: '6.6%' },
+      { a: '30', hint: '5.3%' },
+      { a: '20', hint: '5.2%' }
+    ]},
+    { name: 'Wide Receivers', short: 'WR', note: 'share', near: { '82': '4th' }, items: [
+      { a: '13', hint: '4.5%' },
+      { a: '17', hint: '4.3%' },
+      { a: '81', hint: '4.3%' }
+    ]},
+    { name: 'Tight Ends', short: 'TE', note: 'share', near: { '84': '4th' }, items: [
+      { a: '87', hint: '9.5%' },
+      { a: '85', hint: '8.9%' },
+      { a: '88', hint: '8.7%' }
+    ]},
+    { name: 'Offensive Line', short: 'OL', note: 'share', near: { '76': '4th' }, items: [
+      { a: '71', hint: '5.2%' },
+      { a: '77', hint: '5.2%' },
+      { a: '74', hint: '4.9%' }
+    ]},
+    { name: 'Defensive Line', short: 'DL', note: 'share', near: { '99': '4th' }, items: [
+      { a: '94', hint: '6.5%' },
+      { a: '97', hint: '6.3%' },
+      { a: '95', hint: '6.1%' }
+    ]},
+    { name: 'Linebackers', short: 'LB', note: 'share', near: { '53': '4th' }, items: [
+      { a: '44', hint: '3.6%' },
+      { a: '45', hint: '3.5%' },
+      { a: '50', hint: '3.4%' }
+    ]},
+    { name: 'Defensive Backs', short: 'DB', note: 'share', near: { '22': '4th' }, items: [
+      { a: '29', hint: '4.6%' },
+      { a: '21', hint: '4.1%' },
+      { a: '27', hint: '3.8%' }
+    ]},
+    { name: 'Kickers', short: 'K', note: 'share', near: { '16': '4th' }, items: [
+      { a: '39', hint: '6.4%' },
+      { a: '19', hint: '6.2%' },
+      { a: '38', hint: '6.0%' }
+    ]},
+    { name: 'Punters', short: 'P', note: 'share', near: { '39': '4th' }, items: [
+      { a: '19', hint: '7.7%' },
+      { a: '16', hint: '4.8%' },
+      { a: '14', hint: '4.3%' }
+    ]}
+  ]
+},
+{
   // Steven's idea: school is the clue, nickname is the answer. Forty big programs, each with a nickname no other school on the board shares (one Tigers, one Bulldogs, one Wildcats).
   slug: 'college-team-names',
   title: 'College Team Names',

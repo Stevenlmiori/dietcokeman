@@ -105,6 +105,17 @@ anywhere and it ends nothing. If you ever want pressure back, it has to be
 something the game can observe without asking the player to commit — a shot
 clock that resets on every find is the obvious candidate.
 
+**The one exception is `type: 'numbers'`** (Most-Worn Jersey Numbers), and it
+works only because nothing there fills while typing. Numbers as answers could be
+beaten by typing 0 to 99 (Steven: "come up with a way so that someone can't just
+guess all numbers and get 100%… maybe 2 guesses each position"). Each group gets
+its own box and Guess button; a guess is graded only when submitted, and each
+group allows `misses` wrong guesses (default 2) before it locks and shows its
+remaining answers as misses. A group's `near` map (`{'12': '4th'}`) answers a
+just-missed number kindly and costs nothing. Copy my result is spoiler-free (one
+square per number, by the group's `short` label). The run ends when every group
+is done, on the clock, or with Give up.
+
 **Use `modes` to drop a mode that makes no sense for a quiz.**
 
 ### Source your data, don't recall it
@@ -613,6 +624,7 @@ number (0 = pick'em).
 | `the-beatles` | The Beatles — 4 members + Best and Sutcliffe, then all 20 Billboard Hot 100 No. 1s with year (Come Together / Something is one row) | 26 | Timed 6:00 · No pressure |
 | `super-bowl-halftime` | Super Bowl Halftime Headliners — U2 (2002) through Bad Bunny (LX, 2026); Shakira and J.Lo both rows for 2020; guests get `nope` replies | 26 | Timed 5:00 · No pressure |
 | `astros-career-leaders` | Astros All-Time Leaders — Baseball-Reference HOU leaders (updated 2026-11-29, through 2026): top 5 in H, HR, RBI, SB, W, K, SV. Altuve 2,519 hits is active and moves | 35 | Timed 7:00 · No pressure |
+| `most-worn-jersey-numbers` | Most-Worn Jersey Numbers — Steven's idea: top 3 numbers at 10 positions, NFL and college blended. ESPN roster APIs 2026-12-05 (32 NFL teams, 2,435 players; all FBS, 29,284); each number's share of its position on each side, averaged. RB+FB, OL, DL (DE/DT/NT/EDGE), DB (CB/S/DB). `type: 'numbers'`, 2 misses per position, 4th place is a free near miss | 30 | Timed 5:00 · No pressure |
 | `college-team-names` | College Team Names — Steven's idea: school is the clue, nickname the answer; 40 programs by conference, each nickname unique on the board (one Tigers = LSU, one Bulldogs = Georgia, one Wildcats = Kentucky); mascot/cheer `nope`s | 40 | Timed 8:00 · No pressure |
 | `line-game` | NFL Line Game: Week 13 (replaced weekly) | 14 games | No pressure · Timed 5:00 |
 

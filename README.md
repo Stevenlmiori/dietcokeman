@@ -17,6 +17,7 @@ and the score already set. Pick a mode in the bar at the top and press play.
 | DietCokeMan's Favorite Movies | 64 | Timed 10:00 · No pressure |
 | Disney Princesses | 15 | No pressure · Timed 3:00 |
 | Minecraft Mobs | 88 | No pressure · Timed 10:00 |
+| Most-Worn Jersey Numbers | 30 | Timed 5:00 · No pressure |
 | NFL 2026 Yardage Leaders | 15 | Timed 4:00 · No pressure |
 | NFL All-Time Top 20 | 60 | Timed 15:00 · No pressure |
 | NBA Top 25 by Category | 200 | Timed 15:00 · No pressure |
