@@ -18,6 +18,13 @@ and the score already set. Pick a mode in the bar at the top and press play.
 | Disney Princesses | 15 | No pressure · Timed 3:00 |
 | Minecraft Mobs | 88 | No pressure · Timed 10:00 |
 | Most-Worn Jersey Numbers | 30 | Timed 5:00 · No pressure |
+| US Wars in Order | 12 | Timed 4:00 · No pressure |
+| Famous Inventions | 26 | Timed 6:00 · No pressure |
+| Who Said It? | 27 | Timed 7:00 · No pressure |
+| Famous Firsts | 24 | Timed 6:00 · No pressure |
+| Wonders of the Ancient World | 7 | Timed 2:30 · No pressure |
+| Founding Fathers | 12 | Timed 4:00 · No pressure |
+| Faces on US Money | 12 | Timed 1:30 · No pressure |
 | NFL 2026 Yardage Leaders | 15 | Timed 4:00 · No pressure |
 | NFL All-Time Top 20 | 60 | Timed 15:00 · No pressure |
 | NBA Top 25 by Category | 200 | Timed 15:00 · No pressure |

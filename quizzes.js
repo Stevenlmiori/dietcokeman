@@ -44,7 +44,7 @@ window.TAXONOMY = {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf', 'Soccer'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy', 'US History', 'World History'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -2040,6 +2040,333 @@ window.QUIZZES = [
   ]
 },
 
+{
+  slug: 'us-wars-in-order',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'US Wars in Order',
+  sub: 'The Revolution through Afghanistan',
+  blurb: 'Name the twelve major wars the United States has fought, in order. The years are your clue.',
+  // Steven's pick, 2026-12-05. Years and names from Wikipedia's articles on each
+  // war (US involvement years for the World Wars). Vietnam uses the war's own
+  // 1955–1975 span. Common short names are aliases; the Cold War and the War on
+  // Terror get `nope` replies since neither is one war.
+  category: 'History',
+  tags: ['US History', 'All-Time'],
+  icon: '⚔️',
+  match: 'full',
+  mode: 'timed',
+  time: 240,
+  cols: 'two',
+  groups: [
+    { name: 'Building the nation', note: 'years', items: [
+      { a: 'Revolutionary War', hint: '1775–1783', alias: ['american revolution', 'the revolution', 'revolution', 'american revolutionary war', 'war of independence', 'revolutionary'] },
+      { a: 'War of 1812', hint: '1812–1815', alias: ['1812'] },
+      { a: 'Mexican-American War', hint: '1846–1848', alias: ['mexican war', 'mexican american', 'war with mexico'] },
+      { a: 'Civil War', hint: '1861–1865', alias: ['american civil war', 'war between the states'] },
+      { a: 'Spanish-American War', hint: '1898', alias: ['spanish american', 'spanish war'] },
+      { a: 'World War I', hint: '1917–1918', alias: ['world war 1', 'world war one', 'ww1', 'wwi', 'first world war', 'great war', 'the great war'] }
+    ]},
+    { name: 'The modern era', note: 'years', items: [
+      { a: 'World War II', hint: '1941–1945', alias: ['world war 2', 'world war two', 'ww2', 'wwii', 'second world war'] },
+      { a: 'Korean War', hint: '1950–1953', alias: ['korea'] },
+      { a: 'Vietnam War', hint: '1955–1975', alias: ['vietnam', 'viet nam'] },
+      { a: 'Gulf War', hint: '1990–1991', alias: ['persian gulf war', 'desert storm', 'operation desert storm', 'first gulf war', 'gulf'] },
+      { a: 'War in Afghanistan', hint: '2001–2021', alias: ['afghanistan', 'afghanistan war', 'afghan war', 'operation enduring freedom'] },
+      { a: 'Iraq War', hint: '2003–2011', alias: ['iraq', 'operation iraqi freedom', 'second gulf war', 'war in iraq'] }
+    ]}
+  ],
+  nope: {
+    coldwar: 'Cold, never a shooting war between the two. Not on the board.',
+    waronterror: 'Too big to be one war. Try the wars inside it.',
+    frenchandindianwar: 'Before there was a United States. Not on the board.',
+    warof1776: 'Close. Try the name it goes by.'
+  }
+},
+{
+  slug: 'famous-inventions',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Famous Inventions',
+  sub: 'Who invented it?',
+  blurb: 'The invention and the year are your clue. Name the inventor.',
+  // Steven's pick, 2026-12-05. The textbook answer for each (Edison for the
+  // practical light bulb, Bell for the telephone, the Wrights for the
+  // airplane), with the year it is usually credited. Clues never use the
+  // inventor's name ("riveted blue jeans", not "Levi's").
+  category: 'History',
+  tags: ['World History', 'All-Time'],
+  icon: '💡',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Before 1850', note: 'invention', items: [
+      { a: 'Johannes Gutenberg', hint: 'Printing press · c. 1440' },
+      { a: 'Benjamin Franklin', hint: 'Lightning rod · 1752', alias: ['ben franklin'] },
+      { a: 'James Watt', hint: 'Improved steam engine · 1769' },
+      { a: 'Eli Whitney', hint: 'Cotton gin · 1793' },
+      { a: 'Robert Fulton', hint: 'Commercial steamboat · 1807' },
+      { a: 'Cyrus McCormick', hint: 'Mechanical reaper · 1831', alias: ['mccormack'] },
+      { a: 'Samuel Colt', hint: 'Mass-produced revolver · 1836' },
+      { a: 'Samuel Morse', hint: 'Electric telegraph and its code · 1837' },
+      { a: 'Charles Goodyear', hint: 'Vulcanized rubber · 1844' }
+    ]},
+    { name: '1850 to 1900', note: 'invention', items: [
+      { a: 'Elisha Otis', hint: 'Elevator safety brake · 1852' },
+      { a: 'Louis Pasteur', hint: 'Heating milk to kill germs · 1864' },
+      { a: 'Alfred Nobel', hint: 'Dynamite · 1867' },
+      { a: 'Levi Strauss', hint: 'Riveted blue jeans · 1873' },
+      { a: 'Alexander Graham Bell', hint: 'Telephone · 1876', alias: ['graham bell'] },
+      { a: 'Thomas Edison', hint: 'Practical light bulb · 1879' },
+      { a: 'Karl Benz', hint: 'Gas-powered automobile · 1886' },
+      { a: 'George Eastman', hint: 'Kodak roll-film camera · 1888' },
+      { a: 'Nikola Tesla', hint: 'AC induction motor · 1888' },
+      { a: 'Guglielmo Marconi', hint: 'Radio · 1895' }
+    ]},
+    { name: 'The 1900s', note: 'invention', items: [
+      { a: 'Willis Carrier', hint: 'Air conditioning · 1902' },
+      { a: 'Wright Brothers', hint: 'Powered airplane · 1903', alias: ['wright', 'wrights', 'orville wright', 'wilbur wright', 'orville and wilbur', 'wilbur and orville', 'the wright brothers'] },
+      { a: 'Henry Ford', hint: 'Moving assembly line · 1913' },
+      { a: 'Philo Farnsworth', hint: 'Electronic television · 1927' },
+      { a: 'Alexander Fleming', hint: 'Penicillin · 1928' },
+      { a: 'Jonas Salk', hint: 'Polio vaccine · 1955' },
+      { a: 'Tim Berners-Lee', hint: 'World Wide Web · 1989', alias: ['berners lee', 'bernerslee'] }
+    ]}
+  ]
+},
+{
+  slug: 'who-said-it',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Who Said It?',
+  sub: 'Famous lines from history',
+  blurb: 'A famous line is your clue. Name the person who said it.',
+  // Steven's pick, 2026-12-05. Only lines with a well-documented source;
+  // the two famous attributions (Marie Antoinette, Archimedes) say so in the
+  // clue. Misattributed favorites (Gandhi's "be the change") left out on purpose.
+  category: 'History',
+  tags: ['World History', 'All-Time'],
+  icon: '💬',
+  mode: 'timed',
+  time: 420,
+  cols: 'single',
+  groups: [
+    { name: 'Ancient and early', note: 'the line', items: [
+      { a: 'Socrates', hint: '“The unexamined life is not worth living.”' },
+      { a: 'Archimedes', hint: '“Eureka!” (as the story goes)' },
+      { a: 'Julius Caesar', hint: '“I came, I saw, I conquered.”', alias: ['caesar'] },
+      { a: 'René Descartes', hint: '“I think, therefore I am.”' },
+      { a: 'Isaac Newton', hint: '“If I have seen further, it is by standing on the shoulders of giants.”' }
+    ]},
+    { name: 'The 1700s and 1800s', note: 'the line', items: [
+      { a: 'Patrick Henry', hint: '“Give me liberty, or give me death!”' },
+      { a: 'Nathan Hale', hint: '“I only regret that I have but one life to lose for my country.”' },
+      { a: 'John Paul Jones', hint: '“I have not yet begun to fight!”', alias: ['jp jones'] },
+      { a: 'Thomas Jefferson', hint: '“We hold these truths to be self-evident, that all men are created equal.”' },
+      { a: 'Benjamin Franklin', hint: '“In this world nothing can be said to be certain, except death and taxes.”', alias: ['ben franklin'] },
+      { a: 'Marie Antoinette', hint: '“Let them eat cake.” (so the story goes)' },
+      { a: 'Abraham Lincoln', hint: '“Four score and seven years ago…”', alias: ['abe lincoln', 'honest abe'] },
+      { a: 'Sojourner Truth', hint: '“Ain’t I a woman?”' },
+      { a: 'Alexander Graham Bell', hint: '“Mr. Watson, come here. I want to see you.”', alias: ['graham bell'] }
+    ]},
+    { name: 'The 1900s', note: 'the line', items: [
+      { a: 'Theodore Roosevelt', hint: '“Speak softly and carry a big stick.”', alias: ['teddy roosevelt', 'teddy', 'tr'] },
+      { a: 'Franklin D. Roosevelt', hint: '“The only thing we have to fear is fear itself.”', alias: ['fdr', 'franklin roosevelt'] },
+      { a: 'Winston Churchill', hint: '“We shall fight on the beaches.”' },
+      { a: 'Douglas MacArthur', hint: '“I shall return.”', alias: ['mcarthur'] },
+      { a: 'Harry Truman', hint: '“The buck stops here.”', alias: ['harry s truman'] },
+      { a: 'John F. Kennedy', hint: '“Ask not what your country can do for you.”', alias: ['jfk', 'john kennedy'] },
+      { a: 'Martin Luther King Jr.', hint: '“I have a dream.”', alias: ['mlk', 'martin luther king', 'dr king', 'king'] },
+      { a: 'Neil Armstrong', hint: '“That’s one small step for man, one giant leap for mankind.”' },
+      { a: 'Muhammad Ali', hint: '“Float like a butterfly, sting like a bee.”', alias: ['cassius clay', 'ali'] },
+      { a: 'Richard Nixon', hint: '“I am not a crook.”' },
+      { a: 'Ronald Reagan', hint: '“Mr. Gorbachev, tear down this wall!”' },
+      { a: 'George H. W. Bush', hint: '“Read my lips: no new taxes.”', alias: ['george hw bush', 'bush sr', 'bush 41', 'george bush'] }
+    ]},
+    { name: 'This century', note: 'the line', items: [
+      { a: 'Barack Obama', hint: '“Yes we can.”' }
+    ]}
+  ],
+  nope: {
+    gandhi: 'Famous for lots of lines, but not this one.',
+    shakespeare: 'A great guess for a play. These are real people, really talking.'
+  }
+},
+{
+  slug: 'famous-firsts',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Famous Firsts',
+  sub: 'Who did it first?',
+  blurb: 'The first and the year are your clue. Name who did it.',
+  // Steven's pick, 2026-12-05. Textbook firsts, with the years from each
+  // person's Wikipedia article. Hillary and Tenzing summited Everest together,
+  // so each has a row. Magellan led the first voyage around the world but died
+  // on the way; the clue says "led".
+  category: 'History',
+  tags: ['World History', 'All-Time'],
+  icon: '🥇',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Sky and space', note: 'first', items: [
+      { a: 'Wright Brothers', hint: 'Powered airplane flight · 1903', alias: ['wright', 'wrights', 'orville wright', 'wilbur wright', 'orville and wilbur', 'the wright brothers'] },
+      { a: 'Charles Lindbergh', hint: 'Solo nonstop flight across the Atlantic · 1927' },
+      { a: 'Amelia Earhart', hint: 'Woman to fly solo across the Atlantic · 1932', alias: ['earheart'] },
+      { a: 'Yuri Gagarin', hint: 'Person in space · 1961' },
+      { a: 'Alan Shepard', hint: 'American in space · 1961' },
+      { a: 'John Glenn', hint: 'American to orbit Earth · 1962' },
+      { a: 'Neil Armstrong', hint: 'Person to walk on the Moon · 1969' },
+      { a: 'Sally Ride', hint: 'American woman in space · 1983' }
+    ]},
+    { name: 'Explorers and athletes', note: 'first', items: [
+      { a: 'Leif Erikson', hint: 'European known to reach North America · c. 1000', alias: ['leif ericson', 'leif eriksson', 'erikson', 'ericson', 'eriksson'] },
+      { a: 'Ferdinand Magellan', hint: 'Led a voyage around the world · 1519' },
+      { a: 'Roald Amundsen', hint: 'To reach the South Pole · 1911' },
+      { a: 'Jackie Robinson', hint: 'Black player in modern MLB · 1947' },
+      { a: 'Edmund Hillary', hint: 'Atop Mount Everest, the New Zealander · 1953' },
+      { a: 'Tenzing Norgay', hint: 'Atop Mount Everest, the Sherpa · 1953', alias: ['tenzing'] },
+      { a: 'Roger Bannister', hint: 'Mile under four minutes · 1954' }
+    ]},
+    { name: 'Politics and power', note: 'first', items: [
+      { a: 'George Washington', hint: 'US president · 1789' },
+      { a: 'John Adams', hint: 'President to live in the White House · 1800' },
+      { a: 'Marie Curie', hint: 'Woman to win a Nobel Prize · 1903' },
+      { a: 'John F. Kennedy', hint: 'Catholic US president · 1961', alias: ['jfk', 'john kennedy'] },
+      { a: 'Thurgood Marshall', hint: 'Black Supreme Court justice · 1967' },
+      { a: 'Richard Nixon', hint: 'President to resign · 1974' },
+      { a: "Sandra Day O'Connor", hint: 'Woman on the Supreme Court · 1981', alias: ['oconnor', 'sandra oconnor'] },
+      { a: 'Barack Obama', hint: 'Black US president · 2009' },
+      { a: 'Kamala Harris', hint: 'Woman vice president · 2021' }
+    ]}
+  ],
+  nope: {
+    columbus: 'Famous, but the Vikings got there about 500 years earlier.',
+    buzzaldrin: 'Second, by about 19 minutes.',
+    aldrin: 'Second, by about 19 minutes.'
+  }
+},
+{
+  slug: 'ancient-wonders',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Wonders of the Ancient World',
+  sub: 'All seven',
+  blurb: 'Name all Seven Wonders of the Ancient World. Only one is still standing.',
+  // Steven's pick, 2026-12-05. The classic list (Wikipedia "Seven Wonders of
+  // the Ancient World"), with where each stood and when it was built. The
+  // 2007 "New Seven Wonders" and other famous sites get `nope` replies.
+  category: 'History',
+  tags: ['World History', 'World'],
+  icon: '🏛️',
+  match: 'full',
+  mode: 'timed',
+  time: 150,
+  cols: 'single',
+  groups: [
+    { name: 'The Seven Wonders', note: 'where · built', items: [
+      { a: 'Great Pyramid of Giza', hint: 'Egypt · c. 2560 BC, still standing', alias: ['great pyramid', 'pyramid of giza', 'pyramids of giza', 'pyramids', 'pyramid', 'the pyramids', 'giza', 'giza pyramid', 'pyramid of khufu'] },
+      { a: 'Hanging Gardens of Babylon', hint: 'Mesopotamia · c. 600 BC', alias: ['hanging gardens', 'gardens of babylon', 'babylon gardens', 'babylon'] },
+      { a: 'Temple of Artemis', hint: 'Ephesus, Turkey · c. 550 BC', alias: ['temple of artemis at ephesus', 'artemis', 'temple of diana'] },
+      { a: 'Statue of Zeus', hint: 'Olympia, Greece · c. 435 BC', alias: ['statue of zeus at olympia', 'zeus', 'zeus statue'] },
+      { a: 'Mausoleum at Halicarnassus', hint: 'Bodrum, Turkey · c. 350 BC', alias: ['mausoleum', 'mausoleum of halicarnassus', 'halicarnassus', 'tomb of mausolus', 'mausoleum of mausolus'] },
+      { a: 'Colossus of Rhodes', hint: 'Rhodes, Greece · c. 280 BC', alias: ['colossus', 'rhodes'] },
+      { a: 'Lighthouse of Alexandria', hint: 'Egypt · c. 280 BC', alias: ['lighthouse', 'pharos', 'pharos of alexandria', 'alexandria', 'alexandria lighthouse'] }
+    ]}
+  ],
+  nope: {
+    greatwall: 'One of the New Seven Wonders (2007), not the ancient list.',
+    greatwallofchina: 'One of the New Seven Wonders (2007), not the ancient list.',
+    colosseum: 'One of the New Seven Wonders (2007), not the ancient list.',
+    coliseum: 'One of the New Seven Wonders (2007), not the ancient list.',
+    machupicchu: 'One of the New Seven Wonders (2007), not the ancient list.',
+    tajmahal: 'One of the New Seven Wonders (2007), not the ancient list.',
+    petra: 'One of the New Seven Wonders (2007), not the ancient list.',
+    chichenitza: 'One of the New Seven Wonders (2007), not the ancient list.',
+    christtheredeemer: 'One of the New Seven Wonders (2007), not the ancient list.',
+    stonehenge: 'Ancient and wonderful, but not on the list.',
+    sphinx: 'Right neighborhood, wrong wonder.',
+    greatsphinx: 'Right neighborhood, wrong wonder.',
+    parthenon: 'Ancient and wonderful, but not on the list.',
+    acropolis: 'Ancient and wonderful, but not on the list.'
+  }
+},
+{
+  slug: 'founding-fathers',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Founding Fathers',
+  sub: 'The men who made America',
+  blurb: 'Name the Founding Fathers from what they did. The big seven come first.',
+  // Steven's pick, 2026-12-05. "The big seven" is historian Richard B. Morris's
+  // list (Wikipedia "Founding Fathers of the United States"); the second group
+  // are five more every textbook names. "Adams" fills both Adamses, like any
+  // shared surname on the site.
+  category: 'History',
+  tags: ['US History', 'Presidents'],
+  icon: '📜',
+  mode: 'timed',
+  time: 240,
+  cols: 'single',
+  groups: [
+    { name: 'The big seven', note: 'known for', items: [
+      { a: 'George Washington', hint: 'Led the Continental Army, then the country' },
+      { a: 'John Adams', hint: 'Second president; pushed hard for independence' },
+      { a: 'Thomas Jefferson', hint: 'Wrote the Declaration of Independence' },
+      { a: 'Benjamin Franklin', hint: 'Oldest signer; won France to our side', alias: ['ben franklin'] },
+      { a: 'Alexander Hamilton', hint: 'First Treasury secretary; now a Broadway hit' },
+      { a: 'James Madison', hint: 'Father of the Constitution' },
+      { a: 'John Jay', hint: 'First Chief Justice of the Supreme Court' }
+    ]},
+    { name: 'Five more', note: 'known for', items: [
+      { a: 'John Hancock', hint: 'The biggest signature on the Declaration' },
+      { a: 'Samuel Adams', hint: 'Boston rabble-rouser; now on a beer label', alias: ['sam adams'] },
+      { a: 'Thomas Paine', hint: 'Wrote the pamphlet Common Sense', alias: ['tom paine'] },
+      { a: 'Patrick Henry', hint: 'Liberty or death' },
+      { a: 'Gouverneur Morris', hint: 'Wrote the Constitution’s Preamble', alias: ['governor morris'] }
+    ]}
+  ],
+  nope: {
+    paulrevere: 'Famous ride, but not usually counted as a Founding Father.',
+    revere: 'Famous ride, but not usually counted as a Founding Father.'
+  }
+},
+{
+  slug: 'faces-on-money',
+  created: '2026-12-05T11:00:00-06:00',
+  title: 'Faces on US Money',
+  sub: 'Who is on it?',
+  blurb: 'Name the face on every everyday US coin and bill. Careful: two of them were never president.',
+  // Steven's pick ("US Presidents on Money"), 2026-12-05. US Mint and
+  // BEP current designs. Hamilton ($10) and Franklin ($100) are the two
+  // non-presidents. One name fills every row it is on (Lincoln: penny and $5).
+  category: 'History',
+  tags: ['US History', 'Presidents'],
+  icon: '💵',
+  mode: 'timed',
+  time: 90,
+  cols: 'two',
+  groups: [
+    { name: 'Coins', note: 'coin', items: [
+      { a: 'Abraham Lincoln', hint: 'Penny', alias: ['abe lincoln', 'honest abe'] },
+      { a: 'Thomas Jefferson', hint: 'Nickel' },
+      { a: 'Franklin D. Roosevelt', hint: 'Dime', alias: ['fdr', 'franklin roosevelt', 'roosevelt'] },
+      { a: 'George Washington', hint: 'Quarter' },
+      { a: 'John F. Kennedy', hint: 'Half dollar', alias: ['jfk', 'john kennedy'] }
+    ]},
+    { name: 'Bills', note: 'bill', items: [
+      { a: 'George Washington', hint: '$1' },
+      { a: 'Thomas Jefferson', hint: '$2' },
+      { a: 'Abraham Lincoln', hint: '$5', alias: ['abe lincoln', 'honest abe'] },
+      { a: 'Alexander Hamilton', hint: '$10' },
+      { a: 'Andrew Jackson', hint: '$20', alias: ['old hickory'] },
+      { a: 'Ulysses S. Grant', hint: '$50', alias: ['ulysses grant', 'us grant'] },
+      { a: 'Benjamin Franklin', hint: '$100', alias: ['ben franklin'] }
+    ]}
+  ],
+  nope: {
+    harriettubman: 'Planned for the $20, but not on it yet.',
+    tubman: 'Planned for the $20, but not on it yet.',
+    sacagawea: 'She is on a golden dollar coin, but this board sticks to the everyday ones.',
+    susanbanthony: 'She was on a dollar coin, but this board sticks to the everyday ones.'
+  }
+},
 {
   slug: 'us-presidents',
   created: '2026-11-18T10:12:18-06:00',

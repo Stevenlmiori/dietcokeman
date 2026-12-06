@@ -147,7 +147,7 @@ works well." The single source of truth is `window.TAXONOMY` at the top of
   * league — `NFL`, `NBA`, `MLB`, `NHL`, `NCAA`
   * sport — `Football`, `Basketball`, `Baseball`, `Hockey`
   * market — `S&P 500`, `Companies`
-  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`
+  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`, `US History`, `World History`
   * kind — `All-Time`, `This Season`, `Throwback` (a past season), `Career Leaders`, `Awards`, `Fantasy`, `Betting`
 
 Every quiz must carry a category and tags. The hub warns in the browser
@@ -595,6 +595,13 @@ number (0 = pick'em).
 | `best-selling-sodas` | America's Best-Selling Sodas (top 10, full) | 10 | Timed 2:00 · No pressure |
 | `biggest-fast-food-chains` | Biggest Fast-Food Chains (QSR 50 2026, full) | 25 | Timed 5:00 · No pressure |
 | `us-presidents` | US Presidents — all 47 presidencies in order, years in office always shown as the clue; Cleveland and Trump each have two rows (one name fills both) | 47 | Timed 10:00 · No pressure |
+| `us-wars-in-order` | US Wars in Order — Steven's pick (2026-12-05): 12 major wars, Revolution to Iraq, years as clue (US years for the World Wars); `match: 'full'` with short names (ww2, desert storm, 1812); Cold War / War on Terror `nope`s | 12 | Timed 4:00 · No pressure |
+| `famous-inventions` | Famous Inventions — invention · year as clue, inventor is the answer; textbook credits (Edison bulb, Bell phone, Wrights plane); clues never use the inventor's name | 26 | Timed 6:00 · No pressure |
+| `who-said-it` | Who Said It? — famous line as clue, speaker as answer; only well-sourced lines, the two legends (Archimedes, Marie Antoinette) say so; "Roosevelt" fills both | 27 | Timed 7:00 · No pressure |
+| `famous-firsts` | Famous Firsts — space, explorers/athletes, politics; Hillary and Tenzing each a row; `nope` for Columbus and Aldrin | 24 | Timed 6:00 · No pressure |
+| `ancient-wonders` | Wonders of the Ancient World — the classic 7 (Wikipedia), place · date as clue; `match: 'full'` with short names; New Seven Wonders and other sites get `nope`s | 7 | Timed 2:30 · No pressure |
+| `founding-fathers` | Founding Fathers — Richard B. Morris's big seven plus Hancock, Sam Adams, Paine, Patrick Henry, Gouverneur Morris; role as clue | 12 | Timed 4:00 · No pressure |
+| `faces-on-money` | Faces on US Money — Steven asked for "US Presidents on Money"; 5 everyday coins + 7 bills ($1–$100), Hamilton and Franklin are the non-presidents; one name fills every row it is on | 12 | Timed 1:30 · No pressure |
 | `us-states` | US States — Steven's spec: just the 50 names, alphabetical 1–50, no clue column; four numbered columns on desktop (`cols: 'four'`), full names; DC/Puerto Rico/Guam get `nope` replies | 50 | Timed 10:00 · No pressure |
 | `us-state-capitals` | US State Capitals — all 50 by Census region, state shown as the clue, full names (`match: 'full'`, carson/jefferson/salt lake/st paul/okc as aliases); `nope` answers ~60 big-city traps (Houston, Chicago, NYC…) with "Big city, but not the capital." | 50 | Timed 8:00 · No pressure |
 | `nfl-career-passing-tds` | NFL Career Passing TDs — Wikipedia list (through Week 11 Thursday, 2026), top 25, TDs as clue. Active: Rodgers 542, Stafford 442, Cousins 320, Mahomes 286, Goff 274, Flacco 272, Dak 264 | 25 | Timed 6:00 · No pressure |
