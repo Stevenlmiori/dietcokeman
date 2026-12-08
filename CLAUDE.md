@@ -633,7 +633,7 @@ number (0 = pick'em).
 | `astros-career-leaders` | Astros All-Time Leaders — Baseball-Reference HOU leaders (updated 2026-11-29, through 2026): top 5 in H, HR, RBI, SB, W, K, SV. Altuve 2,519 hits is active and moves | 35 | Timed 7:00 · No pressure |
 | `most-worn-jersey-numbers` | Most-Worn Jersey Numbers — Steven's idea: top 3 numbers at 10 positions, NFL and college blended. ESPN roster APIs 2026-12-05 (32 NFL teams, 2,435 players; all FBS, 29,284); each number's share of its position on each side, averaged. RB+FB, OL, DL (DE/DT/NT/EDGE), DB (CB/S/DB). `type: 'numbers'`, 2 misses per position, 4th place is a free near miss | 30 | Timed 5:00 · No pressure |
 | `college-team-names` | College Team Names — Steven's idea: school is the clue, nickname the answer; 40 programs by conference, each nickname unique on the board (one Tigers = LSU, one Bulldogs = Georgia, one Wildcats = Kentucky); mascot/cheer `nope`s | 40 | Timed 8:00 · No pressure |
-| `line-game` | NFL Line Game: Week 13 (replaced weekly) | 14 games | No pressure · Timed 5:00 |
+| `line-game` | NFL Line Game: Week 14 (replaced weekly) | 15 games | No pressure · Timed 5:00 |
 
 The slug stays `top5-by-position` even though the title changed, so old links
 keep working. Don't rename a slug to match a title. When a quiz's answer set

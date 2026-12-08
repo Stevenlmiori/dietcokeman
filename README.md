@@ -56,7 +56,7 @@ and the score already set. Pick a mode in the bar at the top and press play.
 | Pokémon Starters | 30 | No pressure · Timed 5:00 |
 | Countries of South America | 12 | Timed 2:00 · No pressure |
 | Name the Company by Its Slogan | 48 | Timed 8:00 · No pressure |
-| NFL Line Game: Week 13 | 14 games | No pressure · Timed 5:00 |
+| NFL Line Game: Week 14 | 15 games | No pressure · Timed 5:00 |
 
 ## How it plays
 
