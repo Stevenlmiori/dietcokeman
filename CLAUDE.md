@@ -576,7 +576,7 @@ number (0 = pick'em).
 | `disney-princesses` | Disney Princesses — **for Jamesyn (Steven's daughter, 10)**; 13 official + Anna & Elsa bonus; opens in No pressure | 15 | No pressure · Timed 3:00 |
 | `minecraft-mobs` | Minecraft Mobs — **for Steven's boys**; all 88 from minecraft.wiki "Mob" (through the Sulfur Cube), passive/neutral/hostile/bosses, kid clue per row, full names | 88 | No pressure · Timed 10:00 |
 | `dietcokeman-favorite-movies` | DietCokeMan's Favorite Movies — Steven's own ranked 64, **second on the hub**; years from Wikipedia short descriptions | 64 | Timed 10:00 · No pressure |
-| `top5-by-position` | NFL 2026 Yardage Leaders (top 5 in passing, rushing and receiving yards; StatMuse "most X yards this season", through Week 12; refreshed every Tuesday, locks after Week 18) | 15 | Timed 4:00 · No pressure |
+| `top5-by-position` | NFL 2026 Yardage Leaders (top 5 in passing, rushing and receiving yards; StatMuse "most X yards this season", through Week 13; refreshed every Tuesday, locks after Week 18) | 15 | Timed 4:00 · No pressure |
 | `nfl-all-time-top20` | NFL All-Time Top 20 | 60 | Timed 15:00 · No pressure |
 | `nba-top25-by-category` | NBA Top 25 by Category (8 career stats) | 200 | Timed 15:00 · No pressure |
 | `nfl-mvps` | NFL MVPs (AP, 1957–2025, by decade) | 71 | Timed 10:00 · No pressure |
