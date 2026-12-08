@@ -44,7 +44,7 @@ window.TAXONOMY = {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf', 'Soccer'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy', 'US History', 'World History'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy', 'US History', 'World History', 'Lord of the Rings', 'Design'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -58,7 +58,7 @@ window.TAXONOMY = {
       Pokémon: '⚡', Space: '🪐', Comics: '🦸', Christmas: '🎄', Anatomy: '🦴',
       Kids: '🧒', 'Video Games': '🕹️', Candy: '🍬', Cereal: '🥣', 'Baby Names': '👶',
       'Star Wars': '🌌', Currencies: '💱', Chemistry: '⚗️', Sitcoms: '🛋️', Favorites: '⭐',
-      'US States': '🗺️', Bible: '📖'
+      'US States': '🗺️', Bible: '📖', 'Lord of the Rings': '💍', Design: '🎨'
     },
     categories: {
       Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️',
@@ -2365,6 +2365,516 @@ window.QUIZZES = [
     tubman: 'Planned for the $20, but not on it yet.',
     sacagawea: 'She is on a golden dollar coin, but this board sticks to the everyday ones.',
     susanbanthony: 'She was on a dollar coin, but this board sticks to the everyday ones.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. Characters from the Peter Jackson films (cast
+  // table on Wikipedia "The Lord of the Rings (film series)"); clues are roles
+  // and never use a name that is the answer.
+  slug: 'lord-of-the-rings',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Lord of the Rings Characters',
+  sub: 'The Fellowship and everyone around them',
+  blurb: 'Name the Fellowship of the Ring, their friends and their enemies from the Lord of the Rings films. Each clue is the character’s role.',
+  category: 'Movies',
+  tags: ['Lord of the Rings'],
+  icon: '💍',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'The Fellowship', note: 'role', items: [
+      { a: 'Frodo Baggins', hint: 'The Ring-bearer, from Bag End', alias: ['frodo'] },
+      { a: 'Samwise Gamgee', hint: 'Gardener and loyal friend to the end', alias: ['sam', 'samwise', 'sam gamgee'] },
+      { a: 'Merry Brandybuck', hint: 'Hobbit who stabs the Witch-king', alias: ['merry', 'meriadoc', 'meriadoc brandybuck'] },
+      { a: 'Pippin Took', hint: 'Hobbit who looks into the palantír', alias: ['pippin', 'peregrin', 'peregrin took'] },
+      { a: 'Gandalf', hint: 'Wizard who falls fighting the Balrog', alias: ['gandalf the grey', 'gandalf the gray', 'gandalf the white', 'mithrandir'] },
+      { a: 'Aragorn', hint: 'Ranger of the North, heir of Isildur', alias: ['strider', 'elessar', 'king elessar'] },
+      { a: 'Legolas', hint: 'Elf archer, prince of Mirkwood', alias: ['legolas greenleaf'] },
+      { a: 'Gimli', hint: 'Dwarf with an axe, son of Glóin', alias: ['gimli son of gloin'] },
+      { a: 'Boromir', hint: 'Man of Gondor who tries to take the Ring' }
+    ]},
+    { name: 'Friends and allies', note: 'role', items: [
+      { a: 'Bilbo Baggins', hint: 'Found the Ring; throws the long-expected party', alias: ['bilbo'] },
+      { a: 'Arwen', hint: 'Elf who gives up immortality for love', alias: ['arwen evenstar', 'evenstar'] },
+      { a: 'Elrond', hint: 'Lord of Rivendell, calls the council' },
+      { a: 'Galadriel', hint: 'Lady of Lothlórien, gives Frodo a glowing phial', alias: ['lady galadriel'] },
+      { a: 'Théoden', hint: 'King of Rohan', alias: ['king theoden'] },
+      { a: 'Éowyn', hint: 'Shieldmaiden of Rohan: “I am no man!”', alias: ['eowyn'] },
+      { a: 'Éomer', hint: 'Marshal of Rohan, the king’s nephew', alias: ['eomer'] },
+      { a: 'Faramir', hint: 'Captain of Gondor, the younger brother' },
+      { a: 'Denethor', hint: 'Steward of Gondor', alias: ['steward denethor'] },
+      { a: 'Treebeard', hint: 'Oldest of the Ents', alias: ['fangorn'] }
+    ]},
+    { name: 'Enemies', note: 'role', items: [
+      { a: 'Sauron', hint: 'The Dark Lord, the Great Eye', alias: ['dark lord', 'eye of sauron'] },
+      { a: 'Saruman', hint: 'Wizard of Isengard who turns traitor', alias: ['saruman the white'] },
+      { a: 'Gollum', hint: '“My precious”', alias: ['smeagol'] },
+      { a: 'Witch-king of Angmar', hint: 'Lord of the Nazgûl', alias: ['witch king', 'witchking', 'witch-king', 'angmar', 'lord of the nazgul'] },
+      { a: 'Gríma Wormtongue', hint: 'The king’s whispering adviser', alias: ['wormtongue', 'grima'] },
+      { a: 'Shelob', hint: 'Giant spider in the pass of Cirith Ungol' },
+      { a: 'Balrog', hint: 'Demon of fire and shadow in Moria', alias: ['the balrog', 'durins bane'] }
+    ]}
+  ],
+  nope: {
+    tombombadil: 'In the books, but cut from the films.',
+    bombadil: 'In the books, but cut from the films.',
+    nazgul: 'Nine of them. Name their lord.',
+    ringwraith: 'Nine of them. Name their lord.',
+    ringwraiths: 'Nine of them. Name their lord.',
+    smaug: 'Wrong trilogy. Smaug is in The Hobbit.',
+    thorin: 'Wrong trilogy. Thorin is in The Hobbit.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. The common principles from design-school lists
+  // (99designs "Principles of design", Wikipedia "Design principles", plus the
+  // classic art-class trio of rhythm, unity and variety). The elements of
+  // design (line, shape, color...) get a kind `nope`.
+  slug: 'principles-of-design',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Principles of Design',
+  sub: 'The rules every designer learns',
+  blurb: 'Name the principles of design from what each one means. One word each, mostly.',
+  category: 'Culture',
+  tags: ['Design'],
+  icon: '🎨',
+  match: 'full',
+  mode: 'timed',
+  time: 240,
+  cols: 'single',
+  groups: [
+    { name: 'The principles', note: 'what it means', items: [
+      { a: 'Balance', hint: 'Visual weight spread out so nothing tips over', alias: ['symmetry', 'asymmetry', 'visual balance'] },
+      { a: 'Contrast', hint: 'Strong differences, like dark against light' },
+      { a: 'Emphasis', hint: 'The focal point your eye lands on first', alias: ['focal point', 'focus', 'dominance'] },
+      { a: 'Hierarchy', hint: 'Ordering things so the most important reads first', alias: ['visual hierarchy'] },
+      { a: 'Alignment', hint: 'Lining things up along shared edges', alias: ['align', 'grid'] },
+      { a: 'Repetition', hint: 'Reusing the same fonts, colors and shapes throughout', alias: ['consistency', 'repeat'] },
+      { a: 'Pattern', hint: 'A motif repeated across a surface, like wallpaper', alias: ['patterns'] },
+      { a: 'Rhythm', hint: 'Repeated elements with a beat the eye can feel' },
+      { a: 'Movement', hint: 'The path your eye travels through a design', alias: ['motion', 'flow'] },
+      { a: 'Proportion', hint: 'How the sizes of the parts relate to each other and the whole' },
+      { a: 'Scale', hint: 'Making something huge or tiny to change its importance', alias: ['size'] },
+      { a: 'White Space', hint: 'Empty room left around things so they can breathe', alias: ['whitespace', 'negative space', 'empty space'] },
+      { a: 'Unity', hint: 'Everything looks like it belongs together', alias: ['harmony', 'cohesion'] },
+      { a: 'Variety', hint: 'Mixing different elements to keep it interesting', alias: ['diversity'] }
+    ]}
+  ],
+  nope: {
+    line: 'That is an element of design. This board wants principles.',
+    shape: 'That is an element of design. This board wants principles.',
+    color: 'That is an element of design. This board wants principles.',
+    colour: 'That is an element of design. This board wants principles.',
+    texture: 'That is an element of design. This board wants principles.',
+    value: 'That is an element of design. This board wants principles.',
+    form: 'That is an element of design. This board wants principles.',
+    space: 'That is an element of design. Which kind of space is the principle?',
+    typography: 'Important, but not one of the principles.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. One nickname per state: the main one Wikipedia
+  // "List of U.S. state and territory nicknames" bolds (Washington has none
+  // bolded; Evergreen State is on its plates). Mottos were skipped as too hard.
+  slug: 'state-nicknames',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'State Nicknames',
+  sub: 'All 50 by nickname',
+  blurb: 'The Lone Star State, the Garden State, the Show-Me State. Name the state from its nickname, all 50, by region.',
+  category: 'Geography',
+  tags: ['US States'],
+  match: 'full',
+  mode: 'timed',
+  time: 540,
+  cols: 'two',
+  groups: [
+    { name: 'Northeast', note: 'nickname', items: [
+      { a: 'Massachusetts', hint: 'The Bay State' },
+      { a: 'Connecticut', hint: 'The Constitution State' },
+      { a: 'New York', hint: 'The Empire State' },
+      { a: 'New Jersey', hint: 'The Garden State' },
+      { a: 'New Hampshire', hint: 'The Granite State' },
+      { a: 'Vermont', hint: 'The Green Mountain State' },
+      { a: 'Pennsylvania', hint: 'The Keystone State' },
+      { a: 'Rhode Island', hint: 'The Ocean State' },
+      { a: 'Maine', hint: 'The Pine Tree State' }
+    ]},
+    { name: 'Midwest', note: 'nickname', items: [
+      { a: 'Wisconsin', hint: 'The Badger State' },
+      { a: 'Ohio', hint: 'The Buckeye State' },
+      { a: 'Nebraska', hint: 'The Cornhusker State' },
+      { a: 'Michigan', hint: 'The Great Lakes State' },
+      { a: 'Iowa', hint: 'The Hawkeye State' },
+      { a: 'Indiana', hint: 'The Hoosier State' },
+      { a: 'Minnesota', hint: 'Land of 10,000 Lakes' },
+      { a: 'South Dakota', hint: 'The Mount Rushmore State' },
+      { a: 'North Dakota', hint: 'The Peace Garden State' },
+      { a: 'Illinois', hint: 'The Prairie State' },
+      { a: 'Missouri', hint: 'The Show-Me State' },
+      { a: 'Kansas', hint: 'The Sunflower State' }
+    ]},
+    { name: 'South', note: 'nickname', items: [
+      { a: 'Kentucky', hint: 'The Bluegrass State' },
+      { a: 'Delaware', hint: 'The First State' },
+      { a: 'Texas', hint: 'The Lone Star State' },
+      { a: 'Mississippi', hint: 'The Magnolia State' },
+      { a: 'West Virginia', hint: 'The Mountain State' },
+      { a: 'Arkansas', hint: 'The Natural State' },
+      { a: 'Virginia', hint: 'The Old Dominion' },
+      { a: 'Maryland', hint: 'The Old Line State' },
+      { a: 'South Carolina', hint: 'The Palmetto State' },
+      { a: 'Georgia', hint: 'The Peach State' },
+      { a: 'Louisiana', hint: 'The Pelican State' },
+      { a: 'Oklahoma', hint: 'The Sooner State' },
+      { a: 'Florida', hint: 'The Sunshine State' },
+      { a: 'North Carolina', hint: 'The Tar Heel State' },
+      { a: 'Tennessee', hint: 'The Volunteer State' },
+      { a: 'Alabama', hint: 'The Yellowhammer State' }
+    ]},
+    { name: 'West', note: 'nickname', items: [
+      { a: 'Hawaii', hint: 'The Aloha State' },
+      { a: 'Oregon', hint: 'The Beaver State' },
+      { a: 'Utah', hint: 'The Beehive State' },
+      { a: 'Colorado', hint: 'The Centennial State' },
+      { a: 'Wyoming', hint: 'The Equality State' },
+      { a: 'Washington', hint: 'The Evergreen State', alias: ['washington state'] },
+      { a: 'Idaho', hint: 'The Gem State' },
+      { a: 'California', hint: 'The Golden State' },
+      { a: 'Arizona', hint: 'The Grand Canyon State' },
+      { a: 'New Mexico', hint: 'Land of Enchantment' },
+      { a: 'Alaska', hint: 'The Last Frontier' },
+      { a: 'Nevada', hint: 'The Silver State' },
+      { a: 'Montana', hint: 'The Treasure State' }
+    ]}
+  ],
+  nope: {
+    puertorico: 'Isla del Encanto, but not a state.',
+    washingtondc: 'Not a state.',
+    dc: 'Not a state.'
+  }
+},
+{
+  // Steven's list, 2026-12-08 ("state birds/animals/flowers"). Birds only:
+  // most state flowers are one-offs nobody knows, while birds repeat (seven
+  // cardinals), so each bird is one answer and its states are the clue.
+  // Wikipedia "List of U.S. state birds". Oregon's meadowlark is its state
+  // songbird and Pennsylvania's grouse its state game bird; both are what the
+  // list shows.
+  slug: 'state-birds',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'State Birds',
+  sub: '28 birds cover all 50 states',
+  blurb: 'Name every official state bird. The clue is which states picked it. Seven states chose the same one.',
+  category: 'Geography',
+  tags: ['US States'],
+  icon: '🐦',
+  match: 'full',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'Picked by several states', note: 'states', items: [
+      { a: 'Northern Cardinal', hint: 'IL, IN, KY, NC, OH, VA, WV', alias: ['cardinal', 'cardinals', 'red cardinal', 'redbird'] },
+      { a: 'Western Meadowlark', hint: 'KS, MT, NE, ND, OR, WY', alias: ['meadowlark', 'meadowlarks'] },
+      { a: 'Northern Mockingbird', hint: 'AR, FL, MS, TN, TX', alias: ['mockingbird', 'mockingbirds'] },
+      { a: 'American Robin', hint: 'CT, MI, WI', alias: ['robin', 'robins'] },
+      { a: 'American Goldfinch', hint: 'IA, NJ, WA', alias: ['goldfinch', 'eastern goldfinch', 'willow goldfinch'] },
+      { a: 'Black-capped Chickadee', hint: 'ME, MA', alias: ['chickadee', 'blackcapped chickadee', 'black capped chickadee'] },
+      { a: 'Mountain Bluebird', hint: 'ID, NV', alias: ['bluebird', 'bluebirds'] },
+      { a: 'Eastern Bluebird', hint: 'MO, NY', alias: ['bluebird', 'bluebirds'] }
+    ]},
+    { name: 'One state each', note: 'state', items: [
+      { a: 'Yellowhammer', hint: 'Alabama', alias: ['northern flicker', 'flicker'] },
+      { a: 'Willow Ptarmigan', hint: 'Alaska', alias: ['ptarmigan'] },
+      { a: 'Cactus Wren', hint: 'Arizona', alias: ['wren'] },
+      { a: 'California Quail', hint: 'California', alias: ['quail'] },
+      { a: 'Lark Bunting', hint: 'Colorado', alias: ['bunting'] },
+      { a: 'Blue Hen Chicken', hint: 'Delaware', alias: ['blue hen', 'chicken'] },
+      { a: 'Brown Thrasher', hint: 'Georgia', alias: ['thrasher'] },
+      { a: 'Nene', hint: 'Hawaii', alias: ['hawaiian goose', 'goose'] },
+      { a: 'Brown Pelican', hint: 'Louisiana', alias: ['pelican', 'eastern brown pelican'] },
+      { a: 'Baltimore Oriole', hint: 'Maryland', alias: ['oriole'] },
+      { a: 'Common Loon', hint: 'Minnesota', alias: ['loon'] },
+      { a: 'Purple Finch', hint: 'New Hampshire', alias: ['finch'] },
+      { a: 'Roadrunner', hint: 'New Mexico', alias: ['greater roadrunner'] },
+      { a: 'Scissor-tailed Flycatcher', hint: 'Oklahoma', alias: ['flycatcher', 'scissortail', 'scissor tailed flycatcher'] },
+      { a: 'Ruffed Grouse', hint: 'Pennsylvania', alias: ['grouse'] },
+      { a: 'Rhode Island Red', hint: 'Rhode Island', alias: ['chicken'] },
+      { a: 'Carolina Wren', hint: 'South Carolina', alias: ['wren'] },
+      { a: 'Ring-necked Pheasant', hint: 'South Dakota', alias: ['pheasant', 'ring necked pheasant'] },
+      { a: 'California Gull', hint: 'Utah', alias: ['gull', 'seagull'] },
+      { a: 'Hermit Thrush', hint: 'Vermont', alias: ['thrush'] }
+    ]}
+  ],
+  nope: {
+    baldeagle: 'The national bird, but no state picked it.',
+    eagle: 'The national bird, but no state picked it.',
+    turkey: 'Ben Franklin liked it, but no state picked it.',
+    wildturkey: 'Ben Franklin liked it, but no state picked it.',
+    bluejay: 'No state picked the blue jay.',
+    cardinalis: 'Close. Try the common name.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. The world's best-known ranges by continent;
+  // highest peaks from each range's Wikipedia infobox (Mount Whitney from its
+  // own article).
+  slug: 'mountain-ranges',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Mountain Ranges',
+  sub: 'Name the range from its highest peak',
+  blurb: 'Everest is in the Himalayas. Name 22 of the world’s great mountain ranges from where they are and their highest peak.',
+  category: 'Geography',
+  tags: ['World'],
+  icon: '🏔️',
+  match: 'full',
+  mode: 'timed',
+  time: 360,
+  cols: 'two',
+  groups: [
+    { name: 'North America', note: 'where · highest peak', items: [
+      { a: 'Rocky Mountains', hint: 'US and Canada · Mount Elbert', alias: ['rockies', 'rocky', 'the rockies'] },
+      { a: 'Appalachian Mountains', hint: 'Eastern US · Mount Mitchell', alias: ['appalachians', 'appalachian', 'appalachia'] },
+      { a: 'Sierra Nevada', hint: 'California · Mount Whitney', alias: ['sierras', 'the sierra', 'sierra nevadas'] },
+      { a: 'Cascade Range', hint: 'Pacific Northwest · Mount Rainier', alias: ['cascades', 'cascade mountains'] },
+      { a: 'Alaska Range', hint: 'Alaska · Denali' },
+      { a: 'Teton Range', hint: 'Wyoming · Grand Teton', alias: ['tetons', 'the tetons', 'grand tetons'] }
+    ]},
+    { name: 'South America', note: 'where · highest peak', items: [
+      { a: 'Andes', hint: 'Seven countries · Aconcagua', alias: ['andes mountains', 'the andes'] }
+    ]},
+    { name: 'Europe', note: 'where · highest peak', items: [
+      { a: 'Alps', hint: 'France to Austria · Mont Blanc', alias: ['the alps', 'swiss alps', 'alps mountains'] },
+      { a: 'Pyrenees', hint: 'France and Spain · Aneto', alias: ['pyrenees mountains', 'the pyrenees'] },
+      { a: 'Apennines', hint: 'Italy’s spine · Corno Grande', alias: ['apennine mountains', 'apennine', 'appennines'] },
+      { a: 'Carpathian Mountains', hint: 'Central and Eastern Europe · Gerlach Peak', alias: ['carpathians', 'carpathian'] },
+      { a: 'Ural Mountains', hint: 'Divides Europe and Asia · Mount Narodnaya', alias: ['urals', 'ural', 'the urals'] },
+      { a: 'Caucasus Mountains', hint: 'Russia, Georgia, Azerbaijan · Mount Elbrus', alias: ['caucasus', 'the caucasus'] },
+      { a: 'Scandinavian Mountains', hint: 'Norway and Sweden · Galdhøpiggen', alias: ['scandes', 'scandinavian'] }
+    ]},
+    { name: 'Asia', note: 'where · highest peak', items: [
+      { a: 'Himalayas', hint: 'Nepal, India, China and more · Mount Everest', alias: ['himalaya', 'the himalayas', 'himalayan mountains', 'himalayan'] },
+      { a: 'Karakoram', hint: 'Pakistan, China, India · K2', alias: ['karakorum', 'karakoram range'] },
+      { a: 'Hindu Kush', hint: 'Afghanistan and Pakistan · Tirich Mir', alias: ['hindu kush mountains'] }
+    ]},
+    { name: 'Africa', note: 'where · highest peak', items: [
+      { a: 'Atlas Mountains', hint: 'Morocco to Tunisia · Toubkal', alias: ['atlas', 'the atlas'] },
+      { a: 'Drakensberg', hint: 'South Africa and Lesotho · Thabana Ntlenyana', alias: ['drakensberg mountains', 'dragon mountains'] }
+    ]},
+    { name: 'Oceania and Antarctica', note: 'where · highest peak', items: [
+      { a: 'Great Dividing Range', hint: 'Eastern Australia · Mount Kosciuszko', alias: ['great divide', 'australian alps'] },
+      { a: 'Southern Alps', hint: 'New Zealand · Aoraki / Mount Cook', alias: ['new zealand alps'] },
+      { a: 'Transantarctic Mountains', hint: 'Antarctica · Mount Kirkpatrick', alias: ['transantarctic'] }
+    ]}
+  ],
+  nope: {
+    smokymountains: 'Part of the Appalachians. Name the whole range.',
+    greatsmokymountains: 'Part of the Appalachians. Name the whole range.',
+    smokies: 'Part of the Appalachians. Name the whole range.',
+    blueridge: 'Part of the Appalachians. Name the whole range.',
+    blueridgemountains: 'Part of the Appalachians. Name the whole range.',
+    kilimanjaro: 'A lone volcano, not a range.',
+    everest: 'That is the peak. Which range is it in?',
+    mounteverest: 'That is the peak. Which range is it in?'
+  }
+},
+{
+  // Steven's list, 2026-12-08. Wikipedia "List of lakes by area", top 20 in
+  // page order (the Caspian counts there; Lake Vostok is under the Antarctic
+  // ice). Areas converted from km2 and rounded to the nearest 100 sq mi.
+  slug: 'largest-lakes',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Largest Lakes in the World',
+  sub: 'The top 20 by area',
+  blurb: 'Name the 20 largest lakes on Earth. The clue is where each one is and how big it is.',
+  category: 'Geography',
+  tags: ['World'],
+  icon: '🌊',
+  match: 'full',
+  mode: 'timed',
+  time: 360,
+  cols: 'single',
+  groups: [
+    { name: 'By surface area', note: 'where · area', items: [
+      { a: 'Caspian Sea', hint: 'Iran, Kazakhstan, Russia + 2 more · 150,200 sq mi', alias: ['caspian'] },
+      { a: 'Lake Superior', hint: 'Canada, US · 31,700 sq mi', alias: ['superior'] },
+      { a: 'Lake Victoria', hint: 'Tanzania, Uganda, Kenya · 23,100 sq mi', alias: ['victoria'] },
+      { a: 'Lake Huron', hint: 'Canada, US · 23,000 sq mi', alias: ['huron'] },
+      { a: 'Lake Michigan', hint: 'US only · 22,300 sq mi', alias: ['michigan'] },
+      { a: 'Lake Tanganyika', hint: 'Tanzania, DR Congo, Burundi, Zambia · 12,700 sq mi', alias: ['tanganyika'] },
+      { a: 'Lake Baikal', hint: 'Russia (Siberia) · 12,200 sq mi', alias: ['baikal'] },
+      { a: 'Great Bear Lake', hint: 'Canada (Northwest Territories) · 12,000 sq mi', alias: ['great bear'] },
+      { a: 'Lake Malawi', hint: 'East Africa, 3 countries · 11,400 sq mi', alias: ['malawi', 'lake nyasa', 'nyasa'] },
+      { a: 'Great Slave Lake', hint: 'Canada (Northwest Territories) · 10,500 sq mi', alias: ['great slave'] },
+      { a: 'Lake Erie', hint: 'Canada, US · 9,900 sq mi', alias: ['erie'] },
+      { a: 'Lake Winnipeg', hint: 'Canada (Manitoba) · 9,500 sq mi', alias: ['winnipeg'] },
+      { a: 'Lake Ontario', hint: 'Canada, US · 7,300 sq mi', alias: ['ontario'] },
+      { a: 'Lake Ladoga', hint: 'Russia, near St. Petersburg · 6,800 sq mi', alias: ['ladoga'] },
+      { a: 'Lake Balkhash', hint: 'Kazakhstan · 6,300 sq mi', alias: ['balkhash', 'balkash'] },
+      { a: 'Lake Vostok', hint: 'Under Antarctica’s ice · 4,800 sq mi', alias: ['vostok'] },
+      { a: 'Lake Onega', hint: 'Russia · 3,700 sq mi', alias: ['onega'] },
+      { a: 'Lake Titicaca', hint: 'Peru, Bolivia · 3,200 sq mi', alias: ['titicaca'] },
+      { a: 'Lake Nicaragua', hint: 'Central America · 3,200 sq mi', alias: ['nicaragua', 'cocibolca'] },
+      { a: 'Lake Athabasca', hint: 'Canada (Alberta, Saskatchewan) · 3,000 sq mi', alias: ['athabasca'] }
+    ]}
+  ],
+  nope: {
+    greatsaltlake: 'Famous, but far too small for the top 20.',
+    laketahoe: 'Beautiful, but far too small for the top 20.',
+    tahoe: 'Beautiful, but far too small for the top 20.',
+    deadsea: 'Famous, but far too small for the top 20.',
+    aralsea: 'It was once 4th largest, but it has mostly dried up.',
+    lakeokeechobee: 'Biggest in Florida, but far too small for the top 20.',
+    okeechobee: 'Biggest in Florida, but far too small for the top 20.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. Wikipedia "List of countries by GDP (nominal)",
+  // IMF column (2026 projections, October 2025 World Economic Outlook, page
+  // read 2026-12-08). Re-pull when the IMF updates (April and October).
+  slug: 'biggest-economies',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Biggest Economies in the World',
+  sub: 'Top 20 countries by GDP',
+  blurb: 'Name the 20 countries with the biggest economies, by the IMF’s 2026 GDP figures. The clue is each one’s GDP.',
+  category: 'Geography',
+  tags: ['World'],
+  icon: '💰',
+  match: 'full',
+  mode: 'timed',
+  time: 300,
+  cols: 'two',
+  groups: [
+    { name: 'Nominal GDP, 2026', note: 'GDP', items: [
+      { a: 'United States', hint: '$32.64 trillion', alias: ['usa', 'us', 'america', 'united states of america'] },
+      { a: 'China', hint: '$21.55 trillion', alias: ['prc'] },
+      { a: 'Germany', hint: '$5.47 trillion' },
+      { a: 'Japan', hint: '$4.34 trillion' },
+      { a: 'United Kingdom', hint: '$4.27 trillion', alias: ['uk', 'britain', 'great britain', 'england'] },
+      { a: 'India', hint: '$4.06 trillion' },
+      { a: 'France', hint: '$3.55 trillion' },
+      { a: 'Russia', hint: '$2.86 trillion' },
+      { a: 'Italy', hint: '$2.70 trillion' },
+      { a: 'Brazil', hint: '$2.65 trillion' },
+      { a: 'Canada', hint: '$2.49 trillion' },
+      { a: 'South Korea', hint: '$2.25 trillion', alias: ['korea'] },
+      { a: 'Mexico', hint: '$2.18 trillion' },
+      { a: 'Australia', hint: '$2.11 trillion' },
+      { a: 'Spain', hint: '$2.09 trillion' },
+      { a: 'Turkey', hint: '$1.82 trillion', alias: ['turkiye'] },
+      { a: 'Indonesia', hint: '$1.48 trillion' },
+      { a: 'Netherlands', hint: '$1.42 trillion', alias: ['holland', 'the netherlands'] },
+      { a: 'Saudi Arabia', hint: '$1.34 trillion', alias: ['saudi'] },
+      { a: 'Switzerland', hint: '$1.14 trillion' }
+    ]}
+  ],
+  nope: {
+    poland: 'So close. Poland is 21st.',
+    taiwan: 'Just outside, at 22nd.',
+    belgium: 'Not quite. Belgium is 23rd.',
+    europeanunion: 'Not a country.',
+    eu: 'Not a country.'
+  }
+},
+{
+  // Steven's list, 2026-12-08. Wikipedia "List of largest empires" (peak land
+  // area and year, mostly Taagepera). A pick of the 24 famous ones, not the
+  // strict top 24 (which is full of steppe khaganates). Largest first.
+  slug: 'great-empires',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Great Empires and Dynasties',
+  sub: 'From the British Empire to the Aztecs',
+  blurb: 'Name 24 of history’s great empires and dynasties, biggest first. The clue is each one’s size at its peak and when.',
+  category: 'History',
+  tags: ['World History'],
+  icon: '👑',
+  match: 'full',
+  mode: 'timed',
+  time: 420,
+  cols: 'two',
+  groups: [
+    { name: 'Largest first', note: 'peak size · year', items: [
+      { a: 'British Empire', hint: '13.7M sq mi · 1920', alias: ['british', 'britain', 'uk'] },
+      { a: 'Mongol Empire', hint: '9.3M sq mi · 1270', alias: ['mongol', 'mongols', 'mongolian empire'] },
+      { a: 'Russian Empire', hint: '8.8M sq mi · 1895', alias: ['russian', 'russia', 'tsarist russia'] },
+      { a: 'Qing Dynasty', hint: '5.7M sq mi · 1790', alias: ['qing', 'ching', 'manchu'] },
+      { a: 'Spanish Empire', hint: '5.3M sq mi · 1810', alias: ['spanish', 'spain'] },
+      { a: 'French Colonial Empire', hint: '4.4M sq mi · 1920', alias: ['french', 'france', 'french empire'] },
+      { a: 'Empire of Japan', hint: '2.9M sq mi · 1942', alias: ['japanese empire', 'japan', 'japanese', 'imperial japan'] },
+      { a: 'Ming Dynasty', hint: '2.5M sq mi · 1450', alias: ['ming'] },
+      { a: 'Han Dynasty', hint: '2.5M sq mi · AD 100', alias: ['han'] },
+      { a: 'Persian Empire', hint: '2.1M sq mi · 500 BC', alias: ['persian', 'persia', 'achaemenid', 'achaemenid empire'] },
+      { a: 'Portuguese Empire', hint: '2.1M sq mi · 1820', alias: ['portuguese', 'portugal'] },
+      { a: 'Tang Dynasty', hint: '2.1M sq mi · AD 715', alias: ['tang'] },
+      { a: 'Macedonian Empire', hint: '2.0M sq mi · 323 BC', alias: ['macedonian', 'macedonia', 'alexander the great', 'alexander', 'alexanders empire', 'empire of alexander the great'] },
+      { a: 'Ottoman Empire', hint: '2.0M sq mi · 1683', alias: ['ottoman', 'ottomans', 'ottoman turks'] },
+      { a: 'Roman Empire', hint: '1.9M sq mi · AD 117', alias: ['roman', 'romans', 'rome', 'ancient rome'] },
+      { a: 'Mughal Empire', hint: '1.5M sq mi · 1690', alias: ['mughal', 'mughals', 'mogul', 'mogul empire'] },
+      { a: 'Byzantine Empire', hint: '1.0M sq mi · AD 555', alias: ['byzantine', 'byzantium', 'eastern roman empire'] },
+      { a: 'Inca Empire', hint: '770,000 sq mi · 1527', alias: ['inca', 'incas', 'incan', 'incan empire'] },
+      { a: 'Mali Empire', hint: '420,000 sq mi · 1380', alias: ['mali'] },
+      { a: 'Holy Roman Empire', hint: '390,000 sq mi · 1050', alias: ['holy roman', 'hre'] },
+      { a: 'Egyptian Empire', hint: '390,000 sq mi · 1450 BC', alias: ['egypt', 'egyptian', 'ancient egypt', 'new kingdom', 'new kingdom of egypt'] },
+      { a: 'Babylonian Empire', hint: '190,000 sq mi · 562 BC', alias: ['babylon', 'babylonian', 'babylonians', 'neo babylonian empire'] },
+      { a: 'Carthage', hint: '120,000 sq mi · 220 BC', alias: ['carthaginian', 'carthaginians', 'carthaginian empire'] },
+      { a: 'Aztec Empire', hint: '80,000 sq mi · 1520', alias: ['aztec', 'aztecs'] }
+    ]}
+  ],
+  nope: {
+    greece: 'Ancient Greece was city-states. Try the empire Alexander built.',
+    ancientgreece: 'Ancient Greece was city-states. Try the empire Alexander built.',
+    vikings: 'Raiders and settlers, but not one empire.',
+    viking: 'Raiders and settlers, but not one empire.',
+    sovietunion: 'A country, not an empire, on this list.',
+    ussr: 'A country, not an empire, on this list.',
+    nazigermany: 'Not on this board.',
+    maya: 'Mayan city-states never formed one empire.',
+    mayan: 'Mayan city-states never formed one empire.'
+  }
+},
+{
+  // Steven's list, 2026-12-08 ("top animals eaten for food annually"). FAOSTAT
+  // Production (QCL bulk download, read 2026-12-08), World, 2024, element
+  // "Producing Animals/Slaughtered". Land animals only: FAO counts fish by
+  // weight, not by head. "Other domestic rodents" are mostly guinea pigs.
+  slug: 'animals-eaten',
+  created: '2026-12-08T17:00:00-06:00',
+  title: 'Animals Eaten Most Around the World',
+  sub: 'Ranked by how many are eaten each year',
+  blurb: 'Name the 14 land animals the world eats the most, ranked by how many are slaughtered for meat each year (UN FAO, 2024).',
+  category: 'Food & Drink',
+  tags: ['World'],
+  icon: '🍗',
+  match: 'full',
+  mode: 'timed',
+  time: 180,
+  cols: 'two',
+  groups: [
+    { name: 'Per year, worldwide', note: 'how many', items: [
+      { a: 'Chickens', hint: '78.5 billion', alias: ['chicken', 'hen', 'hens', 'broiler', 'broilers'] },
+      { a: 'Ducks', hint: '4.2 billion', alias: ['duck'] },
+      { a: 'Pigs', hint: '1.5 billion', alias: ['pig', 'pork', 'hog', 'hogs', 'swine'] },
+      { a: 'Geese', hint: '803 million', alias: ['goose'] },
+      { a: 'Sheep', hint: '704 million', alias: ['lamb', 'lambs', 'mutton'] },
+      { a: 'Rabbits', hint: '604 million', alias: ['rabbit', 'hare', 'hares', 'bunny', 'bunnies'] },
+      { a: 'Goats', hint: '564 million', alias: ['goat'] },
+      { a: 'Turkeys', hint: '504 million', alias: ['turkey'] },
+      { a: 'Cattle', hint: '305 million', alias: ['cow', 'cows', 'beef', 'steer', 'steers', 'bull', 'bulls'] },
+      { a: 'Guinea Pigs', hint: '69 million', alias: ['guinea pig', 'cuy', 'rodent', 'rodents', 'cavy'] },
+      { a: 'Pigeons', hint: '49 million', alias: ['pigeon', 'squab', 'dove', 'doves'] },
+      { a: 'Buffalo', hint: '29 million', alias: ['water buffalo', 'buffaloes', 'buffalos'] },
+      { a: 'Horses', hint: '4.5 million', alias: ['horse', 'horsemeat'] },
+      { a: 'Camels', hint: '3.1 million', alias: ['camel'] }
+    ]}
+  ],
+  nope: {
+    fish: 'The UN counts fish by weight, not by head, so they are off this board.',
+    shrimp: 'The UN counts seafood by weight, not by head, so it is off this board.',
+    poultry: 'Be specific. Which bird?',
+    bison: 'Close. These are water buffalo.',
+    deer: 'Mostly hunted, not farmed, so not counted here.',
+    venison: 'Mostly hunted, not farmed, so not counted here.'
   }
 },
 {

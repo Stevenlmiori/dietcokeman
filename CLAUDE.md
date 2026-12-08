@@ -147,7 +147,7 @@ works well." The single source of truth is `window.TAXONOMY` at the top of
   * league — `NFL`, `NBA`, `MLB`, `NHL`, `NCAA`
   * sport — `Football`, `Basketball`, `Baseball`, `Hockey`
   * market — `S&P 500`, `Companies`
-  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`, `US History`, `World History`
+  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`, `US History`, `World History`, `Lord of the Rings`, `Design`
   * kind — `All-Time`, `This Season`, `Throwback` (a past season), `Career Leaders`, `Awards`, `Fantasy`, `Betting`
 
 Every quiz must carry a category and tags. The hub warns in the browser
@@ -602,6 +602,15 @@ number (0 = pick'em).
 | `ancient-wonders` | Wonders of the Ancient World — the classic 7 (Wikipedia), place · date as clue; `match: 'full'` with short names; New Seven Wonders and other sites get `nope`s | 7 | Timed 2:30 · No pressure |
 | `founding-fathers` | Founding Fathers — Richard B. Morris's big seven plus Hancock, Sam Adams, Paine, Patrick Henry, Gouverneur Morris; role as clue | 12 | Timed 4:00 · No pressure |
 | `faces-on-money` | Faces on US Money — Steven asked for "US Presidents on Money"; 5 everyday coins + 7 bills ($1–$100), Hamilton and Franklin are the non-presidents; one name fills every row it is on | 12 | Timed 1:30 · No pressure |
+| `lord-of-the-rings` | Lord of the Rings Characters — Steven's list (2026-12-08); 26 from the films' cast table (Wikipedia film-series page): Fellowship, allies, enemies; role as clue; "Baggins" fills Frodo and Bilbo; Bombadil/Nazgûl/Hobbit `nope`s | 26 | Timed 6:00 · No pressure |
+| `principles-of-design` | Principles of Design — 14 (99designs list + Wikipedia "Design principles" + rhythm/unity/variety), meaning as clue, `match: 'full'`; elements of design (line, shape, color…) get a `nope` | 14 | Timed 4:00 · No pressure |
+| `state-nicknames` | State Nicknames — all 50 by Census region, the nickname Wikipedia bolds as the clue (Washington: Evergreen State); mottos skipped as too hard | 50 | Timed 9:00 · No pressure |
+| `state-birds` | State Birds — Wikipedia "List of U.S. state birds"; each bird is one answer with its states as the clue (cardinal 7, meadowlark 6, mockingbird 5), 28 birds cover all 50; "bluebird", "wren", "chicken" fill both rows; flowers skipped (mostly one-offs) | 28 | Timed 6:00 · No pressure |
+| `mountain-ranges` | Mountain Ranges — 22 by continent, where · highest peak (each range's Wikipedia infobox); Smokies/Blue Ridge `nope` to Appalachians | 22 | Timed 6:00 · No pressure |
+| `largest-lakes` | Largest Lakes in the World — Wikipedia "List of lakes by area", top 20 (Caspian and Lake Vostok included), countries · sq mi | 20 | Timed 6:00 · No pressure |
+| `biggest-economies` | Biggest Economies in the World — Wikipedia "List of countries by GDP (nominal)", IMF 2026 column (Oct 2025 WEO), top 20; re-pull each April/October | 20 | Timed 5:00 · No pressure |
+| `great-empires` | Great Empires and Dynasties — Wikipedia "List of largest empires" (Taagepera peak area · year); a pick of 24 famous ones, largest first, not the strict top 24 | 24 | Timed 7:00 · No pressure |
+| `animals-eaten` | Animals Eaten Most Around the World — FAOSTAT QCL bulk file, World 2024 "Producing Animals/Slaughtered", 14 land animals (chickens 78.5B to camels 3.1M); fish excluded (FAO counts by weight) | 14 | Timed 3:00 · No pressure |
 | `us-states` | US States — Steven's spec: just the 50 names, alphabetical 1–50, no clue column; four numbered columns on desktop (`cols: 'four'`), full names; DC/Puerto Rico/Guam get `nope` replies | 50 | Timed 10:00 · No pressure |
 | `us-state-capitals` | US State Capitals — all 50 by Census region, state shown as the clue, full names (`match: 'full'`, carson/jefferson/salt lake/st paul/okc as aliases); `nope` answers ~60 big-city traps (Houston, Chicago, NYC…) with "Big city, but not the capital." | 50 | Timed 8:00 · No pressure |
 | `nfl-career-passing-tds` | NFL Career Passing TDs — Wikipedia list (through Week 11 Thursday, 2026), top 25, TDs as clue. Active: Rodgers 542, Stafford 442, Cousins 320, Mahomes 286, Goff 274, Flacco 272, Dak 264 | 25 | Timed 6:00 · No pressure |
