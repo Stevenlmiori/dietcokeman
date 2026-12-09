@@ -44,7 +44,7 @@ window.TAXONOMY = {
     league: ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA'],
     sport:  ['Football', 'Basketball', 'Baseball', 'Hockey', 'Golf', 'Soccer'],
     market: ['S&P 500', 'Companies', 'Stocks'],
-    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy', 'US History', 'World History', 'Lord of the Rings', 'Design'],
+    topic:  ['Drinks', 'Restaurants', 'Box Office', 'Oscars', 'Favorites', 'Disney', 'Minecraft', 'Kids', 'Presidents', 'US States', 'World', 'Sitcoms', 'Pokémon', 'Space', 'Comics', 'Video Games', 'Chemistry', 'Cereal', 'Baby Names', 'Bible', 'Star Wars', 'Candy', 'Currencies', 'Christmas', 'Anatomy', 'US History', 'World History', 'Lord of the Rings', 'Design', 'Board Games'],
     kind:   ['All-Time', 'This Season', 'Throwback', 'Career Leaders', 'Awards', 'Champions', 'Draft', 'Fantasy', 'Betting']
   },
   /* The little emoji in each hub card's corner. The most specific match wins:
@@ -58,7 +58,7 @@ window.TAXONOMY = {
       Pokémon: '⚡', Space: '🪐', Comics: '🦸', Christmas: '🎄', Anatomy: '🦴',
       Kids: '🧒', 'Video Games': '🕹️', Candy: '🍬', Cereal: '🥣', 'Baby Names': '👶',
       'Star Wars': '🌌', Currencies: '💱', Chemistry: '⚗️', Sitcoms: '🛋️', Favorites: '⭐',
-      'US States': '🗺️', Bible: '📖', 'Lord of the Rings': '💍', Design: '🎨'
+      'US States': '🗺️', Bible: '📖', 'Lord of the Rings': '💍', Design: '🎨', 'Board Games': '🎲'
     },
     categories: {
       Sports: '🏆', Movies: '🎬', TV: '📺', Games: '🎮', Business: '💼', 'Food & Drink': '🍽️',
@@ -2875,6 +2875,85 @@ window.QUIZZES = [
     bison: 'Close. These are water buffalo.',
     deer: 'Mostly hunted, not farmed, so not counted here.',
     venison: 'Mostly hunted, not farmed, so not counted here.'
+  }
+},
+{
+  // Steven's idea, 2026-12-08 ("most popular board games all time"). There is
+  // no Wikipedia best-sellers list, so this is the household classics plus the
+  // modern hits, with years from each game's Wikipedia article (Scrabble = the
+  // 1948 trademark, Battleship = the 1967 plastic board, Life = the 1960
+  // remake of 1860's original). Card and dice games get `nope` replies.
+  slug: 'board-games',
+  created: '2026-12-08T19:45:00-06:00',
+  title: 'Most Popular Board Games',
+  sub: 'The classics everyone has played',
+  blurb: 'Name 34 of the most popular board games ever, from Monopoly to Catan. The clue is the year it came out and how you play.',
+  category: 'Games',
+  tags: ['Board Games'],
+  match: 'full',
+  mode: 'timed',
+  time: 480,
+  cols: 'two',
+  groups: [
+    { name: '1930s to 1950s', note: 'year · how you play', items: [
+      { a: 'Sorry!', hint: '1934 · Bump rivals back to start, then apologize', alias: ['sorry'] },
+      { a: 'Monopoly', hint: '1935 · Buy property, collect rent, pass Go' },
+      { a: 'Stratego', hint: '1946 · Capture the flag with hidden ranks' },
+      { a: 'Scrabble', hint: '1948 · Letter tiles and triple word scores' },
+      { a: 'Clue', hint: '1949 · Who did it, in which room, with what weapon', alias: ['cluedo'] },
+      { a: 'Candy Land', hint: '1949 · Follow the colors to the castle', alias: ['candyland'] },
+      { a: 'Risk', hint: '1957 · Conquer the world, 42 territories at a time' }
+    ]},
+    { name: '1960s and 1970s', note: 'year · how you play', items: [
+      { a: 'The Game of Life', hint: '1960 · Spin, fill your car with pegs, retire', alias: ['life', 'game of life'] },
+      { a: 'Mouse Trap', hint: '1963 · Build a Rube Goldberg contraption', alias: ['mousetrap'] },
+      { a: 'Operation', hint: '1965 · Tweezers, a buzzer and a red nose' },
+      { a: 'Trouble', hint: '1965 · Press the Pop-O-Matic dice bubble' },
+      { a: 'Twister', hint: '1966 · Right hand red, left foot green' },
+      { a: 'Battleship', hint: '1967 · Call your shots: B-4!', alias: ['battleships'] },
+      { a: 'Mastermind', hint: '1970 · Crack the hidden color code', alias: ['master mind'] },
+      { a: 'Boggle', hint: '1973 · Shake the letter cubes, find words fast' },
+      { a: 'Connect Four', hint: '1974 · Drop discs into a standing grid', alias: ['connect 4'] },
+      { a: 'Hungry Hungry Hippos', hint: '1978 · Slam the lever, gobble the marbles', alias: ['hungry hippos', 'hippos'] },
+      { a: 'Guess Who?', hint: '1979 · Does your person wear glasses?', alias: ['guess who'] }
+    ]},
+    { name: '1980s and later', note: 'year · how you play', items: [
+      { a: 'Trivial Pursuit', hint: '1981 · Answer questions, fill your pie with wedges' },
+      { a: 'Jenga', hint: '1983 · Pull a block without toppling the tower' },
+      { a: 'Pictionary', hint: '1985 · Draw it before the timer runs out' },
+      { a: 'Taboo', hint: '1989 · Describe it without the forbidden words' },
+      { a: 'Catan', hint: '1995 · Trade wood for sheep, build roads', alias: ['settlers of catan', 'settlers', 'the settlers of catan'] },
+      { a: 'Cranium', hint: '1998 · Sculpt, hum, draw and spell, all in one box' },
+      { a: 'Carcassonne', hint: '2000 · Lay tiles to build a medieval city', alias: ['carcasonne'] },
+      { a: 'Ticket to Ride', hint: '2004 · Claim train routes across the map' },
+      { a: 'Pandemic', hint: '2008 · Work together to cure four diseases' }
+    ]},
+    { name: 'Older than your grandparents', note: 'from · how you play', items: [
+      { a: 'Chess', hint: 'Modern rules from the 1400s · Checkmate the king' },
+      { a: 'Checkers', hint: 'Ancient · Jump pieces, get crowned', alias: ['draughts'] },
+      { a: 'Backgammon', hint: 'Ancient · Race your pieces home with two dice' },
+      { a: 'Go', hint: 'China, by 548 BC · Surround territory with black and white stones', alias: ['weiqi', 'baduk'] },
+      { a: 'Mancala', hint: 'Ancient · Sow stones around the pits' },
+      { a: 'Snakes and Ladders', hint: 'Ancient India · Climb up, slide down', alias: ['chutes and ladders', 'snakes and ladders', 'snakes & ladders', 'chutes & ladders'] },
+      { a: 'Othello', hint: '1883 as Reversi · Flip discs from black to white', alias: ['reversi'] }
+    ]}
+  ],
+  nope: {
+    uno: 'A card game, not a board game.',
+    phase10: 'A card game, not a board game.',
+    skipbo: 'A card game, not a board game.',
+    applestoapples: 'A card game, not a board game.',
+    cardsagainsthumanity: 'A card game, not a board game.',
+    explodingkittens: 'A card game, not a board game.',
+    codenames: 'A card game, not on this board.',
+    yahtzee: 'A dice game. No board.',
+    dominoes: 'Tiles, but no board.',
+    poker: 'A card game, not a board game.',
+    parcheesi: 'A classic, but not on this board.',
+    ludo: 'A classic, but not on this board. Its American cousin Sorry! is.',
+    chinesecheckers: 'A classic, but not on this board.',
+    chutes: 'Keep going. What goes with the chutes?',
+    snakes: 'Keep going. What goes with the snakes?'
   }
 },
 {

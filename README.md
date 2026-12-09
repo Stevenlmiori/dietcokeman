@@ -34,6 +34,7 @@ and the score already set. Pick a mode in the bar at the top and press play.
 | Biggest Economies in the World | 20 | Timed 5:00 · No pressure |
 | Great Empires and Dynasties | 24 | Timed 7:00 · No pressure |
 | Animals Eaten Most Around the World | 14 | Timed 3:00 · No pressure |
+| Most Popular Board Games | 34 | Timed 8:00 · No pressure |
 | NFL 2026 Yardage Leaders | 15 | Timed 4:00 · No pressure |
 | NFL All-Time Top 20 | 60 | Timed 15:00 · No pressure |
 | NBA Top 25 by Category | 200 | Timed 15:00 · No pressure |

@@ -147,7 +147,7 @@ works well." The single source of truth is `window.TAXONOMY` at the top of
   * league — `NFL`, `NBA`, `MLB`, `NHL`, `NCAA`
   * sport — `Football`, `Basketball`, `Baseball`, `Hockey`
   * market — `S&P 500`, `Companies`
-  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`, `US History`, `World History`, `Lord of the Rings`, `Design`
+  * topic — `Drinks`, `Restaurants`, `Box Office`, `Oscars`, `Favorites`, `Disney`, `Minecraft`, `Kids`, `Presidents`, `US States`, `World`, `Sitcoms`, `Pokémon`, `Space`, `US History`, `World History`, `Lord of the Rings`, `Design`, `Board Games`
   * kind — `All-Time`, `This Season`, `Throwback` (a past season), `Career Leaders`, `Awards`, `Fantasy`, `Betting`
 
 Every quiz must carry a category and tags. The hub warns in the browser
@@ -611,6 +611,7 @@ number (0 = pick'em).
 | `biggest-economies` | Biggest Economies in the World — Wikipedia "List of countries by GDP (nominal)", IMF 2026 column (Oct 2025 WEO), top 20; re-pull each April/October | 20 | Timed 5:00 · No pressure |
 | `great-empires` | Great Empires and Dynasties — Wikipedia "List of largest empires" (Taagepera peak area · year); a pick of 24 famous ones, largest first, not the strict top 24 | 24 | Timed 7:00 · No pressure |
 | `animals-eaten` | Animals Eaten Most Around the World — FAOSTAT QCL bulk file, World 2024 "Producing Animals/Slaughtered", 14 land animals (chickens 78.5B to camels 3.1M); fish excluded (FAO counts by weight) | 14 | Timed 3:00 · No pressure |
+| `board-games` | Most Popular Board Games — Steven's idea (2026-12-08); no best-sellers list exists, so 34 household classics and modern hits in four eras, year · how you play as the clue (years from each game's Wikipedia article: Scrabble 1948 trademark, Battleship 1967 plastic board, Life 1960 remake); card and dice games (Uno, Yahtzee) get `nope`s | 34 | Timed 8:00 · No pressure |
 | `us-states` | US States — Steven's spec: just the 50 names, alphabetical 1–50, no clue column; four numbered columns on desktop (`cols: 'four'`), full names; DC/Puerto Rico/Guam get `nope` replies | 50 | Timed 10:00 · No pressure |
 | `us-state-capitals` | US State Capitals — all 50 by Census region, state shown as the clue, full names (`match: 'full'`, carson/jefferson/salt lake/st paul/okc as aliases); `nope` answers ~60 big-city traps (Houston, Chicago, NYC…) with "Big city, but not the capital." | 50 | Timed 8:00 · No pressure |
 | `nfl-career-passing-tds` | NFL Career Passing TDs — Wikipedia list (through Week 11 Thursday, 2026), top 25, TDs as clue. Active: Rodgers 542, Stafford 442, Cousins 320, Mahomes 286, Goff 274, Flacco 272, Dak 264 | 25 | Timed 6:00 · No pressure |
