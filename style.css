@@ -845,3 +845,10 @@ a.lbx-who:hover{color:var(--ice)}
 .nmsg.no{color:#FF8A98}
 .pts.bad{animation:nudge .32s;border-color:#FF6476}
 .grp.closed .nctl{opacity:.55}
+
+/* type: 'tries' — one row at a time, three tries each */
+.board.tries .row{cursor:pointer}
+.board.tries .row.cur{background:rgba(127,217,247,.1);box-shadow:inset 3px 0 0 var(--ice)}
+.rdots{flex:none;gap:4px;margin-left:2px}
+.rdots i{width:7px;height:7px;border-width:1.2px}
+.board.tries .row.got .rdots,.board.tries .row.miss .rdots{opacity:.55}

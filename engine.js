@@ -450,6 +450,88 @@ function wireNumbersBoard() {
   });
 }
 
+/* ---------- one row at a time ----------
+   `type: 'tries'` (State Nicknames). On a normal board every answer fills
+   itself, so a quiz whose answers are a closed set (the 50 states) could be
+   beaten by typing the set: Steven's brother-in-law said the nickname quiz was
+   "just another name all the states". Here nothing fills while typing. One row
+   is current (highlighted, its clue in the guess box); Enter grades the guess
+   against that row only, and each row allows `Q.tries` guesses (default 3).
+   A wrong answer from the board (another state) uses a try; something that is
+   not on the board at all costs nothing. Tap any open row to jump to it. */
+let tr = {}, cur = -1;
+const isTries = () => !!(Q && Q.type === 'tries');
+const tryLimit = () => Q.tries || 3;
+function trOf(i) { return tr[i] || (tr[i] = { miss: 0, done: false, tried: new Set() }); }
+function triesDone() { return items.filter(it => trOf(it._i).done).length; }
+function paintTries() {
+  items.forEach(it => {
+    const row = $('row-' + it._i);
+    if (!row) return;
+    row.classList.toggle('cur', running && it._i === cur);
+    const d = row.querySelector('.rdots');
+    if (d) [...d.children].forEach((c, k) => { c.className = k < trOf(it._i).miss ? 'x' : ''; });
+  });
+  const box = $('guess'), it = items[cur];
+  box.placeholder = running && it && !trOf(cur).done
+    ? (it.hint ? it.hint + '? ' : '') + (tryLimit() - trOf(cur).miss) + (tryLimit() - trOf(cur).miss === 1 ? ' try left' : ' tries left')
+    : 'Type your guess…';
+}
+function pickRow(i, scroll) {
+  if (i == null || i < 0 || trOf(i).done) return;
+  cur = i;
+  paintTries();
+  if (scroll) { const r = $('row-' + i); if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+function nextRow(after) {
+  const open = items.filter(it => !trOf(it._i).done);
+  const nx = open.find(it => it._i > after) || open[0];
+  return nx ? nx._i : -1;
+}
+function closeRow(i, ok) {
+  const s = trOf(i);
+  s.done = true;
+  if (!ok) {
+    const row = $('row-' + i), nm = $('nm-' + i);
+    if (row) row.classList.add('miss');
+    if (nm) nm.classList.remove('blank');
+  }
+}
+function guessTry(raw) {
+  const box = $('guess');
+  const g = norm(raw);
+  box.value = '';
+  if (cur < 0 || trOf(cur).done) cur = nextRow(-1);
+  const it = items[cur], s = trOf(cur);
+  if (!it || g.length < 1) return;
+  // Which answers on the board does this name? Exact first, then a forgiven typo.
+  let hits = items.filter(x => x._keys.has(g));
+  if (!hits.length && g.length >= 4) hits = items.filter(x => [...x._keys].some(k => close(g, k)));
+  if (hits.includes(it)) {
+    reveal(it);
+    closeRow(cur, true);
+    toast('Yes: ' + it.a, 'ok');
+  } else if (!hits.length) {
+    const nope = Q.nope && Q.nope[g];
+    toast(nope || '“' + raw + '” isn’t one of the answers. No try used.', 'hint');
+    return;
+  } else {
+    const name = hits[0].a;
+    if (s.tried.has(name)) { toast('Already tried ' + name, 'hint'); return; }
+    s.tried.add(name);
+    s.miss++;
+    wrong++;
+    box.classList.remove('good'); box.classList.add('bad');
+    setTimeout(() => box.classList.remove('bad'), 360);
+    if (s.miss >= tryLimit()) { closeRow(cur, false); toast('Out of tries. It was ' + it.a, 'no'); }
+    else toast('Not ' + name + '. ' + (tryLimit() - s.miss) + (tryLimit() - s.miss === 1 ? ' try' : ' tries') + ' left', 'no');
+  }
+  updateStats();
+  if (!running) return;                 // reveal() may have ended a perfect run
+  if (triesDone() === total) { paintTries(); setTimeout(() => end('tries'), 600); return; }
+  if (trOf(cur).done) pickRow(nextRow(cur), true); else paintTries();
+}
+
 // `scoreKey` lets a quiz keep one permanent slug (the Line Game's link never
 // changes) while each week's best score is stored separately.
 function bestKey() { return 'dcm-best-' + (Q.scoreKey || Q.slug) + '-' + mode; }
@@ -492,10 +574,12 @@ function buildBoard() {
         <span class="nm blank" id="nm-${i}">${esc(it.a)}</span>
         ${it.sub ? `<span class="sub2">${esc(it.sub)}</span>` : ''}
         ${it.hint ? `<span class="hintv">${esc(it.hint)}</span>` : ''}
+        ${isTries() ? `<span class="ndots rdots" title="${tryLimit()} tries">${'<i></i>'.repeat(tryLimit())}</span>` : ''}
       </div>`;
     }).join('');
     return `<section class="grp"><h4>${esc(g.name)}${g.note ? `<em>${esc(g.note)}</em>` : ''}</h4>${rows}</section>`;
   }).join('');
+  if (isTries()) { board.classList.add('tries'); paintTries(); }
 }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -588,6 +672,7 @@ function land(hits, how) {
 // Typing only ever fills an answer you have actually spelled.
 function onInput() {
   if (!running) return;
+  if (isTries()) { toast(''); return; }
   const box = $('guess');
   if (carry) {
     const more = norm(box.value);
@@ -616,6 +701,7 @@ function onSubmit(e) {
   const box = $('guess');
   const raw = box.value.trim();
   if (!raw) return;
+  if (isTries()) { guessTry(raw); return; }
   // Enter partway through the rest of a name that already landed: just clear.
   if (carry && carry.keys.some(k => k.startsWith(carry.typed + norm(raw)))) { box.value = ''; carry = null; return; }
   carry = null;
@@ -683,7 +769,7 @@ function syncClock() {
 
 function start() {
   filled = new Set(); wrong = 0; left = Q.time; spent = 0; running = true; startedAt = Date.now(); carry = null;
-  picks = {}; graded = false; ng = [];
+  picks = {}; graded = false; ng = []; tr = {}; cur = 0;
   $('pre').hidden = true;
   $('live').hidden = false;
   $('giveup').hidden = false;
@@ -717,7 +803,7 @@ function reset() {
   running = false;
   clearInterval(timer);
   filled = new Set(); wrong = 0; left = Q.time; spent = 0; carry = null;
-  picks = {}; graded = false; ng = [];
+  picks = {}; graded = false; ng = []; tr = {}; cur = -1;
   $('pre').hidden = false;
   $('live').hidden = true;
   const gu = $('giveup');
@@ -756,6 +842,7 @@ function end(reason) {
     $('giveup').hidden = false;
     updateStats();
   }
+  if (isTries()) paintTries();
   if (isNumbers()) { Q.groups.forEach((g, gi) => { if (!ngOf(gi).done) closeGroup(gi); }); setNumLocked(true); $('live').hidden = true; $('giveup').hidden = false; }
   items.forEach(it => {
     if (!isLines() && !filled.has(it._i)) {
@@ -774,6 +861,7 @@ function end(reason) {
 
   const heads = {
     numbers: ['Numbers in.', 'Here’s how your guesses landed.'],
+    tries: ['All in.', 'Here’s how your guesses landed.'],
     locked: score === total ? ['Sharp.', 'Every line within a point. Vegas should hire you.']
                             : ['Lines locked.', 'Here’s how close you were.'],
     swept: ['Perfect run.', 'You cleared the whole board. Ice cold.'],
@@ -873,6 +961,15 @@ function boot() {
       'Stop & finish still locks in any games you already filled · within one point counts · ' +
       'type 0 for a pick’em · no minus sign needed · lines are a snapshot and will move before kickoff';
     wireLinesBoard();
+  }
+  if (isTries()) {
+    $('fine').textContent = 'One at a time · the highlighted row is the one you are answering · ' +
+      tryLimit() + ' tries each, then it shows the answer · tap any row to jump to it · ' +
+      'a guess that is not one of the answers costs nothing';
+    $('board').addEventListener('click', (e) => {
+      const row = e.target.closest('.row');
+      if (running && row) pickRow(+row.id.slice(4));
+    });
   }
   if (isNumbers()) {
     $('guess').hidden = true;

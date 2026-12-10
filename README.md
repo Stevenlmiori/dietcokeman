@@ -27,7 +27,7 @@ and the score already set. Pick a mode in the bar at the top and press play.
 | Faces on US Money | 12 | Timed 1:30 · No pressure |
 | Lord of the Rings Characters | 26 | Timed 6:00 · No pressure |
 | Principles of Design | 14 | Timed 4:00 · No pressure |
-| State Nicknames | 50 | Timed 10:00 · No pressure |
+| State Nicknames (3 tries per state) | 50 | Timed 9:00 · No pressure |
 | State Birds | 28 | Timed 6:00 · No pressure |
 | Mountain Ranges | 22 | Timed 6:00 · No pressure |
 | Largest Lakes in the World | 20 | Timed 6:00 · No pressure |
