@@ -4399,20 +4399,20 @@ window.QUIZZES = [
 },
 
 {
-  // Week 15 lines: BetMGM column of VegasInsider's Week 15 odds matrix
-  // (vegasinsider.com/nfl/nfl-week-15-odds-2026/, updated Dec 15, 2026), read
-  // Dec 15. BetMGM's own per-game pages exist this week but could not be opened
-  // (redirect loop). ESPN's live DraftKings lines, read the same morning, agree
-  // within a point on every game except Colts-Titans, a near pick'em where
-  // books split on the favorite (BetMGM TEN -1, DraftKings IND -1.5).
+  // Week 16 lines: BetMGM column of VegasInsider's Week 16 odds matrix
+  // (vegasinsider.com/nfl/nfl-week-16-odds-2026/, "Last Updated Dec 21 2026,
+  // 11:32 PM", shown as updated 12/22/26), read the morning of Dec 22. BetMGM's
+  // own per-game "-bm16" pages exist this week but could not be opened (redirect
+  // loop). Yahoo's Dec 21 Week 16 list (no book named) agrees within a point on
+  // every game.
   slug: 'line-game',               // permanent: the weekly link never changes
   created: '2026-11-17T13:18:48-06:00',
   featured: true,                  // weekly and time-sensitive: shown in the hub's "This week" section
-  scoreKey: 'line-game-2026-w15',  // per-week best scores
+  scoreKey: 'line-game-2026-w16',  // per-week best scores
   type: 'lines',
-  title: 'NFL Line Game: Week 15',
+  title: 'NFL Line Game: Week 16',
   sub: 'Lock in each spread as you go',
-  blurb: 'For each of the 16 Week 15 games: pick the favorite, type the points, then Lock in. It grades that game right away. Within one point of the real Vegas line counts. BetMGM lines as of Dec 15.',
+  blurb: 'For each of the 16 Week 16 games, Christmas slate included: pick the favorite, type the points, then Lock in. It grades that game right away. Within one point of the real Vegas line counts. BetMGM lines as of Dec 22.',
   category: 'Sports',
   tags: ['NFL', 'Football', 'Betting', 'This Season'],
   mode: 'chill',
@@ -4420,29 +4420,31 @@ window.QUIZZES = [
   modes: ['chill', 'timed'],
   cols: 'single',
   groups: [
-    { name: 'Thursday', note: 'Dec 17', items: [
-      { a: '49ers @ Chargers', away: '49ers', home: 'Chargers', aw: 'SF', hm: 'LAC', line: 11 }
+    { name: 'Thursday', note: 'Dec 24', items: [
+      { a: 'Texans @ Eagles', away: 'Texans', home: 'Eagles', aw: 'HOU', hm: 'PHI', line: 7 }
     ]},
-    { name: 'Saturday', note: 'Dec 19', items: [
-      { a: 'Seahawks @ Eagles', away: 'Seahawks', home: 'Eagles', aw: 'SEA', hm: 'PHI', line: 11.5 },
-      { a: 'Bears @ Bills', away: 'Bears', home: 'Bills', aw: 'CHI', hm: 'BUF', line: -2.5 }
+    { name: 'Christmas', note: 'Dec 25', items: [
+      { a: 'Packers @ Bears', away: 'Packers', home: 'Bears', aw: 'GB', hm: 'CHI', line: -3.5 },
+      { a: 'Bills @ Broncos', away: 'Bills', home: 'Broncos', aw: 'BUF', hm: 'DEN', line: 3 },
+      { a: 'Rams @ Seahawks', away: 'Rams', home: 'Seahawks', aw: 'LAR', hm: 'SEA', line: -3.5 }
     ]},
-    { name: 'Sunday', note: 'Dec 20', items: [
-      { a: 'Bengals @ Panthers', away: 'Bengals', home: 'Panthers', aw: 'CIN', hm: 'CAR', line: 3.5 },
-      { a: 'Browns @ Giants', away: 'Browns', home: 'Giants', aw: 'CLE', hm: 'NYG', line: -3 },
-      { a: 'Jaguars @ Texans', away: 'Jaguars', home: 'Texans', aw: 'JAX', hm: 'HOU', line: -1 },
-      { a: 'Ravens @ Steelers', away: 'Ravens', home: 'Steelers', aw: 'BAL', hm: 'PIT', line: -2.5 },
-      { a: 'Falcons @ Commanders', away: 'Falcons', home: 'Commanders', aw: 'ATL', hm: 'WAS', line: -5.5 },
-      { a: 'Dolphins @ Packers', away: 'Dolphins', home: 'Packers', aw: 'MIA', hm: 'GB', line: -13.5 },
-      { a: 'Saints @ Buccaneers', away: 'Saints', home: 'Buccaneers', aw: 'NO', hm: 'TB', line: -6.5 },
-      { a: 'Colts @ Titans', away: 'Colts', home: 'Titans', aw: 'IND', hm: 'TEN', line: -1 },
-      { a: 'Jets @ Cardinals', away: 'Jets', home: 'Cardinals', aw: 'NYJ', hm: 'ARI', line: 3.5 },
-      { a: 'Broncos @ Raiders', away: 'Broncos', home: 'Raiders', aw: 'DEN', hm: 'LV', line: 6.5 },
-      { a: 'Cowboys @ Rams', away: 'Cowboys', home: 'Rams', aw: 'DAL', hm: 'LAR', line: -3.5 },
-      { a: 'Lions @ Vikings', away: 'Lions', home: 'Vikings', aw: 'DET', hm: 'MIN', line: -3.5 }
+    { name: 'Saturday', note: 'Dec 26', items: [
+      { a: 'Bengals @ Colts', away: 'Bengals', home: 'Colts', aw: 'CIN', hm: 'IND', line: 7 },
+      { a: 'Commanders @ Vikings', away: 'Commanders', home: 'Vikings', aw: 'WAS', hm: 'MIN', line: -7 }
     ]},
-    { name: 'Monday', note: 'Dec 21', items: [
-      { a: 'Patriots @ Chiefs', away: 'Patriots', home: 'Chiefs', aw: 'NE', hm: 'KC', line: -10.5 }
+    { name: 'Sunday', note: 'Dec 27', items: [
+      { a: 'Panthers @ Steelers', away: 'Panthers', home: 'Steelers', aw: 'CAR', hm: 'PIT', line: 3 },
+      { a: 'Patriots @ Jets', away: 'Patriots', home: 'Jets', aw: 'NE', hm: 'NYJ', line: -3 },
+      { a: 'Browns @ Ravens', away: 'Browns', home: 'Ravens', aw: 'CLE', hm: 'BAL', line: -3 },
+      { a: 'Buccaneers @ Falcons', away: 'Buccaneers', home: 'Falcons', aw: 'TB', hm: 'ATL', line: 3 },
+      { a: 'Chargers @ Dolphins', away: 'Chargers', home: 'Dolphins', aw: 'LAC', hm: 'MIA', line: 4 },
+      { a: 'Cardinals @ Saints', away: 'Cardinals', home: 'Saints', aw: 'ARI', hm: 'NO', line: -6 },
+      { a: 'Titans @ Raiders', away: 'Titans', home: 'Raiders', aw: 'TEN', hm: 'LV', line: -3 },
+      { a: '49ers @ Chiefs', away: '49ers', home: 'Chiefs', aw: 'SF', hm: 'KC', line: 2.5 },
+      { a: 'Jaguars @ Cowboys', away: 'Jaguars', home: 'Cowboys', aw: 'JAX', hm: 'DAL', line: 3.5 }
+    ]},
+    { name: 'Monday', note: 'Dec 28', items: [
+      { a: 'Giants @ Lions', away: 'Giants', home: 'Lions', aw: 'NYG', hm: 'DET', line: -6 }
     ]}
   ]
 },
