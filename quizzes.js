@@ -401,7 +401,7 @@ window.QUIZZES = [
   created: '2026-11-17T08:00:09-06:00',
   title: 'NFL 2026 Yardage Leaders',
   sub: 'Top 5 in passing, rushing and receiving',
-  blurb: 'The five biggest 2026 totals in passing, rushing and receiving yards, through Week 15. Season yards are your clue.',
+  blurb: 'The five biggest 2026 totals in passing, rushing and receiving yards, through Week 16. Season yards are your clue.',
   // Kickers and defenses were cut 2026-11-17 (30 answers became 20), so scores
   // restart under a new key; the slug stays so old links still work.
   // 2026-12-04: no longer fantasy points. Steven asked for the top 5 in passing,
@@ -418,25 +418,25 @@ window.QUIZZES = [
   hideSub: true,          // the NFL team would give the player away
   groups: [
     { name: 'Passing Yards', note: 'yds', items: [
-      { a: 'Joe Burrow',          sub: 'CIN', hint: '4,016' },
-      { a: 'Kirk Cousins',        sub: 'MIN', hint: '3,878' },
-      { a: 'Jordan Love',         sub: 'GB',  hint: '3,877' },
-      { a: 'Bryce Young',         sub: 'CAR', hint: '3,862' },
-      { a: 'Jared Goff',          sub: 'DET', hint: '3,740' }
+      { a: 'Jordan Love',         sub: 'GB',  hint: '4,147' },
+      { a: 'Joe Burrow',          sub: 'CIN', hint: '4,133' },
+      { a: 'Kirk Cousins',        sub: 'MIN', hint: '4,109' },
+      { a: 'Bryce Young',         sub: 'CAR', hint: '4,034' },
+      { a: 'Jared Goff',          sub: 'DET', hint: '4,015' }
     ]},
     { name: 'Rushing Yards', note: 'yds', items: [
-      { a: 'Jahmyr Gibbs',        sub: 'DET', hint: '1,470', alias: ['sonic'] },
-      { a: 'James Cook III',      sub: 'BUF', hint: '1,441', alias: ['james cook'] },
-      { a: 'Chuba Hubbard',       sub: 'CAR', hint: '1,354' },
+      { a: 'Jahmyr Gibbs',        sub: 'DET', hint: '1,564', alias: ['sonic'] },
+      { a: 'James Cook III',      sub: 'BUF', hint: '1,497', alias: ['james cook'] },
+      { a: 'Chuba Hubbard',       sub: 'CAR', hint: '1,478' },
       { a: 'Bijan Robinson',      sub: 'ATL', hint: '1,219' },
-      { a: 'Bucky Irving',        sub: 'TB',  hint: '1,170' }
+      { a: 'Tony Pollard',        sub: 'TEN', hint: '1,174' }
     ]},
     { name: 'Receiving Yards', note: 'yds', items: [
-      { a: 'Jaxon Smith-Njigba',  sub: 'SEA', hint: '1,613', alias: ['jsn','smith njigba','njigba'] },
-      { a: 'CeeDee Lamb',         sub: 'DAL', hint: '1,362', alias: ['cd lamb','ceedee'] },
-      { a: "Ja'Marr Chase",       sub: 'CIN', hint: '1,297', alias: ['jamarr chase','ja marr chase','jamar chase','jamarr'] },
-      { a: 'Chris Olave',         sub: 'NO',  hint: '1,254' },
-      { a: 'Christian Watson',    sub: 'GB',  hint: '1,188' }
+      { a: 'Jaxon Smith-Njigba',  sub: 'SEA', hint: '1,734', alias: ['jsn','smith njigba','njigba'] },
+      { a: 'CeeDee Lamb',         sub: 'DAL', hint: '1,434', alias: ['cd lamb','ceedee'] },
+      { a: 'Chris Olave',         sub: 'NO',  hint: '1,333' },
+      { a: "Ja'Marr Chase",       sub: 'CIN', hint: '1,327', alias: ['jamarr chase','ja marr chase','jamar chase','jamarr'] },
+      { a: 'Tetairoa McMillan',   sub: 'CAR', hint: '1,261', alias: ['tet','tet mcmillan','tmac','t mac'] }
     ]}
   ]
 },
